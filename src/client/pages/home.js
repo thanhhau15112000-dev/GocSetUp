@@ -74,6 +74,8 @@ function transitionDOM(updateCallback, { transitionType = '' } = {}) {
   try {
     const transition = document.startViewTransition(updateCallback);
     activeTransition = transition;
+    // `ready` rejects when the animation is skipped (a newer navigation, or a hidden tab); the DOM update still runs.
+    transition.ready.catch(() => {});
     transition.finished.finally(() => {
       if (activeTransition === transition) {
         delete document.documentElement.dataset.productTransition;
