@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { handlePaymentRequest } from './payments.js';
 import { applySales, todayInStoreTimezone } from './sales.js';
 import { parseRates, withReferencePrices } from './rates.js';
 
@@ -461,8 +462,11 @@ async function loadCatalogData() {
 
 async function sendCatalog(request, response) {
   const catalog = await loadCatalogData();
-
-  const contents = Buffer.from(JSON.stringify(catalog));
+  const publicCatalog = {
+    ...catalog,
+    products: catalog.products.map(({ processedPaymentInvoices, ...product }) => product),
+  };
+  const contents = Buffer.from(JSON.stringify(publicCatalog));
 
   response.writeHead(200, {
     'Cache-Control': 'no-cache',
@@ -487,6 +491,8 @@ const server = createServer(async (request, response) => {
     sendNotFound(response);
     return;
   }
+
+  if (await handlePaymentRequest(pathname, request, response, { loadCatalogData })) return;
 
   if (pathname === '/api/setup-chat') {
     if (request.method !== 'POST') {

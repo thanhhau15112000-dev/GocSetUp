@@ -2,13 +2,40 @@ import { escapeHtml } from '../utils/html.js';
 import { formatStock } from '../utils/inventory.js';
 import { getSession } from './auth-storage.js';
 import { clearReturnTarget, readReturnTarget, rememberReturnTarget } from './return-target.js';
-import { buildOrder, saveOrder } from './orders.js';
 import { formatPrice, getPayablePrice } from '../utils/pricing.js';
 import { renderPriceBlock } from '../components/products.js';
 
 const storageKey = 'goc-setup-cart-v1';
 const maxQuantity = 99;
 let fallbackCart = [];
+
+export function initializeCartLoginPrompt() {
+  const app = document.querySelector('#app');
+  const loginDialog = app?.querySelector('#login-required-dialog');
+  if (!app || !loginDialog) return;
+
+  let pendingHash = null;
+  function handleClick(event) {
+    const clickedCart = event.target.closest?.('[data-cart-open]');
+    if (clickedCart && !getSession()) {
+      pendingHash = window.location.hash;
+      if (!loginDialog.open) loginDialog.showModal();
+      return;
+    }
+
+    const dismiss = event.target.closest?.('[data-login-dismiss]');
+    if (!dismiss) return;
+    if (dismiss.matches('a') && pendingHash) rememberReturnTarget({ hash: pendingHash, productId: null });
+    else clearReturnTarget();
+    pendingHash = null;
+    loginDialog.close();
+  }
+
+  app.addEventListener('click', handleClick);
+  return function cleanupCartLoginPrompt() {
+    app.removeEventListener('click', handleClick);
+  };
+}
 
 function cartLimit(product) {
   return Math.min(maxQuantity, product.stockQuantity);
@@ -179,7 +206,6 @@ export function initializeCart(products) {
   // The visitor chose "Đăng nhập" in the prompt: remember the page and the product they wanted.
   let pendingTarget = null;
 
-  // Checkout is simulated: the order is stored in this browser, stock and payment are not touched.
   const dialogButton = 'inline-flex h-9 items-center rounded-md px-4 text-sm font-medium';
 
   function showCheckoutConfirm() {
@@ -187,30 +213,61 @@ export function initializeCart(products) {
 
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
     checkoutBody.innerHTML =
-      '<div class="grid gap-1.5"><h2 id="checkout-title" class="text-lg font-semibold tracking-tight">Xác nhận đặt hàng</h2>' +
+      '<div class="grid gap-1.5"><h2 id="checkout-title" class="text-lg font-semibold tracking-tight">Tạm tính đơn hàng</h2>' +
       '<p class="text-sm text-muted">' + count + ' sản phẩm trong đơn.</p></div>' +
       '<div class="grid gap-1 rounded-lg border border-line p-3">' + renderTotals(cart, productsById) + '</div>' +
-      '<p class="text-xs text-muted">Đơn hàng thử nghiệm: chưa thanh toán và tồn kho không bị trừ.</p>' +
+      '<p class="text-xs text-muted">M sẽ hoàn tất thanh toán trên SePay Sandbox. Tồn kho chỉ trừ sau khi SePay xác nhận giao dịch.</p>' +
       '<div class="flex justify-end gap-2"><button class="' + dialogButton + ' border border-line hover:bg-panel" type="button" data-checkout-cancel>Quay lại</button>' +
-      '<button class="' + dialogButton + ' bg-accent text-accent-text" type="button" data-checkout-confirm>Xác nhận đặt hàng</button></div>';
+      '<button class="' + dialogButton + ' bg-accent text-accent-text" type="button" data-checkout-confirm>Tiếp tục thanh toán</button></div>';
     dialog.close();
     checkoutDialog.showModal();
   }
 
-  function confirmCheckout() {
+  async function confirmCheckout(button) {
     const session = getSession();
     if (!session || !checkoutBody || cart.length === 0) return;
 
-    const order = buildOrder({ cart, productsById, email: session.email });
-    const stored = saveOrder(order);
-    cart = [];
-    persist();
-    render();
-    checkoutBody.innerHTML =
-      '<div class="grid gap-1.5"><h2 id="checkout-title" class="text-lg font-semibold tracking-tight">Đặt hàng thành công</h2>' +
-      '<p class="text-sm text-muted">Mã đơn của bạn: <span class="font-mono font-semibold text-ink">' + escapeHtml(order.id) + '</span></p>' +
-      (stored ? '' : '<p class="text-xs text-muted">Không lưu được lịch sử đơn trên trình duyệt này.</p>') + '</div>' +
-      '<div class="flex justify-end"><button class="' + dialogButton + ' bg-accent text-accent-text" type="button" data-checkout-close>Đóng</button></div>';
+    button.disabled = true;
+    button.textContent = 'Đang kết nối…';
+    try {
+      const response = await fetch('/api/payments/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items: cart.map(({ productId, quantity }) => ({ productId, quantity })) }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'Chưa tạo được đơn thanh toán. Thử lại nhé.');
+      if (result.action !== 'https://pay-sandbox.sepay.vn/v1/checkout/init'
+        || !result.fields || typeof result.fields !== 'object') {
+        throw new Error('Phản hồi checkout SePay không hợp lệ.');
+      }
+
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = result.action;
+      form.hidden = true;
+      Object.entries(result.fields).forEach(([name, value]) => {
+        if (typeof value !== 'string') return;
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        input.value = value;
+        form.append(input);
+      });
+      document.body.append(form);
+      form.submit();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Chưa tạo được đơn thanh toán. Thử lại nhé.';
+      checkoutBody.querySelector('[data-checkout-error]')?.remove();
+      const notice = document.createElement('p');
+      notice.className = 'rounded-md border border-sale bg-panel p-3 text-sm text-sale';
+      notice.dataset.checkoutError = '';
+      notice.setAttribute('role', 'alert');
+      notice.textContent = message;
+      checkoutBody.prepend(notice);
+      button.disabled = false;
+      button.textContent = 'Thử lại';
+    }
   }
 
   function openDialog() {
@@ -230,13 +287,20 @@ export function initializeCart(products) {
     const target = event.target.closest('button');
     if (!target) return;
 
+    const cartTrigger = event.target.closest('[data-cart-open]');
+    if (cartTrigger && !getSession()) {
+      pendingTarget = { hash: window.location.hash, productId: null };
+      if (loginDialog && !loginDialog.open) loginDialog.showModal();
+      return;
+    }
+
     if (target.matches('[data-checkout-cancel], [data-checkout-close]')) {
       checkoutDialog?.close();
       if (target.matches('[data-checkout-cancel]')) openDialog();
       return;
     }
     if (target.matches('[data-checkout-confirm]')) {
-      confirmCheckout();
+      void confirmCheckout(target);
       return;
     }
     if (target.matches('[data-cart-checkout]')) {
@@ -245,9 +309,9 @@ export function initializeCart(products) {
     }
 
     // Anonymous visitors can browse, but the cart (opening it or adding to it) needs an account.
-    if (!getSession() && (target.matches('[data-cart-open]') || target.matches('[data-cart-add]'))) {
+    if (!getSession() && target.matches('[data-cart-add]')) {
       pendingTarget = { hash: window.location.hash, productId: target.matches('[data-cart-add]') ? target.dataset.productId : null };
-      loginDialog?.showModal();
+      if (loginDialog && !loginDialog.open) loginDialog.showModal();
       return;
     }
 

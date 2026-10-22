@@ -34,9 +34,18 @@ Font Rethink Sans và Hedvig Letters Serif được dùng theo bộ font trong F
 ## Sản phẩm và tài khoản demo
 
 - Trình duyệt lấy dữ liệu qua `GET /api/catalog`; Node server tổng hợp dữ liệu từ các endpoint `/categories` và `/products` của JSON Server. JSON Server cũng có thể được gọi trực tiếp tại `http://127.0.0.1:3001`.
-- Trang sản phẩm hiển thị số tồn; giỏ không cho chọn vượt `stockQuantity` và lưu trên trình duyệt bằng `localStorage`. Giỏ chưa giữ hàng hoặc trừ tồn, và ứng dụng chưa có API đơn hàng/thanh toán; tồn kho thực tế cần được kiểm tra lại lúc đặt hàng.
+- Trang sản phẩm hiển thị số tồn; giỏ không cho chọn vượt `stockQuantity` và lưu trên trình duyệt bằng `localStorage`. Khi thanh toán được xác nhận qua IPN SePay, Node server cập nhật số tồn ở JSON Server; giỏ chỉ được dọn trên trình duyệt khi trang quay về nhận trạng thái `paid` từ server.
 - Cập nhật tồn mẫu bằng cách sửa `stockQuantity` trong `src/server/data/db.json` hoặc gửi `PATCH /products/:id` tới JSON Server. JSON Server ghi các thay đổi đó lại vào file; đây là API demo chạy local.
 - Đăng ký và đăng nhập là luồng demo chạy trên trình duyệt. Hồ sơ, hash mật khẩu PBKDF2 có salt và phiên đăng nhập được lưu trong `localStorage`; mật khẩu thô không được lưu.
 - Dữ liệu `localStorage` có thể bị người dùng sửa và không thay thế xác thực phía máy chủ. Không dùng luồng này cho tài khoản hoặc mật khẩu thật.
+
+## SePay Sandbox
+
+1. Trong `.env`, đặt `SEPAY_MERCHANT_ID`, `SEPAY_SECRET_KEY` của Cổng thanh toán Sandbox và `SEPAY_PUBLIC_BASE_URL` là domain HTTPS công khai của tunnel hoặc website.
+2. Chạy `npm run db` và `npm run dev`. Khi thử local, expose cổng 3000 bằng tunnel HTTPS; mở cửa hàng bằng chính URL tunnel đã đặt trong `SEPAY_PUBLIC_BASE_URL`.
+3. Trong SePay, cấu hình IPN là `<SEPAY_PUBLIC_BASE_URL>/api/sepay/ipn`, chọn xác thực `SECRET_KEY` và nhập cùng Secret Key đã đặt trong `.env`.
+4. Từ giỏ hàng, chỉ sản phẩm có giá VND nguyên mới được checkout. Server tự tính giá theo danh mục hiện tại và ký form HMAC trước khi chuyển tới trang SePay Sandbox.
+
+Đơn thanh toán Sandbox được lưu trong `src/server/data/payment-orders.json` (file local đã bị Git bỏ qua). Server chỉ chuyển đơn sang `paid` và trừ kho sau IPN hợp lệ khớp mã đơn, trạng thái giao dịch, tiền tệ và số tiền; callback lặp không trừ kho lần nữa. Nếu tiền đã được xác nhận nhưng tồn kho không đủ, đơn mang trạng thái `paid_stock_issue` để xử lý thủ công. Giao dịch Sandbox là giả lập, không chuyển tiền thật.
 
 # GocSetUp

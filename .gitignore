@@ -4,3 +4,5 @@ npm-debug.log*
 .env
 .env.*
 !.env.example
+src/server/data/payment-orders.json
+src/server/data/payment-orders.json.*.tmp

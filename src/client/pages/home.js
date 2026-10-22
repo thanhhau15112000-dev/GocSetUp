@@ -14,7 +14,7 @@ import { initializeCarousel } from '../features/carousel.js';
 import { initializePlayful } from '../features/playful.js';
 import { initializeAuthForm } from '../features/authentication.js';
 import { logoutAccount } from '../features/auth-storage.js';
-import { initializeCart } from '../features/cart.js';
+import { initializeCart, initializeCartLoginPrompt } from '../features/cart.js';
 import { initializeSetupChat } from '../features/setup-chat.js';
 import { initializeStudio } from '../features/studio.js';
 import { initializeSpotlight } from '../features/spotlight.js';
@@ -221,6 +221,7 @@ async function renderCurrentPage() {
       transitionDOM(() => {
         app.innerHTML = renderSetupChatPage();
         cleanupSetupChat = initializeSetupChat({ productSlug: route.productSlug });
+        cleanupCart = initializeCartLoginPrompt();
       });
       activePage = pageKey;
       return;
@@ -248,6 +249,7 @@ async function renderCurrentPage() {
       transitionDOM(() => {
         app.innerHTML = renderStudioPage();
         cleanupStudio = initializeStudio();
+        cleanupCart = initializeCartLoginPrompt();
       });
       activePage = pageKey;
       return;
@@ -282,7 +284,7 @@ async function renderCurrentPage() {
     const product = catalog.products.find((item) => item.slug === route.slug || item.legacySlug === route.slug);
     transitionDOM(() => {
       app.innerHTML = renderProductDetail(product, catalog.products);
-      if (product) cleanupCart = initializeCart(catalog.products);
+      cleanupCart = product ? initializeCart(catalog.products) : initializeCartLoginPrompt();
       cleanupSearch = initializeSearch(catalog.products);
       cleanupCountdown = initializeCountdown();
       cleanupPlayful = initializePlayful();

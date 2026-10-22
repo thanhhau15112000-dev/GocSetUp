@@ -29,7 +29,7 @@
       <section class="checkout-intro" aria-labelledby="checkout-title">
         <p class="checkout-kicker">ĐƠN HÀNG / THANH TOÁN</p>
         <h1 id="checkout-title">Hoàn tất đơn hàng</h1>
-        <p>Trang đang chờ kết nối cổng thanh toán SePay. Trạng thái đơn chỉ được xác nhận sau khi webhook hợp lệ cập nhật.</p>
+        <p id="checkout-intro-description">Sau khi thanh toán trên SePay Sandbox, m sẽ quay lại đây để xem trạng thái đơn.</p>
       </section>
 
       <div class="checkout-layout">
@@ -41,15 +41,15 @@
             </div>
             <span class="payment-badge">SEPAY</span>
           </div>
-          <div class="qr-placeholder" role="img" aria-label="Vùng hiển thị mã QR thanh toán">
-            <span class="qr-placeholder-mark" aria-hidden="true">QR</span>
-            <p>Mã QR sẽ hiển thị khi cấu hình thông tin ngân hàng</p>
+          <div class="qr-placeholder">
+            <span class="qr-placeholder-mark" aria-hidden="true">SP</span>
+            <p>Thanh toán diễn ra trên trang SePay Sandbox. Đơn chỉ hoàn tất sau khi server nhận IPN hợp lệ.</p>
           </div>
           <div class="payment-status" role="status" aria-live="polite">
             <span class="status-indicator" aria-hidden="true"></span>
-            <span><strong>Đang chờ thanh toán</strong><small>Trang này chưa nhận xác nhận từ webhook.</small></span>
+            <span><strong id="payment-status-title">Đang kiểm tra đơn hàng</strong><small id="payment-status-description">Trạng thái sẽ được xác nhận từ IPN của SePay.</small></span>
           </div>
-          <p class="integration-note">Webhook SePay cần được xác thực ở server trước khi cập nhật trạng thái đơn hàng.</p>
+          <p class="integration-note">Trang quay về không tự xác nhận thanh toán. Server chỉ cập nhật đơn và trừ kho sau khi xác thực IPN.</p>
         </section>
 
         <section class="order-panel" aria-labelledby="order-title">
@@ -57,9 +57,28 @@
           <h2 id="order-title">Thông tin đơn</h2>
           <dl class="order-details">
             <div><dt>Mã đơn</dt><dd id="order-code">Chưa có mã đơn</dd></div>
-            <div><dt>Nội dung chuyển khoản</dt><dd id="transfer-content">Chưa có nội dung</dd></div>
+            <div><dt>Cổng thanh toán</dt><dd id="payment-gateway">SePay Sandbox</dd></div>
             <div class="order-total"><dt>Tổng thanh toán</dt><dd id="order-amount">Chưa có số tiền</dd></div>
           </dl>
+          <section id="invoice-document" class="invoice-document" hidden aria-labelledby="invoice-title">
+            <header class="invoice-heading">
+              <div><p class="checkout-kicker">GÓC SETUP · SEPAY SANDBOX</p><h2 id="invoice-title">Hóa đơn thanh toán</h2></div>
+            </header>
+            <dl class="invoice-meta">
+              <div><dt>Mã hóa đơn</dt><dd id="invoice-code"></dd></div>
+              <div><dt>Thời gian thanh toán</dt><dd><time id="invoice-paid-at"></time></dd></div>
+              <div><dt>Trạng thái</dt><dd id="invoice-status"></dd></div>
+            </dl>
+            <div class="invoice-table-wrap">
+              <table class="invoice-items-table">
+                <thead><tr><th scope="col">Sản phẩm</th><th scope="col">SL</th><th scope="col">Đơn giá</th><th scope="col">Thành tiền</th></tr></thead>
+                <tbody id="invoice-items"></tbody>
+                <tfoot><tr><th scope="row" colspan="3">Tổng thanh toán</th><td id="invoice-total"></td></tr></tfoot>
+              </table>
+            </div>
+            <p class="invoice-note">Biên nhận này được tạo từ trạng thái thanh toán đã xác nhận bởi SePay.</p>
+          </section>
+          <button id="save-invoice" class="checkout-home" type="button" hidden>Lưu hóa đơn PDF</button>
           <a class="checkout-home" href="/#overview">Tiếp tục xem sản phẩm</a>
         </section>
       </div>
