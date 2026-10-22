@@ -5,12 +5,14 @@ Khung storefront đồ setup dùng JavaScript thuần, Node.js và Tailwind CSS.
 ## Chạy local
 
 1. Cài dependencies bằng npm install.
-2. Sao chép `.env.example` thành `.env`, rồi điền key vào `API_KEY` khi cần.
+2. Sao chép `.env.example` thành `.env`, rồi điền OpenAI API key vào `API_KEY` để dùng trang chuyên gia AI. Có thể đổi model bằng `OPENAI_MODEL`.
 3. Chạy npm run build để tạo CSS.
 4. Mở terminal thứ nhất và chạy npm run db để khởi động JSON Server tại http://127.0.0.1:3001.
 5. Mở terminal thứ hai, chạy npm run dev và mở http://127.0.0.1:3000.
 
 `npm run dev` và `npm start` tự nạp `.env` vào môi trường Node.js. Chỉ dùng `API_KEY` ở phía server; không đưa key vào mã trình duyệt hoặc commit file `.env`.
+
+Trang `/#/setup-ai` là cuộc trò chuyện với chuyên gia setup. AI có thể nhận ảnh JPG, PNG hoặc WebP tối đa 5 MB và dùng dữ liệu sản phẩm đang có để đưa gợi ý. Ảnh được gửi tới OpenAI khi người dùng gửi tin nhắn; máy chủ ứng dụng không lưu ảnh. Tính năng cần kết nối mạng, API key hợp lệ và hạn mức API khả dụng; OpenAI có thể tính phí theo lượng văn bản và ảnh gửi lên. Model mặc định là `gpt-5.4-mini`; đặt `OPENAI_MODEL` để chọn model khác tương thích với Responses API.
 
 Khi sửa giao diện, chạy npm run css:watch ở một terminal riêng để Tailwind cập nhật CSS.
 

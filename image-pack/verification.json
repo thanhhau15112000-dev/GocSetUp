@@ -1,0 +1,222 @@
+[
+  {
+    "file": "deliver\\frame.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 193941,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\high-res\\frame.jpg",
+    "width": 2560,
+    "height": 1440,
+    "bytes": 326334,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\style-rustic.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 268118,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\high-res\\style-rustic.jpg",
+    "width": 2560,
+    "height": 1440,
+    "bytes": 431038,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\style-gaming.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 243250,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\high-res\\style-gaming.jpg",
+    "width": 2560,
+    "height": 1440,
+    "bytes": 394967,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\style-minimalist.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 186938,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\high-res\\style-minimalist.jpg",
+    "width": 2560,
+    "height": 1440,
+    "bytes": 296355,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\style-studio.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 283164,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\high-res\\style-studio.jpg",
+    "width": 2560,
+    "height": 1440,
+    "bytes": 438434,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\style-japandi.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 245998,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\high-res\\style-japandi.jpg",
+    "width": 2560,
+    "height": 1440,
+    "bytes": 391166,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\style-industrial.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 316208,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\high-res\\style-industrial.jpg",
+    "width": 2560,
+    "height": 1440,
+    "bytes": 485968,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\style-retro.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 294113,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\high-res\\style-retro.jpg",
+    "width": 2560,
+    "height": 1440,
+    "bytes": 453997,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\style-biophilic.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 310145,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\high-res\\style-biophilic.jpg",
+    "width": 2560,
+    "height": 1440,
+    "bytes": 469790,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\style-dark-academia.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 247898,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\high-res\\style-dark-academia.jpg",
+    "width": 2560,
+    "height": 1440,
+    "bytes": 387707,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\style-developer.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 235788,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "deliver\\high-res\\style-developer.jpg",
+    "width": 2560,
+    "height": 1440,
+    "bytes": 364536,
+    "quality": 88,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  }
+]

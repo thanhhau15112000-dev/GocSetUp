@@ -1,0 +1,90 @@
+[
+  {
+    "file": "hero-japandi-v2.jpg",
+    "format": "JPEG",
+    "bytes": 263453,
+    "quality": 86,
+    "width": 1920,
+    "height": 1080,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "hero-japandi-v2.webp",
+    "format": "WEBP",
+    "bytes": 138898,
+    "quality": 84,
+    "width": 1920,
+    "height": 1080,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "hero-industrial-v2.jpg",
+    "format": "JPEG",
+    "bytes": 317277,
+    "quality": 86,
+    "width": 1920,
+    "height": 1080,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "hero-industrial-v2.webp",
+    "format": "WEBP",
+    "bytes": 195856,
+    "quality": 84,
+    "width": 1920,
+    "height": 1080,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "hero-gaming-v2.jpg",
+    "format": "JPEG",
+    "bytes": 273403,
+    "quality": 86,
+    "width": 1920,
+    "height": 1080,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "hero-gaming-v2.webp",
+    "format": "WEBP",
+    "bytes": 155816,
+    "quality": 84,
+    "width": 1920,
+    "height": 1080,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "hero-biophilic-v2.jpg",
+    "format": "JPEG",
+    "bytes": 312168,
+    "quality": 86,
+    "width": 1920,
+    "height": 1080,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "hero-biophilic-v2.webp",
+    "format": "WEBP",
+    "bytes": 190710,
+    "quality": 84,
+    "width": 1920,
+    "height": 1080,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  }
+]

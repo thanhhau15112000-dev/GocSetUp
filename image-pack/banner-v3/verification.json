@@ -1,0 +1,68 @@
+[
+  {
+    "file": "hero-industrial-v3.jpg",
+    "format": "JPEG",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 325296,
+    "quality": 86,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "hero-industrial-v3.webp",
+    "format": "WEBP",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 199962,
+    "quality": 84,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "hero-gaming-v3.jpg",
+    "format": "JPEG",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 266943,
+    "quality": 86,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "hero-gaming-v3.webp",
+    "format": "WEBP",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 150562,
+    "quality": 84,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "hero-biophilic-v3.jpg",
+    "format": "JPEG",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 351135,
+    "quality": 86,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  },
+  {
+    "file": "hero-biophilic-v3.webp",
+    "format": "WEBP",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 228180,
+    "quality": 84,
+    "native_width": 1672,
+    "native_height": 941,
+    "upscaled": true
+  }
+]

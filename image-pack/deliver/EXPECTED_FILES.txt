@@ -1,0 +1,11 @@
+frame.jpg
+style-rustic.jpg
+style-gaming.jpg
+style-minimalist.jpg
+style-studio.jpg
+style-japandi.jpg
+style-industrial.jpg
+style-retro.jpg
+style-biophilic.jpg
+style-dark-academia.jpg
+style-developer.jpg

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f8f8">
+    <meta name="description" content="Trang thanh toán đơn hàng Góc Setup.">
+    <title>Thanh toán | Góc Setup</title>
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('goc-setup-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+      } catch (error) {}
+    </script>
+    <link rel="stylesheet" href="/assets/css/app.css">
+    <link rel="stylesheet" href="/checkout.css">
+    <script type="module" src="/src/client/features/theme.js"></script>
+    <script type="module" src="/checkout.js"></script>
+  </head>
+  <body>
+    <header class="checkout-topbar">
+      <a href="/#overview" class="checkout-brand">GÓC SETUP</a>
+      <div class="checkout-actions">
+        <a href="/" class="checkout-back">Quay lại cửa hàng</a>
+        <button class="icon-btn grid h-8 w-8 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-panel" type="button" data-theme-toggle aria-label="Đổi giao diện sáng hoặc tối" title="Đổi giao diện sáng hoặc tối"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>
+      </div>
+    </header>
+    <main class="checkout-page">
+      <section class="checkout-intro" aria-labelledby="checkout-title">
+        <p class="checkout-kicker">ĐƠN HÀNG / THANH TOÁN</p>
+        <h1 id="checkout-title">Hoàn tất đơn hàng</h1>
+        <p>Trang đang chờ kết nối cổng thanh toán SePay. Trạng thái đơn chỉ được xác nhận sau khi webhook hợp lệ cập nhật.</p>
+      </section>
+
+      <div class="checkout-layout">
+        <section class="payment-panel" aria-labelledby="payment-title">
+          <div class="payment-panel-heading">
+            <div>
+              <p class="checkout-kicker">PHƯƠNG THỨC</p>
+              <h2 id="payment-title">Chuyển khoản ngân hàng</h2>
+            </div>
+            <span class="payment-badge">SEPAY</span>
+          </div>
+          <div class="qr-placeholder" role="img" aria-label="Vùng hiển thị mã QR thanh toán">
+            <span class="qr-placeholder-mark" aria-hidden="true">QR</span>
+            <p>Mã QR sẽ hiển thị khi cấu hình thông tin ngân hàng</p>
+          </div>
+          <div class="payment-status" role="status" aria-live="polite">
+            <span class="status-indicator" aria-hidden="true"></span>
+            <span><strong>Đang chờ thanh toán</strong><small>Trang này chưa nhận xác nhận từ webhook.</small></span>
+          </div>
+          <p class="integration-note">Webhook SePay cần được xác thực ở server trước khi cập nhật trạng thái đơn hàng.</p>
+        </section>
+
+        <section class="order-panel" aria-labelledby="order-title">
+          <p class="checkout-kicker">TÓM TẮT</p>
+          <h2 id="order-title">Thông tin đơn</h2>
+          <dl class="order-details">
+            <div><dt>Mã đơn</dt><dd id="order-code">Chưa có mã đơn</dd></div>
+            <div><dt>Nội dung chuyển khoản</dt><dd id="transfer-content">Chưa có nội dung</dd></div>
+            <div class="order-total"><dt>Tổng thanh toán</dt><dd id="order-amount">Chưa có số tiền</dd></div>
+          </dl>
+          <a class="checkout-home" href="/#overview">Tiếp tục xem sản phẩm</a>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "goc-setup-store",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/server/server.js",
+    "start": "node --env-file-if-exists=.env src/server/server.js",
+    "db": "json-server --watch ./src/server/data/db.json --host 127.0.0.1 --port 3001",
+    "css:watch": "npx @tailwindcss/cli -i ./src/client/styles/input.css -o ./public/assets/css/app.css --watch",
+    "build": "npx @tailwindcss/cli -i ./src/client/styles/input.css -o ./public/assets/css/app.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "json-server": "^0.17.4",
+    "tailwindcss": "^4.3.3"
+  },
+  "dependencies": {
+    "three": "^0.186.1"
+  }
+}

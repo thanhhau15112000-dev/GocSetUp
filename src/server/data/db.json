@@ -1,0 +1,582 @@
+{
+  "categories": [
+    {
+      "id": "cat-keyboard",
+      "index": "01",
+      "name": "Bàn phím",
+      "description": "Phím gọn cho góc làm việc tập trung.",
+      "image": "/assets/images/products/keyboard.webp",
+      "imageAlt": "Bàn phím HyperWork SilentKey trên nền trắng"
+    },
+    {
+      "id": "cat-mouse",
+      "index": "02",
+      "name": "Chuột",
+      "description": "Chuột không dây cho thao tác hằng ngày.",
+      "image": "/assets/images/products/mouse.jpg",
+      "imageAlt": "Chuột HyperWork Macro đặt giữa nền trắng"
+    },
+    {
+      "id": "cat-gaming-mousepad",
+      "index": "03",
+      "name": "Lót chuột gaming",
+      "description": "Bề mặt thao tác riêng cho chuột.",
+      "image": "/assets/images/products/mousepad.png",
+      "imageAlt": "Lót chuột WALLHACK SP-005 màu đen trên nền trắng"
+    },
+    {
+      "id": "cat-desk-mat",
+      "index": "04",
+      "name": "Tấm lót bàn",
+      "description": "Lót bàn cỡ lớn giúp mặt bàn trông gọn hơn.",
+      "image": "/assets/images/products/desk-mat.png",
+      "imageAlt": "Tấm lót bàn Orbitkey màu đen trên nền trắng"
+    },
+    {
+      "id": "cat-monitor-riser",
+      "index": "05",
+      "name": "Kệ nâng màn hình",
+      "description": "Nâng màn hình và tạo thêm khoảng trống dưới kệ.",
+      "image": "/assets/images/products/monitor-riser.jpg",
+      "imageAlt": "Kệ nâng màn hình HyperWork DS02 trên nền trắng"
+    },
+    {
+      "id": "cat-monitor-arm",
+      "index": "06",
+      "name": "Arm màn hình",
+      "description": "Giá treo giúp điều chỉnh vị trí màn hình.",
+      "image": "/assets/images/products/monitor-arm.png",
+      "imageAlt": "Arm màn hình HyperWork T9 Pro III trên nền trắng"
+    },
+    {
+      "id": "cat-desk-lamp",
+      "index": "07",
+      "name": "Đèn bàn",
+      "description": "Bổ sung ánh sáng trực tiếp cho mặt bàn.",
+      "image": "/assets/images/products/desk-lamp.jpg",
+      "imageAlt": "Đèn bàn HyperWork Nova DL02 trên nền trắng"
+    },
+    {
+      "id": "cat-standing-desk",
+      "index": "08",
+      "name": "Bàn nâng hạ",
+      "description": "Bàn điện hỗ trợ đổi tư thế làm việc.",
+      "image": "/assets/images/products/standing-desk.jpg",
+      "imageAlt": "Bàn nâng hạ HyperWork Active DP03 trên nền trắng"
+    },
+    {
+      "id": "cat-ergonomic-chair",
+      "index": "09",
+      "name": "Ghế công thái học",
+      "description": "Ghế hỗ trợ tư thế ngồi làm việc.",
+      "image": "/assets/images/products/chair.jpg",
+      "imageAlt": "Ghế HyperWork Airy Pro OC04 trên nền trắng"
+    },
+    {
+      "id": "cat-wrist-rest",
+      "index": "10",
+      "name": "Tựa tay bàn phím",
+      "description": "Đỡ cổ tay khi gõ phím.",
+      "image": "/assets/images/products/wrist-rest.jpg",
+      "imageAlt": "Tựa tay gỗ HyperWork trên nền trắng"
+    },
+    {
+      "id": "cat-headphone-stand",
+      "index": "11",
+      "name": "Giá treo tai nghe",
+      "description": "Treo tai nghe gọn cạnh bàn.",
+      "image": "/assets/images/products/headphone-stand.png",
+      "imageAlt": "Giá treo tai nghe HyperWork HS01 trên nền trắng"
+    },
+    {
+      "id": "cat-headphones",
+      "index": "12",
+      "name": "Tai nghe",
+      "description": "Tai nghe cho công việc và giải trí.",
+      "image": "/assets/images/products/headphones.png",
+      "imageAlt": "Tai nghe Logitech Zone Vibe 100 trên nền trắng"
+    },
+    {
+      "id": "cat-webcam",
+      "index": "13",
+      "name": "Webcam",
+      "description": "Camera gắn màn hình cho cuộc gọi trực tuyến.",
+      "image": "/assets/images/products/webcam.png",
+      "imageAlt": "Webcam Logitech Brio 500 trên nền trắng"
+    },
+    {
+      "id": "cat-laptop-stand",
+      "index": "14",
+      "name": "Giá treo laptop",
+      "description": "Kẹp laptop lên arm theo chuẩn VESA.",
+      "image": "/assets/images/products/laptop-stand.png",
+      "imageAlt": "Giá treo laptop HyperWork LT03 trên nền trắng"
+    },
+    {
+      "id": "cat-cable-management",
+      "index": "15",
+      "name": "Máng quản lý dây",
+      "description": "Giấu dây và bộ nguồn dưới mặt bàn.",
+      "image": "/assets/images/products/cable-tray.png",
+      "imageAlt": "Máng quản lý dây HyperWork CM03 trên nền trắng"
+    },
+    {
+      "id": "cat-storage-tray",
+      "index": "16",
+      "name": "Khay để đồ",
+      "description": "Khay gọn cho phụ kiện nhỏ trên bàn.",
+      "image": "/assets/images/products/storage-tray.png",
+      "imageAlt": "Khay để đồ HyperWork AT01 trên nền trắng"
+    },
+    {
+      "id": "cat-cup-holder",
+      "index": "17",
+      "name": "Kẹp cốc bàn",
+      "description": "Giữ cốc ở cạnh bàn để chừa mặt bàn trống.",
+      "image": "/assets/images/products/cup-holder.png",
+      "imageAlt": "Kẹp cốc HyperWork CH01 trên nền trắng"
+    },
+    {
+      "id": "cat-footrest",
+      "index": "18",
+      "name": "Gác chân",
+      "description": "Hỗ trợ đặt chân khi ngồi làm việc.",
+      "image": "/assets/images/products/footrest.png",
+      "imageAlt": "Gác chân HyperWork FR01 trên nền trắng"
+    },
+    {
+      "id": "cat-tumbler",
+      "index": "19",
+      "name": "Bình giữ nhiệt",
+      "description": "Bình cá nhân đặt cạnh góc làm việc.",
+      "image": "/assets/images/products/tumbler.png",
+      "imageAlt": "Bình giữ nhiệt HyperWork TC01 trên nền trắng"
+    },
+    {
+      "id": "cat-magnetic-cable-holder",
+      "index": "20",
+      "name": "Kẹp dây từ tính",
+      "description": "Giữ đầu dây sạc cố định trên mặt bàn.",
+      "image": "/assets/images/products/cable-holder.jpg",
+      "imageAlt": "Kẹp dây từ tính Orbitkey trên nền trắng"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-silentkey-ts01",
+      "slug": "silentkey-wireless-ts01",
+      "name": "SilentKey Wireless TS01",
+      "category": "Bàn phím",
+      "categoryID": "cat-keyboard",
+      "image": "/assets/images/products/keyboard.webp",
+      "description": "Bàn phím không dây gọn cho góc làm việc tập trung.",
+      "price": {
+        "amount": 784000,
+        "currency": "VND",
+        "sourceName": "Shopee Việt Nam",
+        "sourceUrl": "https://shopee.vn/B%C3%A0n-ph%C3%ADm-kh%C3%B4ng-d%C3%A2y-HyperWork-SilentKey-TS01-H%C3%A0ng-Ch%C3%ADnh-H%C3%A3ng-i.1796861180.28944549102",
+        "seller": "Infitech Việt Nam",
+        "checkedAt": "2026-10-12",
+        "note": "Giá listing tham khảo; có thể đổi theo màu và voucher."
+      },
+      "stockQuantity": 12,
+      "receivedAt": "2026-10-12"
+    },
+    {
+      "id": "prod-wallhack-sp005",
+      "slug": "black-glass-mousepad",
+      "legacySlug": "sp-005-black-glass-mousepad",
+      "code": "SP-005",
+      "name": "Black Glass Mousepad",
+      "category": "Lót chuột gaming",
+      "categoryID": "cat-gaming-mousepad",
+      "image": "/assets/images/products/mousepad.png",
+      "description": "Bề mặt kính dành cho thao tác chuột trong góc setup.",
+      "price": {
+        "amount": 272.65,
+        "currency": "SGD",
+        "sourceName": "Shopee Singapore",
+        "sourceUrl": "https://shopee.sg/WALLHACK-SP-005-Black-Glass-Gaming-Mousepad-510x440mm-2.5mm-Tempered-Glass-Speed%E3%80%90Direct-from-Japan%E3%80%91-i.1241206651.53703989632",
+        "seller": "Soul of Japan",
+        "checkedAt": "2026-10-12",
+        "note": "Listing nước ngoài; chưa gồm vận chuyển, thuế và phí nhập khẩu."
+      },
+      "stockQuantity": 4,
+      "receivedAt": "2026-10-10"
+    },
+    {
+      "id": "prod-headphone-stand-hs01",
+      "slug": "headphone-stand-hs01",
+      "name": "Headphone Stand HS01",
+      "category": "Giá treo tai nghe",
+      "categoryID": "cat-headphone-stand",
+      "image": "/assets/images/products/headphone-stand.png",
+      "description": "Giải pháp đặt tai nghe gọn trên hoặc cạnh bàn.",
+      "price": {
+        "amount": 439000,
+        "currency": "VND",
+        "sourceName": "Shopee Việt Nam",
+        "sourceUrl": "https://shopee.vn/Gi%C3%A1-%C4%91%E1%BB%A1-tai-nghe-HyperWork-HS01-i.99405239.26453937596",
+        "seller": "HYPERWORK OFFICIAL STORE",
+        "checkedAt": "2026-10-12",
+        "note": "Giá tham khảo từ gian hàng chính hãng."
+      },
+      "stockQuantity": 8,
+      "receivedAt": "2026-10-08"
+    },
+    {
+      "id": "prod-brio-500",
+      "slug": "brio-500",
+      "name": "Brio 500",
+      "category": "Webcam",
+      "categoryID": "cat-webcam",
+      "image": "/assets/images/products/webcam.png",
+      "description": "Webcam tham khảo cho góc làm việc có họp trực tuyến.",
+      "price": {
+        "amount": 2784000,
+        "currency": "VND",
+        "sourceName": "Shopee Việt Nam",
+        "sourceUrl": "https://shopee.vn/Webcam-Logitech-Brio-500-Full-HD-Mic-k%C3%A9p-gi%E1%BA%A3m-90-%E1%BB%93n-Ch%E1%BB%89nh-s%C3%A1ng-Show-mode-Ch%C3%ADnh-h%C3%A3ng-B%E1%BA%A3o-h%C3%A0nh-12-th%C3%A1ng-i.1930855863.42384547250",
+        "seller": "An Khang IT Store",
+        "checkedAt": "2026-10-12",
+        "note": "Giá sau voucher trên listing lúc tra cứu; có thể thay đổi."
+      },
+      "stockQuantity": 6,
+      "receivedAt": "2026-10-07"
+    },
+    {
+      "id": "prod-cm03",
+      "slug": "cable-management-tray-cm03",
+      "name": "Cable Management Tray CM03",
+      "category": "Máng quản lý dây",
+      "categoryID": "cat-cable-management",
+      "image": "/assets/images/products/cable-tray.png",
+      "description": "Phụ kiện giúp gom dây và bộ nguồn dưới mặt bàn.",
+      "price": {
+        "amount": 499000,
+        "currency": "VND",
+        "sourceName": "Shopee Việt Nam",
+        "sourceUrl": "https://shopee.vn/Khay-%C4%91i-d%C3%A2y-HyperWork-CM03-i.99405239.29661536408",
+        "seller": "HYPERWORK OFFICIAL STORE",
+        "checkedAt": "2026-10-12",
+        "note": "Mức thấp nhất trong các phân loại hiển thị; giá thay đổi theo phân loại."
+      },
+      "stockQuantity": 10,
+      "receivedAt": "2026-09-20"
+    },
+    {
+      "id": "prod-orbitkey-desk-mat-large",
+      "slug": "desk-mat-black-large",
+      "name": "Desk Mat - Black / Large",
+      "category": "Tấm lót bàn",
+      "categoryID": "cat-desk-mat",
+      "image": "/assets/images/products/desk-mat.png",
+      "description": "Tấm lót cỡ lớn tạo vùng thao tác riêng trên mặt bàn.",
+      "price": {
+        "amount": 99.9,
+        "currency": "USD",
+        "sourceName": "Orbitkey Asia",
+        "sourceUrl": "https://www.orbitkey.asia/collections/desk-mats",
+        "checkedAt": "2026-10-12",
+        "note": "Giá hãng bằng USD; chưa gồm phí giao hàng, thuế và quy đổi sang VND."
+      },
+      "stockQuantity": 0,
+      "receivedAt": "2026-09-28"
+    },
+    {
+      "id": "prod-zone-vibe-100",
+      "slug": "zone-vibe-100",
+      "name": "Zone Vibe 100",
+      "category": "Tai nghe",
+      "categoryID": "cat-headphones",
+      "image": "/assets/images/products/headphones.png",
+      "description": "Tai nghe tham khảo cho công việc và giải trí.",
+      "price": {
+        "amount": 2439000,
+        "currency": "VND",
+        "sourceName": "Shopee Việt Nam",
+        "sourceUrl": "https://shopee.vn/Tai-nghe-kh%C3%B4ng-d%C3%A2y-Logitech-Zone-Vibe-100-Nh%E1%BA%B9-micr%C3%B4-kh%E1%BB%AD-%E1%BB%93n-Bluetooth-%C4%91a-%C4%91i%E1%BB%83m-Google-Meet-Zoom-i.52679373.11498167591",
+        "seller": "LOGITECH OFFICIAL STORE",
+        "checkedAt": "2026-10-12",
+        "note": "Giá listing gian hàng chính hãng; khuyến mãi có thể thay đổi."
+      },
+      "stockQuantity": 5,
+      "receivedAt": "2026-08-15"
+    },
+    {
+      "id": "prod-heat-lock-tc01",
+      "slug": "heat-lock-tumbler-tc01",
+      "name": "Heat Lock Tumbler TC01",
+      "category": "Bình giữ nhiệt",
+      "categoryID": "cat-tumbler",
+      "image": "/assets/images/products/tumbler.png",
+      "description": "Bình cá nhân đặt cạnh góc làm việc hằng ngày.",
+      "price": {
+        "amount": 269000,
+        "currency": "VND",
+        "sourceName": "Shopee Việt Nam",
+        "sourceUrl": "https://shopee.vn/C%E1%BB%91c-gi%E1%BB%AF-nhi%E1%BB%87t-HyperWork-Heat-Lock-TC01-(h%C3%A0ng-ch%C3%ADnh-h%C3%A3ng)-i.555217549.28638816028",
+        "seller": "OwlGaming Store",
+        "checkedAt": "2026-10-12",
+        "note": "Giá listing tham khảo; có thể đổi theo phân loại và voucher."
+      },
+      "stockQuantity": 9,
+      "receivedAt": "2026-09-05"
+    },
+    {
+      "id": "prod-hyperwork-macro",
+      "slug": "hyperwork-macro-wireless-mouse",
+      "name": "HyperWork Macro Wireless Mouse",
+      "category": "Chuột",
+      "categoryID": "cat-mouse",
+      "image": "/assets/images/products/mouse.jpg",
+      "description": "Chuột không dây công thái học trọng lượng nhẹ cho công việc và tác vụ hằng ngày.",
+      "price": {
+        "amount": 890000,
+        "currency": "VND",
+        "sourceName": "HyperWork Việt Nam",
+        "sourceUrl": "https://hyperwork.vn/products/macro-wireless-mouse",
+        "seller": "HyperWork Store",
+        "checkedAt": "2026-10-15",
+        "note": "Giá niêm yết tham khảo trên trang chính hãng."
+      },
+      "stockQuantity": 15,
+      "receivedAt": "2026-10-20"
+    },
+    {
+      "id": "prod-hyperwork-ds02",
+      "slug": "hyperwork-monitor-riser-ds02",
+      "name": "HyperWork DS02 Monitor Riser",
+      "category": "Kệ nâng màn hình",
+      "categoryID": "cat-monitor-riser",
+      "image": "/assets/images/products/monitor-riser.jpg",
+      "description": "Kệ nâng màn hình bằng kim loại kết hợp gỗ giúp tối ưu tư thế nhìn và tạo khoảng trống bàn.",
+      "price": {
+        "amount": 850000,
+        "currency": "VND",
+        "sourceName": "HyperWork Việt Nam",
+        "sourceUrl": "https://hyperwork.vn/products/hyperwork-monitor-riser-ds02",
+        "seller": "HyperWork Store",
+        "checkedAt": "2026-10-15",
+        "note": "Giá niêm yết tham khảo trên trang chính hãng."
+      },
+      "stockQuantity": 7,
+      "receivedAt": "2026-10-20"
+    },
+    {
+      "id": "prod-hyperwork-t9-pro-iii",
+      "slug": "hyperwork-t9-pro-iii-monitor-arm",
+      "name": "HyperWork T9 Pro III Monitor Arm",
+      "category": "Arm màn hình",
+      "categoryID": "cat-monitor-arm",
+      "image": "/assets/images/products/monitor-arm.png",
+      "description": "Tay nâng màn hình đơn chịu tải lớn, trợ lực lò xo cơ khí chính xác.",
+      "price": {
+        "amount": 1190000,
+        "currency": "VND",
+        "sourceName": "HyperWork Việt Nam",
+        "sourceUrl": "https://hyperwork.vn/products/hyperwork-t9-pro-iii-monitor-stand",
+        "seller": "HyperWork Store",
+        "checkedAt": "2026-10-15",
+        "note": "Giá niêm yết tham khảo trên trang chính hãng."
+      },
+      "stockQuantity": 9,
+      "receivedAt": "2026-10-20"
+    },
+    {
+      "id": "prod-hyperwork-nova-dl02",
+      "slug": "hyperwork-nova-desk-lamp-dl02",
+      "name": "HyperWork Nova Desk Lamp DL02",
+      "category": "Đèn bàn",
+      "categoryID": "cat-desk-lamp",
+      "image": "/assets/images/products/desk-lamp.jpg",
+      "description": "Đèn kẹp bàn công thái học góc chiếu rộng với điều khiển cảm ứng đa mức sáng.",
+      "price": {
+        "amount": 990000,
+        "currency": "VND",
+        "sourceName": "HyperWork Việt Nam",
+        "sourceUrl": "https://hyperwork.vn/products/den-ban-hyperwork-nova-dl02",
+        "seller": "HyperWork Store",
+        "checkedAt": "2026-10-15",
+        "note": "Giá niêm yết tham khảo trên trang chính hãng."
+      },
+      "stockQuantity": 11,
+      "receivedAt": "2026-10-20"
+    },
+    {
+      "id": "prod-hyperwork-active-dp03",
+      "slug": "hyperwork-active-standing-desk-dp03",
+      "name": "HyperWork Active Standing Desk DP03",
+      "category": "Bàn nâng hạ",
+      "categoryID": "cat-standing-desk",
+      "image": "/assets/images/products/standing-desk.jpg",
+      "description": "Bàn nâng hạ 2 motor chuyển động êm ái, bộ nhớ vị trí thông minh.",
+      "price": {
+        "amount": 5490000,
+        "currency": "VND",
+        "sourceName": "HyperWork Việt Nam",
+        "sourceUrl": "https://hyperwork.vn/products/hyperwork-active-standing-desk-dp03-1",
+        "seller": "HyperWork Store",
+        "checkedAt": "2026-10-15",
+        "note": "Giá niêm yết khung bàn tham khảo trên trang chính hãng."
+      },
+      "stockQuantity": 3,
+      "receivedAt": "2026-10-20"
+    },
+    {
+      "id": "prod-hyperwork-airy-pro-oc04",
+      "slug": "hyperwork-airy-pro-ergonomic-chair-oc04",
+      "name": "HyperWork Airy Pro Ergonomic Chair OC04",
+      "category": "Ghế công thái học",
+      "categoryID": "cat-ergonomic-chair",
+      "image": "/assets/images/products/chair.jpg",
+      "description": "Ghế lưới công thái học hỗ trợ tựa lưng thích ứng và đệm đỡ thắt lưng đa điểm.",
+      "price": {
+        "amount": 3890000,
+        "currency": "VND",
+        "sourceName": "HyperWork Việt Nam",
+        "sourceUrl": "https://hyperwork.vn/products/airy-pro-ergonomic-chair-oc04-1",
+        "seller": "HyperWork Store",
+        "checkedAt": "2026-10-15",
+        "note": "Giá niêm yết tham khảo trên trang chính hãng."
+      },
+      "stockQuantity": 4,
+      "receivedAt": "2026-10-20"
+    },
+    {
+      "id": "prod-hyperwork-walnut-wr01",
+      "slug": "hyperwork-walnut-keyboard-wrist-rest-wr01",
+      "name": "HyperWork Walnut Keyboard Wrist Rest WR01",
+      "category": "Tựa tay bàn phím",
+      "categoryID": "cat-wrist-rest",
+      "image": "/assets/images/products/wrist-rest.jpg",
+      "description": "Kê tay gỗ óc chó tự nhiên gia công vát góc thoải mái cho cổ tay khi gõ phím lâu.",
+      "price": {
+        "amount": 320000,
+        "currency": "VND",
+        "sourceName": "HyperWork Việt Nam",
+        "sourceUrl": "https://hyperwork.vn/products/hyperwork-walnut-wood-keyboard-wrist-rest",
+        "seller": "HyperWork Store",
+        "checkedAt": "2026-10-15",
+        "note": "Giá niêm yết tham khảo trên trang chính hãng."
+      },
+      "stockQuantity": 20,
+      "receivedAt": "2026-10-20"
+    },
+    {
+      "id": "prod-hyperwork-lt03",
+      "slug": "hyperwork-laptop-stand-lt03",
+      "name": "HyperWork Laptop Stand LT03",
+      "category": "Giá treo laptop",
+      "categoryID": "cat-laptop-stand",
+      "image": "/assets/images/products/laptop-stand.png",
+      "description": "Khay kẹp đỡ laptop ngàm VESA gắn trực tiếp vào arm màn hình giúp giải phóng mặt bàn.",
+      "price": {
+        "amount": 350000,
+        "currency": "VND",
+        "sourceName": "HyperWork Việt Nam",
+        "sourceUrl": "https://hyperwork.vn/products/hyperwork-laptop-stand-lt03",
+        "seller": "HyperWork Store",
+        "checkedAt": "2026-10-15",
+        "note": "Giá niêm yết tham khảo trên trang chính hãng."
+      },
+      "stockQuantity": 14,
+      "receivedAt": "2026-10-20"
+    },
+    {
+      "id": "prod-hyperwork-storage-tray-at01",
+      "slug": "hyperwork-storage-tray-at01",
+      "name": "HyperWork Storage Tray AT01",
+      "category": "Khay để đồ",
+      "categoryID": "cat-storage-tray",
+      "image": "/assets/images/products/storage-tray.png",
+      "description": "Khay đựng phụ kiện bàn làm việc thiết kế ngăn thông minh, giữ các món đồ nhỏ ngăn nắp.",
+      "price": {
+        "amount": 280000,
+        "currency": "VND",
+        "sourceName": "HyperWork Việt Nam",
+        "sourceUrl": "https://hyperwork.vn/products/hyperwork-storage-tray-at01",
+        "seller": "HyperWork Store",
+        "checkedAt": "2026-10-15",
+        "note": "Giá niêm yết tham khảo trên trang chính hãng."
+      },
+      "stockQuantity": 18,
+      "receivedAt": "2026-10-20"
+    },
+    {
+      "id": "prod-hyperwork-cup-holder-ch01",
+      "slug": "hyperwork-desk-cup-holder-ch01",
+      "name": "HyperWork Desk Cup Holder CH01",
+      "category": "Kẹp cốc bàn",
+      "categoryID": "cat-cup-holder",
+      "image": "/assets/images/products/cup-holder.png",
+      "description": "Giá kẹp ly nước cạnh bàn tích hợp móc treo tai nghe tiện lợi, tránh đổ nước vào thiết bị.",
+      "price": {
+        "amount": 290000,
+        "currency": "VND",
+        "sourceName": "HyperWork Việt Nam",
+        "sourceUrl": "https://hyperwork.vn/products/hyperwork-desk-cup-holder-with-integrated-hanger-ch01",
+        "seller": "HyperWork Store",
+        "checkedAt": "2026-10-15",
+        "note": "Giá niêm yết tham khảo trên trang chính hãng."
+      },
+      "stockQuantity": 22,
+      "receivedAt": "2026-10-20"
+    },
+    {
+      "id": "prod-hyperwork-footrest-fr01",
+      "slug": "hyperwork-ergonomic-footrest-fr01",
+      "name": "HyperWork Ergonomic Footrest FR01",
+      "category": "Gác chân",
+      "categoryID": "cat-footrest",
+      "image": "/assets/images/products/footrest.png",
+      "description": "Kệ để chân công thái học điều chỉnh góc nghiêng tự nhiên, giảm áp lực lên đùi và hông.",
+      "price": {
+        "amount": 590000,
+        "currency": "VND",
+        "sourceName": "HyperWork Việt Nam",
+        "sourceUrl": "https://hyperwork.vn/products/hyperwork-ergonomic-footrest-fr01",
+        "seller": "HyperWork Store",
+        "checkedAt": "2026-10-15",
+        "note": "Giá niêm yết tham khảo trên trang chính hãng."
+      },
+      "stockQuantity": 8,
+      "receivedAt": "2026-10-20"
+    },
+    {
+      "id": "prod-orbitkey-magnetic-cable-holder",
+      "slug": "orbitkey-magnetic-cable-holder",
+      "name": "Orbitkey Magnetic Cable Holder",
+      "category": "Kẹp dây từ tính",
+      "categoryID": "cat-magnetic-cable-holder",
+      "image": "/assets/images/products/cable-holder.jpg",
+      "description": "Kẹp dây sạc nam châm hít chặt cố định đầu dây cáp trên bàn hoặc mép lót bàn Orbitkey.",
+      "price": {
+        "amount": 16.9,
+        "currency": "USD",
+        "sourceName": "Orbitkey",
+        "sourceUrl": "https://www.orbitkey.com/products/magnetic-cable-holder",
+        "checkedAt": "2026-10-15",
+        "note": "Giá hãng bằng USD; chưa bao gồm thuế và phí giao hàng quốc tế."
+      },
+      "stockQuantity": 12,
+      "receivedAt": "2026-10-20"
+    }
+  ],
+  "sales": [
+    {
+      "id": "sale-new-arrival",
+      "type": "new-arrival",
+      "name": "Hàng mới về",
+      "enabled": true,
+      "maxAgeDays": 7,
+      "discountPercent": 10
+    }
+  ],
+  "exchangeRates": {
+    "note": "Tỷ giá tham khảo (ước tính) chỉ dùng để sắp xếp sản phẩm theo giá, không dùng để hiển thị hay thanh toán",
+    "VND": 1,
+    "USD": 25400,
+    "SGD": 19500
+  }
+}
