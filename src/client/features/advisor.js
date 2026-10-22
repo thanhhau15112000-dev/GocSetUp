@@ -161,12 +161,6 @@ export function initializeAdvisor(products) {
     window.location.hash = '#/setup-ai';
   }
 
-  function handleChatKeydown(event) {
-    if (event.target !== chatInput || event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
-    event.preventDefault();
-    chatForm?.requestSubmit();
-  }
-
   function handleChatInput() {
     if (chatNotice) chatNotice.textContent = '';
   }
@@ -174,7 +168,6 @@ export function initializeAdvisor(products) {
   form.addEventListener('input', render);
   section.addEventListener('click', handleViewClick);
   chatForm?.addEventListener('submit', handleChatSubmit);
-  chatForm?.addEventListener('keydown', handleChatKeydown);
   chatInput?.addEventListener('input', handleChatInput);
   render();
 
@@ -182,7 +175,6 @@ export function initializeAdvisor(products) {
     form.removeEventListener('input', render);
     section.removeEventListener('click', handleViewClick);
     chatForm?.removeEventListener('submit', handleChatSubmit);
-    chatForm?.removeEventListener('keydown', handleChatKeydown);
     chatInput?.removeEventListener('input', handleChatInput);
   };
 }

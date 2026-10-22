@@ -15,6 +15,20 @@ function renderPurposeTabs() {
     .join('');
 }
 
+// Sits under the filters, level with the totals footer, and hands the question to the full AI chat.
+function renderChatPrompt() {
+  return (
+    '<form class="relative grid min-h-[4.25rem] shrink-0 content-center border-t border-line px-5 py-3 sm:px-7" data-advisor-chat-form>' +
+    '<p class="absolute bottom-full left-5 mb-1.5 text-[11px] text-sale sm:left-7" data-advisor-chat-notice role="status" aria-live="polite"></p>' +
+    '<div class="flex items-center gap-2 rounded-lg border border-line bg-paper p-1 transition-colors focus-within:border-ink/40">' +
+    '<label class="' + mono + ' flex h-8 shrink-0 items-center border-r border-line pl-1.5 pr-2.5 text-muted" for="advisor-chat-input">Hỏi AI</label>' +
+    '<input class="h-8 min-w-0 flex-1 text-ellipsis bg-transparent text-sm outline-none placeholder:text-muted/80" id="advisor-chat-input" name="message" type="text" maxlength="4000" autocomplete="off" placeholder="Bàn nhỏ, setup dưới 3 triệu…" />' +
+    '<button class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent text-sm font-semibold text-accent-text transition-opacity hover:opacity-80" type="submit" aria-label="Gửi câu hỏi cho chuyên gia AI">↑</button>' +
+    '</div>' +
+    '</form>'
+  );
+}
+
 // One shared card contains the current rule-based advisor and a prompt handoff to the full AI chat.
 export function renderSetupAdvisor() {
   return (
@@ -28,13 +42,13 @@ export function renderSetupAdvisor() {
     '</div>' +
     '<div class="advisor-main-grid grid min-h-0 flex-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">' +
 
-    '<form class="advisor-form flex min-h-0 flex-col border-b border-line md:border-b-0 md:border-r" id="advisor-form" onsubmit="return false">' +
+    '<div class="advisor-form flex min-h-0 flex-col md:border-r md:border-line">' +
     '<header class="flex flex-col gap-1.5 px-5 pb-4 pt-5 sm:px-7">' +
     '<p class="' + mono + ' text-muted">04 / Tư vấn</p>' +
     '<h2 id="advisor-title" class="text-2xl font-semibold leading-none tracking-tight">Sắp xếp góc làm việc</h2>' +
     '<p class="text-sm text-muted">Chọn nhu cầu và ngân sách để lọc sản phẩm đang có.</p>' +
     '</header>' +
-    '<div class="flex min-h-0 flex-1 flex-col gap-5 px-5 pb-5 sm:px-7">' +
+    '<form class="flex min-h-0 flex-1 flex-col gap-5 px-5 pb-5 sm:px-7" id="advisor-form" onsubmit="return false">' +
     '<div class="grid gap-2"><span class="text-sm font-medium" id="purpose-label">Nhu cầu chính</span>' +
     '<div class="flex rounded-lg bg-panel p-1" role="radiogroup" aria-labelledby="purpose-label">' + renderPurposeTabs() + '</div></div>' +
     '<div class="grid gap-3"><div class="flex items-center justify-between"><label class="text-sm font-medium" for="advisor-budget">Ngân sách (VND)</label>' +
@@ -45,8 +59,9 @@ export function renderSetupAdvisor() {
     '<span class="grid gap-0.5"><span class="text-sm font-medium">Chỉ hàng đang giảm giá</span><span class="text-xs text-muted">Lọc theo sản phẩm đang giảm giá</span></span>' +
     '<input class="ui-switch" id="advisor-sale-only" name="saleOnly" type="checkbox" role="switch" />' +
     '</label>' +
-    '</div>' +
     '</form>' +
+    renderChatPrompt() +
+    '</div>' +
 
     '<section class="advisor-results flex min-h-0 flex-col" aria-labelledby="advisor-results-title" aria-live="polite">' +
     '<header class="flex items-start justify-between gap-3 px-5 pb-3 pt-5 sm:px-7">' +
@@ -55,23 +70,10 @@ export function renderSetupAdvisor() {
     '<span class="' + mono + ' inline-flex h-6 items-center rounded-full border border-line px-2.5 tabular-nums" data-advisor-count>0</span>' +
     '</header>' +
     '<ul class="flex min-h-0 flex-1 flex-col divide-y divide-line overflow-y-auto px-5 sm:px-7" data-advisor-list></ul>' +
-    '<footer class="grid shrink-0 gap-1 border-t border-line px-5 py-3 sm:px-7" data-advisor-totals></footer>' +
+    '<footer class="grid min-h-[4.25rem] shrink-0 content-center gap-1 border-t border-line px-5 py-3 sm:px-7" data-advisor-totals></footer>' +
     '</section>' +
     '</div>' +
 
-    '<footer class="advisor-chat-cta grid shrink-0 gap-3 border-t border-line bg-paper/60 p-4 sm:p-5 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:items-center">' +
-    '<div class="grid gap-1"><p class="' + mono + ' text-muted">HỎI CHUYÊN GIA SETUP</p>' +
-    '<h3 class="text-sm font-semibold">Cần tư vấn theo cách riêng?</h3>' +
-    '<p class="text-xs leading-5 text-muted">Nhập câu hỏi; chuyên gia AI sẽ mở phần trò chuyện để trả lời.</p></div>' +
-    '<form class="grid gap-1.5" data-advisor-chat-form>' +
-    '<label class="sr-only" for="advisor-chat-input">Câu hỏi cho chuyên gia setup</label>' +
-    '<div class="flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface p-1.5 focus-within:border-ink/40">' +
-    '<textarea class="min-h-8 max-h-20 min-w-0 flex-1 resize-none bg-transparent px-2 py-1.5 text-sm leading-5 outline-none placeholder:text-muted/80" id="advisor-chat-input" name="message" rows="1" maxlength="4000" placeholder="Ví dụ: bàn nhỏ, cần setup làm việc dưới 3 triệu…"></textarea>' +
-    '<button class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md bg-accent px-3 text-xs font-medium text-accent-text transition-opacity hover:opacity-80" type="submit">Hỏi <span aria-hidden="true">↗</span></button>' +
-    '</div>' +
-    '<p class="min-h-4 text-[10px] text-sale" data-advisor-chat-notice role="status" aria-live="polite"></p>' +
-    '</form>' +
-    '</footer>' +
     '</section>' +
     '</div>' +
     '</section>'
