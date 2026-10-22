@@ -13,7 +13,6 @@ export function renderStudioPage() {
     '<header class="shrink-0 pb-3 border-b border-line">' +
     '<p class="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">05 / Studio 3D</p>' +
     '<h1 class="mt-1 text-2xl font-semibold leading-tight tracking-[-0.03em] text-ink">Thiết kế góc của bạn.</h1>' +
-    '<p class="mt-1 text-xs leading-5 text-muted">Không gian 3D tương tác. Tùy chỉnh góc nhìn, ánh sáng và bố cục các món đồ.</p>' +
     '</header>' +
 
     '<div class="flex-1 min-h-0 overflow-y-auto py-3 space-y-4 pr-1">' +

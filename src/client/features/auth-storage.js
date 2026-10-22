@@ -1,5 +1,7 @@
 const accountsKey = 'goc-setup:accounts:v1';
 const sessionKey = 'goc-setup:session:v1';
+// Admin credentials live for this tab only; the server checks them on every admin request.
+const adminTokenKey = 'goc-setup:admin-token';
 const passwordIterations = 120000;
 
 function readAccounts() {
@@ -134,7 +136,51 @@ export async function loginAccount({ email, password }) {
   }
 }
 
+export function getAdminToken() {
+  try {
+    return sessionStorage.getItem(adminTokenKey) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function clearAdminToken() {
+  try {
+    sessionStorage.removeItem(adminTokenKey);
+  } catch {
+    // Nothing is stored when sessionStorage is unavailable.
+  }
+}
+
+export async function loginAdmin({ email, password }) {
+  const cleanEmail = email.trim().toLowerCase();
+  const token = encodeBase64(new TextEncoder().encode(cleanEmail + ':' + password));
+  let response;
+  try {
+    response = await fetch('/api/admin/collections', {
+      headers: { Accept: 'application/json', Authorization: 'Basic ' + token },
+    });
+  } catch {
+    return { ok: false, message: 'Không kết nối được máy chủ.' };
+  }
+  if (!response.ok) {
+    const payload = await response.json().catch(() => ({}));
+    return { ok: false, message: payload.error || 'Email hoặc mật khẩu quản trị không đúng.' };
+  }
+
+  const account = { name: 'Quản trị viên', email: cleanEmail };
+  try {
+    sessionStorage.setItem(adminTokenKey, token);
+    storeSession(account);
+  } catch {
+    clearAdminToken();
+    return { ok: false, message: 'Không thể lưu phiên đăng nhập trên trình duyệt này.' };
+  }
+  return { ok: true, account };
+}
+
 export function logoutAccount() {
+  clearAdminToken();
   try {
     localStorage.removeItem(sessionKey);
   } catch {

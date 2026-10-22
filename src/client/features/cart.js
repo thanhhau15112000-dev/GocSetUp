@@ -80,7 +80,7 @@ function renderTotals(items, productsById) {
   const lines = [...totals].map(([currency, amount]) => (
     '<p class="flex items-baseline justify-between font-mono text-sm"><span class="text-[11px] uppercase text-muted">Tạm tính</span><span class="font-semibold tabular-nums">' + escapeHtml(formatPrice({ amount: Math.round(amount * 100) / 100, currency })) + '</span></p>'
   ));
-  if (unpriced > 0) lines.push('<p class="text-[11px] text-muted">' + unpriced + ' sản phẩm chưa có giá nên chưa tính vào tạm tính.</p>');
+  if (unpriced > 0) lines.push('<p class="text-[11px] text-muted">' + unpriced + ' sản phẩm chưa có giá.</p>');
   return lines.join('');
 }
 
@@ -214,10 +214,10 @@ export function initializeCart(products) {
 
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
     checkoutBody.innerHTML =
-      '<div class="grid gap-1.5"><h2 id="checkout-title" class="text-lg font-semibold tracking-tight">Tạm tính đơn hàng</h2>' +
-      '<p class="text-sm text-muted">' + count + ' sản phẩm trong đơn.</p></div>' +
+      '<div class="grid gap-1.5"><h2 id="checkout-title" class="text-lg font-semibold tracking-tight">Xác nhận đơn hàng</h2>' +
+      '<p class="text-sm text-muted">' + count + ' sản phẩm</p></div>' +
       '<div class="grid gap-1 rounded-lg border border-line p-3">' + renderTotals(cart, productsById) + '</div>' +
-      '<p class="text-xs text-muted">M sẽ hoàn tất thanh toán trên SePay Sandbox. Tồn kho chỉ trừ sau khi SePay xác nhận giao dịch.</p>' +
+      '<p class="text-xs text-muted">Thanh toán bằng chuyển khoản qua SePay.</p>' +
       '<div class="flex justify-end gap-2"><button class="' + dialogButton + ' border border-line hover:bg-panel" type="button" data-checkout-cancel>Quay lại</button>' +
       '<button class="' + dialogButton + ' bg-accent text-accent-text" type="button" data-checkout-confirm>Tiếp tục thanh toán</button></div>';
     dialog.close();
@@ -240,7 +240,7 @@ export function initializeCart(products) {
       if (!response.ok) throw new Error(result.error || 'Chưa tạo được đơn thanh toán. Thử lại nhé.');
       if (result.action !== 'https://pay-sandbox.sepay.vn/v1/checkout/init'
         || !result.fields || typeof result.fields !== 'object') {
-        throw new Error('Phản hồi checkout SePay không hợp lệ.');
+        throw new Error('Chưa tạo được đơn thanh toán. Thử lại nhé.');
       }
       rememberPaymentOwner(result.fields.order_invoice_number, session.email);
 

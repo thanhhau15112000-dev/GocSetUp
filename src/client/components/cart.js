@@ -4,7 +4,7 @@ function renderLoginPrompt() {
     '<dialog id="login-required-dialog" class="alert-dialog" aria-labelledby="login-required-title" aria-describedby="login-required-text">' +
     '<div class="grid gap-4 p-5">' +
     '<div class="grid gap-1.5"><h2 id="login-required-title" class="text-lg font-semibold tracking-tight">Cần đăng nhập</h2>' +
-    '<p id="login-required-text" class="text-sm text-muted">Bạn cần đăng nhập để dùng giỏ hàng và thêm sản phẩm.</p></div>' +
+    '<p id="login-required-text" class="text-sm text-muted">Đăng nhập để thêm sản phẩm vào giỏ.</p></div>' +
     '<div class="flex justify-end gap-2">' +
     '<button class="inline-flex h-9 items-center rounded-md border border-line px-4 text-sm font-medium hover:bg-panel" type="button" data-login-dismiss>Để sau</button>' +
     '<a class="inline-flex h-9 items-center rounded-md bg-accent px-4 text-sm font-medium text-accent-text" href="#/login" data-login-dismiss>Đăng nhập</a>' +
@@ -24,7 +24,6 @@ export function renderCartWidget() {
     '<footer class="grid gap-3 border-t border-line px-5 py-4 sm:px-7">' +
     '<div class="grid gap-1" data-cart-total></div>' +
     '<button class="inline-flex h-11 w-full items-center justify-center rounded-full bg-accent font-mono text-[11px] uppercase tracking-[0.08em] text-accent-text transition-transform active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-panel disabled:text-muted" type="button" data-cart-checkout disabled>Đặt hàng</button>' +
-    '<p class="text-[11px] leading-5 text-muted">Giỏ hàng được lưu trên trình duyệt này; chưa tích hợp thanh toán.</p>' +
     '</footer>' +
     '</div>' +
     '</dialog>' +

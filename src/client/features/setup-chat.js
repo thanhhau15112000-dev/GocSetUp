@@ -291,7 +291,7 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
     }
 
     if (heading) heading.textContent = 'Bạn muốn biết gì về sản phẩm này?';
-    if (intro) intro.textContent = 'Mình đã gửi thông tin sản phẩm cho AI. Bạn có thể hỏi về công năng, mức phù hợp hoặc thông tin còn thiếu.';
+    if (intro) intro.textContent = 'Hỏi về công năng hoặc mức độ phù hợp với góc của bạn.';
     input.placeholder = 'Hỏi về công năng hoặc mức phù hợp của sản phẩm…';
     const contextSuggestions = [
       'Sản phẩm này có phù hợp nhu cầu của mình không?',

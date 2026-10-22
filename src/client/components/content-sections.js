@@ -35,7 +35,6 @@ export function renderCategories(categories, products) {
     '<div class="relative z-10 shrink-0 lg:w-[min(24rem,30vw)] lg:pb-2">' +
     '<p class="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">02 / Danh mục</p>' +
     '<h2 id="categories-title" class="mt-3 text-4xl font-medium uppercase leading-none tracking-[-0.04em] sm:text-5xl">Danh mục<br />setup</h2>' +
-    '<p class="mt-3 max-w-xs text-sm leading-6 text-muted">' + categories.length + ' nhóm thiết bị và phụ kiện cho góc làm việc hằng ngày.</p>' +
     '</div>' +
     '<ul class="relative z-10 grid min-h-0 flex-1 grid-flow-col grid-cols-2 gap-x-6 xl:mr-[min(19rem,20vw)] lg:self-stretch lg:content-center lg:gap-x-10" style="grid-template-rows:repeat(' + Math.ceil(categories.length / 2) + ',auto)">' + rows + '</ul>' +
     '</section>'

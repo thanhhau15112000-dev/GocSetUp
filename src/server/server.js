@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { handlePaymentRequest } from './payments.js';
+import { handleAdminRequest } from './admin.js';
 import { applySales, todayInStoreTimezone } from './sales.js';
 import { parseRates, withReferencePrices } from './rates.js';
 
@@ -205,7 +206,7 @@ function containsPromptInjection(text) {
   return patterns.some((pattern) => pattern.test(normalized));
 }
 
-const outOfScopeReply = 'Mình chỉ hỗ trợ tư vấn góc làm việc/gaming, cách bố trí bàn, ánh sáng, thiết bị và sản phẩm trong cửa hàng. M muốn mình tư vấn phần nào?';
+const outOfScopeReply = 'Mình chỉ hỗ trợ tư vấn góc làm việc/gaming, cách bố trí bàn, ánh sáng, thiết bị và sản phẩm trong cửa hàng. Bạn muốn mình tư vấn phần nào?';
 
 async function sendSetupChat(request, response) {
   const apiKey = process.env.API_KEY?.trim() || process.env.GROQ_API_KEY?.trim();
@@ -493,6 +494,7 @@ const server = createServer(async (request, response) => {
   }
 
   if (await handlePaymentRequest(pathname, request, response, { loadCatalogData })) return;
+  if (await handleAdminRequest(pathname, request, response)) return;
 
   if (pathname === '/api/setup-chat') {
     if (request.method !== 'POST') {

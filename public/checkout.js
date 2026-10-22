@@ -108,7 +108,7 @@ function renderInvoice(order) {
     : new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' }).format(paidAt);
   invoiceStatus.textContent = order.status === 'paid'
     ? 'Đã thanh toán'
-    : 'Đã nhận tiền · đơn cần xử lý tồn kho';
+    : 'Đã thanh toán · đang xử lý';
   invoiceItems.replaceChildren(...order.items.map((item) => {
     const row = document.createElement('tr');
     const name = document.createElement('th');
@@ -142,11 +142,11 @@ async function pollPaymentStatus() {
 
   orderCode.textContent = invoice;
   if (returnResult === 'cancelled') {
-    setStatus('pending', 'Đang chờ xác nhận', 'Bạn đã quay lại từ SePay. Server vẫn chờ IPN để xác định trạng thái thanh toán.');
+    setStatus('pending', 'Đang chờ xác nhận', 'Nếu bạn đã chuyển khoản, trạng thái sẽ tự cập nhật.');
   } else if (returnResult === 'error') {
-    setStatus('pending', 'Đang kiểm tra giao dịch', 'Trang trả về không xác nhận thanh toán; server sẽ kiểm tra IPN từ SePay.');
+    setStatus('pending', 'Đang kiểm tra giao dịch', 'Trạng thái sẽ tự cập nhật.');
   } else {
-    setStatus('pending', 'Đang chờ xác nhận', 'Server đang kiểm tra IPN từ SePay.');
+    setStatus('pending', 'Đang chờ xác nhận', 'Trạng thái sẽ tự cập nhật.');
   }
 
   let attempt = 0;
@@ -168,20 +168,20 @@ async function pollPaymentStatus() {
         recordConfirmedPayment(order);
         renderInvoice(order);
         pageTitle.textContent = 'Thanh toán thành công';
-        introDescription.textContent = 'Đơn hàng đã được SePay xác nhận. Sản phẩm đã mua được xóa khỏi giỏ hàng.';
-        setStatus('paid', 'Đã xác nhận thanh toán', 'Đơn đã được xác nhận từ SePay và tồn kho đã được cập nhật.');
+        introDescription.textContent = 'Cảm ơn bạn đã mua hàng.';
+        setStatus('paid', 'Đã thanh toán', 'Đơn hàng đã được xác nhận.');
         return;
       }
       if (order.status === 'paid_stock_issue') {
         recordConfirmedPayment(order);
         renderInvoice(order);
         pageTitle.textContent = 'Đã nhận thanh toán';
-        introDescription.textContent = 'SePay đã xác nhận thanh toán. Đơn cần cửa hàng xử lý do tồn kho thay đổi.';
-        setStatus('error', 'Đã nhận tiền, cần xử lý đơn', 'Tồn kho không đủ tại thời điểm xác nhận. Liên hệ cửa hàng để xử lý đơn này.');
+        introDescription.textContent = 'Một số sản phẩm vừa hết hàng.';
+        setStatus('error', 'Đơn cần xử lý', 'Liên hệ cửa hàng kèm mã đơn để được hỗ trợ.');
         return;
       }
       if (order.status !== 'pending') {
-        setStatus('error', 'Trạng thái đơn không xác định', 'Liên hệ cửa hàng và cung cấp mã đơn ở bên cạnh.');
+        setStatus('error', 'Trạng thái đơn không xác định', 'Liên hệ cửa hàng kèm mã đơn để được hỗ trợ.');
         return;
       }
     } catch {

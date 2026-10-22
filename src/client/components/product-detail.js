@@ -57,10 +57,6 @@ export function renderProductDetail(product, products = []) {
   const image = escapeHtml(product.image);
   const stock = formatStock(product.stockQuantity);
   const isOutOfStock = !(product.stockQuantity > 0);
-  const priceSource = product.price
-    ? '<a class="underline underline-offset-4 hover:text-ink" href="' + escapeHtml(product.price.sourceUrl) + '" target="_blank" rel="noreferrer">' + escapeHtml(product.price.sourceName) + ' · giá tham khảo</a>' +
-      (product.price.checkedAt ? ' · tra cứu ' + escapeHtml(product.price.checkedAt) : '')
-    : 'Chưa tìm thấy giá phù hợp';
   const payableLabel = product.price ? escapeHtml(formatPrice(product.sale ? { amount: product.sale.amount, currency: product.sale.currency } : product.price)) : '';
 
   return renderAppShell(
@@ -80,7 +76,6 @@ export function renderProductDetail(product, products = []) {
     '<p class="product-detail-description mt-3 line-clamp-2 max-w-md text-sm leading-6 text-muted">' + description + '</p>' +
     '<div class="mt-4 border-y border-line py-3">' +
     renderPriceBlock(product, 'text-xl sm:text-2xl', { compact: true }) +
-    '<p class="mt-2 text-[10px] leading-4 text-muted">' + priceSource + '</p>' +
     '</div>' +
     '<div class="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">' +
     '<p class="' + mono + ' ' + (isLowStock(product.stockQuantity) ? 'font-semibold text-sale' : 'text-muted') + '">' + escapeHtml(stock) + '</p>' +

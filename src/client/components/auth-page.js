@@ -3,9 +3,6 @@ import { renderAnimatedGrid } from './animated-grid.js';
 export function renderAuthPage(mode) {
   const isRegister = mode === 'register';
   const heading = isRegister ? 'Tạo tài khoản' : 'Đăng nhập';
-  const description = isRegister
-    ? 'Lưu thông tin tài khoản trên trình duyệt đang sử dụng.'
-    : 'Đăng nhập để tiếp tục với Góc Setup.';
   const fields = isRegister
     ? '<label class="grid gap-1.5 text-sm" for="auth-name">Họ và tên<input id="auth-name" name="name" class="min-h-10 border-b border-line bg-transparent px-1 text-ink outline-none focus:border-accent sm:min-h-11" type="text" autocomplete="name" maxlength="80" required /></label>' +
       '<label class="grid gap-1.5 text-sm" for="auth-email">Email<input id="auth-email" name="email" class="min-h-10 border-b border-line bg-transparent px-1 text-ink outline-none focus:border-accent sm:min-h-11" type="email" autocomplete="email" required /></label>' +
@@ -31,7 +28,6 @@ export function renderAuthPage(mode) {
     '<div class="relative z-10 my-auto w-full max-w-md self-center py-1 sm:py-2">' +
     '<a class="text-xs text-muted transition-colors hover:text-ink" href="#overview">← Về trang chủ</a>' +
     '<h1 class="mt-4 text-2xl font-medium tracking-[-0.035em] sm:mt-5 sm:text-3xl md:text-4xl">' + heading + '</h1>' +
-    '<p class="mt-2 text-xs leading-5 text-muted sm:text-sm sm:leading-6">' + description + '</p>' +
     '<form id="auth-form" class="auth-form mt-4 grid gap-2 sm:mt-5 sm:gap-3" data-mode="' + mode + '">' +
     fields +
     '<p id="auth-feedback" class="min-h-4 text-xs text-muted" role="status" aria-live="polite"></p>' +
@@ -43,7 +39,6 @@ export function renderAuthPage(mode) {
       : 'Chưa có tài khoản? <a class="font-medium text-ink underline underline-offset-4" href="#/register">Đăng ký</a>') +
     '</p>' +
     '</div>' +
-    '<p class="mt-auto shrink-0 py-1 text-[10px] text-muted sm:text-xs">Thông tin đăng ký chỉ được lưu trên trình duyệt này.</p>' +
     '</section>' +
     '</main>'
   );

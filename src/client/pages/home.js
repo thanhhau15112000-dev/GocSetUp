@@ -4,6 +4,7 @@ import { renderAuthPage } from '../components/auth-page.js';
 import { renderSetupChatPage } from '../components/setup-chat.js';
 import { renderStudioPage } from '../components/studio.js';
 import { renderAccountPage } from '../components/account-page.js';
+import { renderAdminPage } from '../components/admin-page.js';
 import { initializeMobileNavigation } from '../features/mobile-navigation.js';
 import { initializeHorizontalScroll } from '../features/horizontal-scroll.js';
 import { initializeThemeToggle } from '../features/theme.js';
@@ -16,6 +17,7 @@ import { initializePlayful } from '../features/playful.js';
 import { initializeAuthForm } from '../features/authentication.js';
 import { getSession, logoutAccount } from '../features/auth-storage.js';
 import { initializeAccountPage } from '../features/account.js';
+import { initializeAdminPage } from '../features/admin.js';
 import { initializeCart, initializeCartLoginPrompt } from '../features/cart.js';
 import { initializeSetupChat } from '../features/setup-chat.js';
 import { initializeStudio } from '../features/studio.js';
@@ -39,6 +41,7 @@ let cleanupCarousel = null;
 let cleanupPlayful = null;
 let cleanupProductDetail = null;
 let cleanupAccount = null;
+let cleanupAdmin = null;
 let renderVersion = 0;
 let activeTransition = null;
 
@@ -119,6 +122,7 @@ function parseRoute() {
   if (hash === '/setup-ai' || hash === 'setup-ai') return { type: 'setup-chat', productSlug: new URLSearchParams(query).get('product') || '' };
   if (hash === '/studio' || hash === 'studio') return { type: 'studio' };
   if (hash === '/account' || hash === 'account') return { type: 'account' };
+  if (hash === '/admin' || hash === 'admin') return { type: 'admin' };
 
   const productMatch = hash.match(/^\/product\/([^/]+)$/);
   if (productMatch) {
@@ -204,11 +208,24 @@ async function renderCurrentPage() {
     cleanupAccount();
     cleanupAccount = null;
   }
+  if (cleanupAdmin) {
+    cleanupAdmin();
+    cleanupAdmin = null;
+  }
 
   if (route.type === 'login' || route.type === 'register') {
     transitionDOM(() => {
       app.innerHTML = renderAuthPage(route.type);
       initializeAuthForm();
+    });
+    activePage = pageKey;
+    return;
+  }
+
+  if (route.type === 'admin') {
+    transitionDOM(() => {
+      app.innerHTML = renderAdminPage();
+      cleanupAdmin = initializeAdminPage();
     });
     activePage = pageKey;
     return;

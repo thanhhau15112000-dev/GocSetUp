@@ -46,7 +46,6 @@ export function renderSetupAdvisor() {
     '<header class="flex flex-col gap-1.5 px-5 pb-4 pt-5 sm:px-7">' +
     '<p class="' + mono + ' text-muted">04 / Tư vấn</p>' +
     '<h2 id="advisor-title" class="text-2xl font-semibold leading-none tracking-tight">Sắp xếp góc làm việc</h2>' +
-    '<p class="text-sm text-muted">Chọn nhu cầu và ngân sách để lọc sản phẩm đang có.</p>' +
     '</header>' +
     '<form class="flex min-h-0 flex-1 flex-col gap-5 px-5 pb-5 sm:px-7" id="advisor-form" onsubmit="return false">' +
     '<div class="grid gap-2"><span class="text-sm font-medium" id="purpose-label">Nhu cầu chính</span>' +
@@ -56,7 +55,7 @@ export function renderSetupAdvisor() {
     '<input class="ui-range" id="advisor-budget" name="budget" type="range" min="' + budgetRange.min + '" max="' + budgetRange.max + '" step="' + budgetRange.step + '" value="' + defaultBudget + '" />' +
     '<div class="flex justify-between font-mono text-[10px] text-muted"><span>' + formatPrice({ amount: budgetRange.min, currency: 'VND' }) + '</span><span>' + formatPrice({ amount: budgetRange.max, currency: 'VND' }) + '</span></div></div>' +
     '<label class="flex items-center justify-between gap-4 rounded-lg border border-line p-3">' +
-    '<span class="grid gap-0.5"><span class="text-sm font-medium">Chỉ hàng đang giảm giá</span><span class="text-xs text-muted">Lọc theo sản phẩm đang giảm giá</span></span>' +
+    '<span class="text-sm font-medium">Chỉ hàng đang giảm giá</span>' +
     '<input class="ui-switch" id="advisor-sale-only" name="saleOnly" type="checkbox" role="switch" />' +
     '</label>' +
     '</form>' +

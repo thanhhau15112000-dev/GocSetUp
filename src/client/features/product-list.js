@@ -107,7 +107,7 @@ export function initializeProductList(products) {
       : '<li class="col-span-full row-span-2 grid place-items-center rounded-xl border border-dashed border-line text-center text-sm text-muted"><div class="grid gap-3 p-6"><p>Không có sản phẩm phù hợp bộ lọc.</p>' +
         '<button class="mx-auto inline-flex h-8 items-center rounded-md border border-line px-3 text-xs font-medium hover:bg-panel" type="button" data-product-reset>Xóa bộ lọc</button></div></li>';
 
-    count.textContent = result.total + ' sản phẩm' + (priceSorts.includes(state.sort) ? ' · giá quy đổi ước tính theo VND' : '');
+    count.textContent = result.total + ' sản phẩm';
     pager.innerHTML = result.pageCount > 1
       ? '<button class="icon-btn grid h-8 w-8 place-items-center rounded-md border border-line hover:bg-panel disabled:opacity-40" type="button" data-page="-1" aria-label="Trang trước"' + (result.page === 1 ? ' disabled' : '') + '>‹</button>' +
         '<span class="font-mono text-[11px] tabular-nums text-muted">' + result.page + ' / ' + result.pageCount + '</span>' +

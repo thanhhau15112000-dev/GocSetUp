@@ -24,7 +24,7 @@ export function renderPurchaseHistory(email) {
   }
 
   return orders.map((order) => {
-    const statusText = order.status === 'paid_stock_issue' ? 'Đã nhận tiền · cần xử lý' : 'Đã thanh toán';
+    const statusText = order.status === 'paid_stock_issue' ? 'Đã thanh toán · đang xử lý' : 'Đã thanh toán';
     const statusClass = order.status === 'paid_stock_issue' ? 'text-sale' : 'text-ink';
     const items = order.items.map((item) => (
       '<li class="flex justify-between gap-4 py-2 text-sm"><span class="min-w-0 truncate">' + escapeHtml(item.name) + '</span>' +
@@ -54,7 +54,6 @@ export function renderAccountPage(session) {
     '<div><h1 id="account-title" class="text-3xl font-medium tracking-[-0.045em] sm:text-4xl">Lịch sử mua hàng</h1>' +
     '<p class="mt-2 text-sm text-muted">' + escapeHtml(session.name) + ' · ' + escapeHtml(session.email) + '</p></div>' +
     '<a class="text-xs text-muted underline underline-offset-4 hover:text-ink" href="#/logout">Đăng xuất</a></div>' +
-    '<p class="mt-5 max-w-2xl text-xs leading-5 text-muted">Lịch sử mua hàng được lưu trên trình duyệt này. Đơn chỉ ghi nhận sau khi SePay xác nhận thanh toán.</p>' +
     '<div class="mt-7" data-purchase-history aria-live="polite">' + renderPurchaseHistory(session.email) + '</div>' +
     '</section></main>',
   );

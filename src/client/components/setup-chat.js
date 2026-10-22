@@ -32,7 +32,6 @@ export function renderSetupChatPage() {
     '<div class="mt-2 grid gap-1.5">' +
     renderSuggestionButtons('rounded-lg px-2.5 py-1.5 text-left text-xs leading-snug text-muted transition-colors hover:bg-panel hover:text-ink') +
     '</div>' +
-    '<div class="mt-3 border-t border-line pt-2 text-[10px] leading-4 text-muted">Tư vấn dựa trên ảnh góc setup, thói quen và ngân sách thực tế.</div>' +
     '</div>' +
     '</aside>' +
 
@@ -60,7 +59,7 @@ export function renderSetupChatPage() {
     '<p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Gợi ý góc setup</p>' +
     '<div class="hidden" data-chat-product-context></div>' +
     '<h1 class="mt-3 max-w-2xl text-2xl font-semibold leading-tight tracking-[-0.04em] sm:text-3xl" data-chat-heading>Góc của bạn đang cần thay đổi điều gì?</h1>' +
-    '<p class="mt-2.5 max-w-xl text-sm leading-6 text-muted" data-chat-intro>Tải ảnh góc bàn hiện tại hoặc kể bạn muốn nó trông ra sao. Mình sẽ gợi ý các giải pháp phù hợp với diện tích và ngân sách.</p>' +
+    '<p class="mt-2.5 max-w-xl text-sm leading-6 text-muted" data-chat-intro>Gửi ảnh góc bàn hoặc mô tả nhu cầu để nhận gợi ý.</p>' +
     '<div class="mt-6 grid gap-2 sm:grid-cols-3">' +
     renderSuggestionButtons('min-h-16 rounded-xl border border-line bg-surface p-3 text-left text-sm leading-5 transition-colors hover:border-ink/30 hover:bg-panel') +
     '</div>' +
@@ -82,7 +81,7 @@ export function renderSetupChatPage() {
     '<button class="inline-flex h-8 min-w-8 shrink-0 items-center justify-center rounded-lg bg-accent px-3 text-sm font-semibold text-accent-text transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40" type="submit" data-chat-send aria-label="Gửi tin nhắn">↑</button>' +
     '</div>' +
     '</form>' +
-    '<p class="mx-auto mt-2 max-w-3xl text-center text-[10px] leading-4 text-muted">AI chỉ hỗ trợ setup; thông tin sản phẩm lấy từ catalog trong app. Lịch sử chat lưu trên trình duyệt; ảnh không lưu trong lịch sử.</p>' +
+    '<p class="mx-auto mt-2 max-w-3xl text-center text-[10px] leading-4 text-muted">AI có thể nhầm. Kiểm tra thông tin sản phẩm trước khi mua.</p>' +
     '</div>' +
     '</main>' +
     '</div>' +

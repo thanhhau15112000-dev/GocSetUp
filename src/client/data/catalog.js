@@ -37,6 +37,11 @@ function isValidCatalog(catalog) {
   });
 }
 
+// Drop the cached response so the next page render reads the catalog after an admin edit.
+export function resetCatalog() {
+  catalogRequest = undefined;
+}
+
 export function loadCatalog() {
   if (!catalogRequest) {
     catalogRequest = fetch('/api/catalog', { headers: { Accept: 'application/json' } })

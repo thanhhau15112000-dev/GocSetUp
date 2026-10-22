@@ -1,4 +1,4 @@
-import { loginAccount, registerAccount } from './auth-storage.js';
+import { loginAccount, loginAdmin, registerAccount } from './auth-storage.js';
 import { readReturnTarget } from './return-target.js';
 
 export function initializeAuthForm() {
@@ -33,6 +33,15 @@ export function initializeAuthForm() {
             password,
           })
         : await loginAccount({ email, password });
+
+      if (!result.ok && mode === 'login') {
+        // Not a browser account: the email may be the server-configured admin account.
+        const adminResult = await loginAdmin({ email, password });
+        if (adminResult.ok) {
+          window.location.hash = '#/admin';
+          return;
+        }
+      }
 
       if (!result.ok) {
         feedback.textContent = result.message;

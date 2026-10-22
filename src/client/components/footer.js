@@ -22,7 +22,7 @@ export function renderFooter() {
     '<div class="grid content-start gap-3"><p class="text-ink">Liên hệ</p><a class="' + link + '" href="mailto:hello@gocsetup.local">hello@gocsetup.local</a></div>' +
     '</div>' +
     '<div>' +
-    '<p class="max-w-sm text-sm leading-6 text-muted">Đồ setup cho góc làm việc hằng ngày. Giá sản phẩm là giá tham khảo từ các trang bán hàng.</p>' +
+    '<p class="max-w-sm text-sm leading-6 text-muted">Đồ setup cho góc làm việc hằng ngày.</p>' +
     '<p class="mt-6 text-[clamp(3rem,9vw,8.5rem)] font-medium uppercase leading-[0.9] tracking-[-0.05em]">Góc Setup</p>' +
     '<a class="' + mono + ' mt-5 inline-block text-muted transition-colors hover:text-ink" href="#overview">← Về đầu trang</a>' +
     '</div>' +
