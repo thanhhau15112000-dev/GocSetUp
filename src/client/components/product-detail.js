@@ -1,9 +1,7 @@
 import { escapeHtml } from '../utils/html.js';
 import { formatPrice } from '../utils/pricing.js';
 import { formatStock, isLowStock } from '../utils/inventory.js';
-import { renderCartWidget } from './cart.js';
-import { renderSearchDialog } from './search.js';
-import { renderTopBar } from './navigation.js';
+import { renderAppShell } from './app-shell.js';
 import { renderPriceBlock, renderSaleBadge } from './products.js';
 import { formatSaleEnd } from '../utils/pricing.js';
 import { renderAnimatedGrid } from './animated-grid.js';
@@ -11,17 +9,14 @@ import { renderAnimatedGrid } from './animated-grid.js';
 const mono = 'font-mono text-[11px] uppercase tracking-[0.08em]';
 
 function renderNotFound() {
-  return (
+  return renderAppShell(
     '<main class="flex h-dvh flex-col overflow-hidden bg-paper">' +
-    renderTopBar() +
     '<section class="flex min-h-0 flex-1 flex-col items-start justify-center px-5 pt-14 sm:px-10" aria-labelledby="missing-product-title">' +
     '<p class="' + mono + ' text-muted">Không tìm thấy sản phẩm</p>' +
     '<h1 id="missing-product-title" class="mt-3 max-w-2xl text-3xl font-medium uppercase leading-tight tracking-[-0.04em] sm:text-5xl">Sản phẩm này chưa có trong danh mục.</h1>' +
     '<a class="' + mono + ' mt-6 inline-flex h-10 items-center rounded-full bg-accent px-5 text-accent-text" href="#featured">Quay lại sản phẩm</a>' +
     '</section>' +
-    '</main>' +
-    renderCartWidget() +
-    renderSearchDialog()
+    '</main>',
   );
 }
 
@@ -68,9 +63,8 @@ export function renderProductDetail(product, products = []) {
     : 'Chưa tìm thấy giá phù hợp';
   const payableLabel = product.price ? escapeHtml(formatPrice(product.sale ? { amount: product.sale.amount, currency: product.sale.currency } : product.price)) : '';
 
-  return (
+  return renderAppShell(
     '<main class="relative isolate flex h-dvh flex-col overflow-hidden bg-paper">' +
-    renderTopBar() +
     renderAnimatedGrid({ id: 'grid-detail', mask: 'radial-gradient(ellipse 950px 750px at 50% 50%,#000 15%,transparent 85%)' }) +
     '<div class="relative z-10 mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col px-4 pb-4 pt-[4.25rem] sm:px-6 sm:pb-6">' +
     '<section class="product-detail-layout product-detail-stage grid min-h-0 flex-1 grid-rows-[minmax(0,0.8fr)_minmax(0,1fr)] gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-1 lg:gap-10" aria-labelledby="product-title">' +
@@ -102,8 +96,6 @@ export function renderProductDetail(product, products = []) {
     '</div>' +
     '</section>' +
     '</div>' +
-    '</main>' +
-    renderCartWidget() +
-    renderSearchDialog()
+    '</main>',
   );
 }

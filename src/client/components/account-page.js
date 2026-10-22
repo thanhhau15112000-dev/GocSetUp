@@ -1,5 +1,6 @@
 import { getPurchaseHistory } from '../features/orders.js';
 import { escapeHtml } from '../utils/html.js';
+import { renderAppShell } from './app-shell.js';
 
 const mono = 'font-mono text-[10px] uppercase tracking-[0.1em]';
 
@@ -45,11 +46,8 @@ export function renderPurchaseHistory(email) {
 }
 
 export function renderAccountPage(session) {
-  return '<main class="min-h-dvh bg-paper px-4 pb-20 pt-20 text-ink sm:px-6 sm:pt-24">' +
-    '<header class="fixed inset-x-0 top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-paper/90 px-4 backdrop-blur sm:px-6">' +
-    '<a href="/#overview" class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">Góc Setup</a>' +
-    '<div class="flex items-center gap-4"><a href="/#overview" class="text-xs text-muted transition-colors hover:text-ink">Cửa hàng</a>' +
-    '<button class="icon-btn grid h-8 w-8 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-panel" type="button" data-theme-toggle aria-label="Đổi giao diện sáng hoặc tối" title="Đổi giao diện sáng hoặc tối"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button></div></header>' +
+  return renderAppShell(
+    '<main class="min-h-dvh bg-paper px-4 pb-20 pt-20 text-ink sm:px-6 sm:pt-24">' +
     '<section class="mx-auto max-w-4xl" aria-labelledby="account-title">' +
     '<p class="' + mono + ' text-muted">TÀI KHOẢN / ĐƠN HÀNG</p>' +
     '<div class="mt-4 flex flex-wrap items-end justify-between gap-5 border-b border-line pb-7">' +
@@ -58,5 +56,6 @@ export function renderAccountPage(session) {
     '<a class="text-xs text-muted underline underline-offset-4 hover:text-ink" href="#/logout">Đăng xuất</a></div>' +
     '<p class="mt-5 max-w-2xl text-xs leading-5 text-muted">Lịch sử mua hàng được lưu trên trình duyệt này. Đơn chỉ ghi nhận sau khi SePay xác nhận thanh toán.</p>' +
     '<div class="mt-7" data-purchase-history aria-live="polite">' + renderPurchaseHistory(session.email) + '</div>' +
-    '</section></main>';
+    '</section></main>',
+  );
 }

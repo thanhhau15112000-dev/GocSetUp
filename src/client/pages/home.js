@@ -214,10 +214,28 @@ async function renderCurrentPage() {
 
   if (route.type === 'account') {
     const session = getSession();
-    transitionDOM(() => {
-      app.innerHTML = renderAccountPage(session);
-      cleanupAccount = initializeAccountPage();
-    });
+    if (!activePage) {
+      app.innerHTML = renderLoadingSkeleton();
+    }
+    try {
+      const catalog = await loadCatalog();
+      if (currentRender !== renderVersion) return;
+      transitionDOM(() => {
+        app.innerHTML = renderAccountPage(session);
+        cleanupNavigation = initializeMobileNavigation();
+        cleanupCart = initializeCart(catalog.products);
+        cleanupSearch = initializeSearch(catalog.products);
+        cleanupAccount = initializeAccountPage();
+      });
+    } catch {
+      if (currentRender !== renderVersion) return;
+      transitionDOM(() => {
+        app.innerHTML = renderAccountPage(session);
+        cleanupNavigation = initializeMobileNavigation();
+        cleanupCart = initializeCartLoginPrompt();
+        cleanupAccount = initializeAccountPage();
+      });
+    }
     activePage = pageKey;
     return;
   }
@@ -306,6 +324,7 @@ async function renderCurrentPage() {
     const product = catalog.products.find((item) => item.slug === route.slug || item.legacySlug === route.slug);
     transitionDOM(() => {
       app.innerHTML = renderProductDetail(product, catalog.products);
+      cleanupNavigation = initializeMobileNavigation();
       cleanupCart = product ? initializeCart(catalog.products) : initializeCartLoginPrompt();
       cleanupSearch = initializeSearch(catalog.products);
       cleanupCountdown = initializeCountdown();

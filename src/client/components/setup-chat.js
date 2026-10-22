@@ -1,6 +1,4 @@
-import { renderTopBar, renderSidebar } from './navigation.js';
-import { renderCartWidget } from './cart.js';
-import { renderSearchDialog } from './search.js';
+import { renderAppShell } from './app-shell.js';
 import { renderAnimatedGrid } from './animated-grid.js';
 
 const suggestions = [
@@ -16,9 +14,8 @@ function renderSuggestionButtons(className) {
 }
 
 export function renderSetupChatPage() {
-  return (
+  return renderAppShell(
     '<div class="setup-chat-shell relative isolate flex h-dvh flex-col overflow-hidden bg-paper text-ink">' +
-    renderTopBar({ withMenu: true, activeHref: '#/setup-ai' }) +
     renderAnimatedGrid({ id: 'grid-chat', mask: 'radial-gradient(ellipse 900px 700px at 50% 50%,#000 15%,transparent 85%)' }) +
     '<div class="relative z-10 grid min-h-0 flex-1 pt-14 md:grid-cols-[18rem_minmax(0,1fr)] overflow-hidden">' +
     '<aside class="hidden h-full min-h-0 flex-col border-r border-line bg-surface px-4 py-4 md:flex overflow-hidden">' +
@@ -89,9 +86,7 @@ export function renderSetupChatPage() {
     '</div>' +
     '</main>' +
     '</div>' +
-    '</div>' +
-    renderSidebar() +
-    renderCartWidget() +
-    renderSearchDialog()
+    '</div>',
+    { activeHref: '#/setup-ai' },
   );
 }

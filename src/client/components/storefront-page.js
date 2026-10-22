@@ -1,11 +1,9 @@
-import { renderTopBar, renderSidebar } from './navigation.js';
+import { renderAppShell } from './app-shell.js';
 import { renderHero } from './hero.js';
 import { renderCategories } from './content-sections.js';
 import { renderProducts } from './products.js';
 import { renderSetupAdvisor } from './setup-advisor.js';
 import { renderFooter } from './footer.js';
-import { renderCartWidget } from './cart.js';
-import { renderSearchDialog } from './search.js';
 
 function renderScrollIndicator() {
   return (
@@ -21,19 +19,18 @@ function renderScrollIndicator() {
 }
 
 export function renderStorefrontPage(catalog) {
-  return [
-    '<a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-surface focus:px-4 focus:py-3 focus:text-sm" href="#main-content">Bỏ qua điều hướng</a>',
-    renderTopBar({ withMenu: true }),
-    renderSidebar(),
-    '<main id="main-content" class="hscroll" tabindex="-1">',
-    renderHero(),
-    renderCategories(catalog.categories, catalog.products),
-    renderProducts(),
-    renderSetupAdvisor(),
-    renderFooter(),
-    '</main>',
-    renderScrollIndicator(),
-    renderCartWidget(),
-    renderSearchDialog(),
-  ].join('');
+  // The skip link stays ahead of the shell; only the storefront has a #main-content anchor the router resolves.
+  return (
+    '<a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-surface focus:px-4 focus:py-3 focus:text-sm" href="#main-content">Bỏ qua điều hướng</a>' +
+    renderAppShell([
+      '<main id="main-content" class="hscroll" tabindex="-1">',
+      renderHero(),
+      renderCategories(catalog.categories, catalog.products),
+      renderProducts(),
+      renderSetupAdvisor(),
+      renderFooter(),
+      '</main>',
+      renderScrollIndicator(),
+    ].join(''))
+  );
 }

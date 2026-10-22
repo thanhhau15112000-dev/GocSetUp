@@ -1,4 +1,13 @@
 import { saveConfirmedPayment } from '/src/client/features/orders.js';
+import { renderTopBar, renderSidebar } from '/src/client/components/navigation.js';
+import { initializeMobileNavigation } from '/src/client/features/mobile-navigation.js';
+import { initializeThemeToggle } from '/src/client/features/theme.js';
+
+// Same header as the app; links go back through '/' because this page sits outside the hash router.
+document.querySelector('[data-site-chrome]').innerHTML =
+  renderTopBar({ basePath: '/', withShopTools: false }) + renderSidebar({ basePath: '/' });
+initializeMobileNavigation();
+initializeThemeToggle();
 
 const params = new URLSearchParams(window.location.search);
 const invoice = (params.get('invoice') ?? '').trim().toUpperCase();
