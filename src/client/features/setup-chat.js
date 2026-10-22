@@ -7,6 +7,27 @@ const messageLimit = 4000;
 const maxSavedSessions = 10;
 const maxSavedMessages = 24;
 const sessionStoragePrefix = 'goc-setup:setup-ai-sessions:v1:';
+const pendingPromptKey = 'goc-setup:advisor-prompt:v1';
+
+export function queueSetupChatPrompt(prompt) {
+  if (typeof prompt !== 'string' || !prompt.trim() || prompt.length > messageLimit) return false;
+  try {
+    window.sessionStorage.setItem(pendingPromptKey, prompt.trim());
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function takeSetupChatPrompt() {
+  try {
+    const prompt = window.sessionStorage.getItem(pendingPromptKey) || '';
+    window.sessionStorage.removeItem(pendingPromptKey);
+    return prompt.slice(0, messageLimit);
+  } catch {
+    return '';
+  }
+}
 
 function createId() {
   return globalThis.crypto?.randomUUID?.() ?? (Date.now().toString(36) + Math.random().toString(36).slice(2));
@@ -158,6 +179,7 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
   const empty = page?.querySelector('[data-chat-empty]');
   const productContext = page?.querySelector('[data-chat-product-context]');
   if (!page || !form || !input || !fileInput || !uploadButton || !preview || !notice || !sendButton || !feed || !empty) return;
+  const pendingPrompt = takeSetupChatPrompt();
 
   const storageKeys = getChatStorageKeys();
   const sessions = readSavedSessions(storageKeys.sessions);
@@ -678,6 +700,11 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
   form.addEventListener('drop', handleDrop);
   input.addEventListener('input', resizeInput);
   page.addEventListener('click', handleClick);
+
+  if (pendingPrompt) {
+    startNewConversation();
+    void sendMessage(pendingPrompt);
+  }
 
   return function cleanupSetupChat() {
     active = false;

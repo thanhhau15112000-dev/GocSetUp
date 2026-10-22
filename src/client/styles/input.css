@@ -478,7 +478,7 @@ details[open] [data-chat-mobile-history] {
   outline-offset: 2px;
 }
 
-/* Below md the advisor shows one card at a time (Nhu cầu / Gợi ý). */
+/* On narrow screens, keep one advisor pane visible inside the shared card. */
 @media (max-width: 47.99rem) {
   .advisor[data-view="form"] .advisor-results,
   .advisor[data-view="results"] .advisor-form {

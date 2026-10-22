@@ -1,6 +1,7 @@
 import { escapeHtml } from '../utils/html.js';
 import { formatPrice, getPayablePrice } from '../utils/pricing.js';
 import { renderSaleBadge } from '../components/products.js';
+import { queueSetupChatPrompt } from './setup-chat.js';
 
 export const advisorPurposes = [
   { id: 'gaming', label: 'Gaming', categories: ['cat-gaming-mousepad', 'cat-headphones', 'cat-keyboard', 'cat-mouse', 'cat-monitor-arm', 'cat-headphone-stand', 'cat-desk-mat'] },
@@ -90,6 +91,9 @@ export function initializeAdvisor(products) {
   const summary = section?.querySelector('[data-advisor-summary]');
   const budgetInput = section?.querySelector('#advisor-budget');
   const budgetValue = section?.querySelector('#advisor-budget-value');
+  const chatForm = section?.querySelector('[data-advisor-chat-form]');
+  const chatInput = chatForm?.querySelector('#advisor-chat-input');
+  const chatNotice = chatForm?.querySelector('[data-advisor-chat-notice]');
   if (!section || !form || !list || !totalsBox || !countBadge || !summary || !budgetInput || !budgetValue) return;
 
   function readState() {
@@ -123,12 +127,62 @@ export function initializeAdvisor(products) {
     section.querySelectorAll('[data-advisor-view]').forEach((item) => { item.dataset.active = String(item === button); });
   }
 
+  function handleChatSubmit(event) {
+    event.preventDefault();
+    const message = chatInput?.value.trim() ?? '';
+    if (!message) {
+      if (chatNotice) chatNotice.textContent = 'Nhập câu hỏi để bắt đầu trò chuyện.';
+      chatInput?.focus();
+      return;
+    }
+    if (message.length > 4000) {
+      if (chatNotice) chatNotice.textContent = 'Câu hỏi tối đa 4.000 ký tự.';
+      return;
+    }
+
+    const state = readState();
+    const purposeLabel = advisorPurposes.find((item) => item.id === state.purpose)?.label ?? 'setup';
+    const contextPrefix = [
+      'Thông tin setup mình đã chọn:',
+      '- Nhu cầu: ' + purposeLabel,
+      '- Ngân sách: ' + formatPrice({ amount: state.budget, currency: budgetCurrency }),
+      ...(state.saleOnly ? ['- Ưu tiên sản phẩm đang giảm giá.'] : []),
+      '',
+      'Câu hỏi: ',
+    ].join('\n');
+    const prompt = contextPrefix.length + message.length <= 4000 ? contextPrefix + message : message;
+
+    if (!queueSetupChatPrompt(prompt)) {
+      if (chatNotice) chatNotice.textContent = 'Trình duyệt không lưu được câu hỏi. Thử mở Chuyên gia AI từ menu.';
+      return;
+    }
+
+    if (chatInput) chatInput.value = '';
+    window.location.hash = '#/setup-ai';
+  }
+
+  function handleChatKeydown(event) {
+    if (event.target !== chatInput || event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+    event.preventDefault();
+    chatForm?.requestSubmit();
+  }
+
+  function handleChatInput() {
+    if (chatNotice) chatNotice.textContent = '';
+  }
+
   form.addEventListener('input', render);
   section.addEventListener('click', handleViewClick);
+  chatForm?.addEventListener('submit', handleChatSubmit);
+  chatForm?.addEventListener('keydown', handleChatKeydown);
+  chatInput?.addEventListener('input', handleChatInput);
   render();
 
   return function cleanupAdvisor() {
     form.removeEventListener('input', render);
     section.removeEventListener('click', handleViewClick);
+    chatForm?.removeEventListener('submit', handleChatSubmit);
+    chatForm?.removeEventListener('keydown', handleChatKeydown);
+    chatInput?.removeEventListener('input', handleChatInput);
   };
 }
