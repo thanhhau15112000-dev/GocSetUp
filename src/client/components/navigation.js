@@ -14,14 +14,14 @@ const monoLabel = 'font-mono text-[11px] uppercase tracking-[0.08em]';
 function renderAccountLinks(className) {
   const session = getSession();
   return session
-    ? '<span class="hidden max-w-32 truncate text-ink sm:inline">' + escapeHtml(session.name) + '</span><a class="' + className + '" href="#/logout">Đăng xuất</a>'
+    ? '<span class="hidden max-w-32 truncate text-ink sm:inline">' + escapeHtml(session.name) + '</span><a class="' + className + '" href="#/account">Đơn hàng của tôi</a><a class="' + className + '" href="#/logout">Đăng xuất</a>'
     : '<a class="' + className + '" href="#/login">Đăng nhập</a>';
 }
 
 const userIcon = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="5.5" r="2.75"/><path d="M2.5 14c.6-2.6 2.9-4 5.5-4s4.9 1.4 5.5 4"/></svg>';
 const iconButton = 'icon-btn grid h-8 w-8 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-panel';
 
-// Person icon: anonymous visitors go straight to the login page; a signed-in user gets a small popover with the name and logout.
+// Anonymous visitors go straight to login; signed-in users get account and logout links in the popover.
 function renderAccountButton() {
   const session = getSession();
   if (!session) {
@@ -33,7 +33,8 @@ function renderAccountButton() {
     '<div id="account-menu" popover class="account-menu">' +
     '<p class="truncate text-sm font-medium">' + escapeHtml(session.name) + '</p>' +
     '<p class="truncate text-xs text-muted">' + escapeHtml(session.email ?? '') + '</p>' +
-    '<a class="mt-3 inline-flex h-8 w-full items-center justify-center rounded-md border border-line text-xs font-medium hover:bg-panel" href="#/logout">Đăng xuất</a>' +
+    '<a class="mt-3 inline-flex h-8 w-full items-center justify-center rounded-md border border-line text-xs font-medium hover:bg-panel" href="#/account">Lịch sử mua hàng</a>' +
+    '<a class="mt-2 inline-flex h-8 w-full items-center justify-center rounded-md border border-line text-xs font-medium hover:bg-panel" href="#/logout">Đăng xuất</a>' +
     '</div>'
   );
 }

@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f8f8f8">
-    <meta name="description" content="Trang thanh toán đơn hàng Góc Setup.">
-    <title>Thanh toán | Góc Setup</title>
+    <meta name="description" content="Kiểm tra trạng thái thanh toán và hóa đơn Góc Setup.">
+    <title>Đơn hàng | Góc Setup</title>
     <script>
       try {
         var savedTheme = localStorage.getItem('goc-setup-theme');
@@ -20,53 +20,45 @@
   <body>
     <header class="checkout-topbar">
       <a href="/#overview" class="checkout-brand">GÓC SETUP</a>
-      <div class="checkout-actions">
-        <a href="/" class="checkout-back">Quay lại cửa hàng</a>
+      <nav class="checkout-actions" aria-label="Điều hướng tài khoản">
+        <a href="/#/account" class="checkout-account">Tài khoản</a>
+        <a href="/#overview" class="checkout-back">Cửa hàng</a>
         <button class="icon-btn grid h-8 w-8 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-panel" type="button" data-theme-toggle aria-label="Đổi giao diện sáng hoặc tối" title="Đổi giao diện sáng hoặc tối"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>
-      </div>
+      </nav>
     </header>
     <main class="checkout-page">
-      <section class="checkout-intro" aria-labelledby="checkout-title">
-        <p class="checkout-kicker">ĐƠN HÀNG / THANH TOÁN</p>
-        <h1 id="checkout-title">Hoàn tất đơn hàng</h1>
-        <p id="checkout-intro-description">Sau khi thanh toán trên SePay Sandbox, m sẽ quay lại đây để xem trạng thái đơn.</p>
-      </section>
+      <a class="checkout-breadcrumb" href="/#overview">GÓC SETUP <span aria-hidden="true">/</span> ĐƠN HÀNG</a>
+      <header class="checkout-intro">
+        <div>
+          <p class="checkout-kicker">SEPAY SANDBOX · THANH TOÁN</p>
+          <h1 id="checkout-page-title">Đang kiểm tra đơn hàng</h1>
+          <p id="checkout-intro-description">Trạng thái chỉ hoàn tất sau khi server xác nhận giao dịch từ SePay.</p>
+        </div>
+        <p class="checkout-step"><span>ĐƠN HÀNG</span><strong>01</strong></p>
+      </header>
 
       <div class="checkout-layout">
         <section class="payment-panel" aria-labelledby="payment-title">
           <div class="payment-panel-heading">
             <div>
-              <p class="checkout-kicker">PHƯƠNG THỨC</p>
-              <h2 id="payment-title">Chuyển khoản ngân hàng</h2>
+              <p class="checkout-kicker">CỔNG THANH TOÁN</p>
+              <h2 id="payment-title">SePay · Chuyển khoản ngân hàng</h2>
             </div>
-            <span class="payment-badge">SEPAY</span>
-          </div>
-          <div class="qr-placeholder">
-            <span class="qr-placeholder-mark" aria-hidden="true">SP</span>
-            <p>Thanh toán diễn ra trên trang SePay Sandbox. Đơn chỉ hoàn tất sau khi server nhận IPN hợp lệ.</p>
+            <span class="payment-badge">TEST</span>
           </div>
           <div class="payment-status" role="status" aria-live="polite">
             <span class="status-indicator" aria-hidden="true"></span>
             <span><strong id="payment-status-title">Đang kiểm tra đơn hàng</strong><small id="payment-status-description">Trạng thái sẽ được xác nhận từ IPN của SePay.</small></span>
           </div>
-          <p class="integration-note">Trang quay về không tự xác nhận thanh toán. Server chỉ cập nhật đơn và trừ kho sau khi xác thực IPN.</p>
-        </section>
-
-        <section class="order-panel" aria-labelledby="order-title">
-          <p class="checkout-kicker">TÓM TẮT</p>
-          <h2 id="order-title">Thông tin đơn</h2>
-          <dl class="order-details">
-            <div><dt>Mã đơn</dt><dd id="order-code">Chưa có mã đơn</dd></div>
-            <div><dt>Cổng thanh toán</dt><dd id="payment-gateway">SePay Sandbox</dd></div>
-            <div class="order-total"><dt>Tổng thanh toán</dt><dd id="order-amount">Chưa có số tiền</dd></div>
-          </dl>
+          <p class="integration-note">Trang quay về không tự xác nhận thanh toán. Server chỉ cập nhật đơn và trừ kho sau khi nhận IPN hợp lệ.</p>
           <section id="invoice-document" class="invoice-document" hidden aria-labelledby="invoice-title">
             <header class="invoice-heading">
-              <div><p class="checkout-kicker">GÓC SETUP · SEPAY SANDBOX</p><h2 id="invoice-title">Hóa đơn thanh toán</h2></div>
+              <div><p class="checkout-kicker">GÓC SETUP · BIÊN NHẬN</p><h2 id="invoice-title">Hóa đơn thanh toán</h2></div>
+              <span class="invoice-mark" aria-hidden="true">GS</span>
             </header>
             <dl class="invoice-meta">
               <div><dt>Mã hóa đơn</dt><dd id="invoice-code"></dd></div>
-              <div><dt>Thời gian thanh toán</dt><dd><time id="invoice-paid-at"></time></dd></div>
+              <div><dt>Thời gian</dt><dd><time id="invoice-paid-at"></time></dd></div>
               <div><dt>Trạng thái</dt><dd id="invoice-status"></dd></div>
             </dl>
             <div class="invoice-table-wrap">
@@ -76,11 +68,24 @@
                 <tfoot><tr><th scope="row" colspan="3">Tổng thanh toán</th><td id="invoice-total"></td></tr></tfoot>
               </table>
             </div>
-            <p class="invoice-note">Biên nhận này được tạo từ trạng thái thanh toán đã xác nhận bởi SePay.</p>
+            <p class="invoice-note">Biên nhận được tạo sau khi nhận thông báo thanh toán từ SePay.</p>
           </section>
-          <button id="save-invoice" class="checkout-home" type="button" hidden>Lưu hóa đơn PDF</button>
-          <a class="checkout-home" href="/#overview">Tiếp tục xem sản phẩm</a>
         </section>
+
+        <aside class="order-panel" aria-labelledby="order-title">
+          <p class="checkout-kicker">TÓM TẮT</p>
+          <h2 id="order-title">Thông tin đơn</h2>
+          <dl class="order-details">
+            <div><dt>Mã đơn</dt><dd id="order-code">Chưa có mã đơn</dd></div>
+            <div><dt>Phương thức</dt><dd id="payment-gateway">SePay Sandbox</dd></div>
+            <div class="order-total"><dt>Tổng thanh toán</dt><dd id="order-amount">Chưa có số tiền</dd></div>
+          </dl>
+          <div class="checkout-links">
+            <button id="save-invoice" class="checkout-primary" type="button" hidden>Lưu hóa đơn PDF</button>
+            <a class="checkout-secondary" href="/#/account">Lịch sử mua hàng</a>
+            <a class="checkout-back-link" href="/#overview">Tiếp tục xem sản phẩm</a>
+          </div>
+        </aside>
       </div>
     </main>
   </body>

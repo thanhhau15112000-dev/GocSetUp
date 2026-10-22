@@ -7,7 +7,7 @@ const link = 'w-fit transition-colors hover:text-ink';
 // Separate full-viewport page after the advisor: only reached by scrolling past it.
 export function renderFooter() {
   const accountLinks = getSession()
-    ? '<a class="' + link + '" href="#/logout">Đăng xuất</a>'
+    ? '<a class="' + link + '" href="#/account">Lịch sử mua hàng</a><a class="' + link + '" href="#/logout">Đăng xuất</a>'
     : '<a class="' + link + '" href="#/login">Đăng nhập</a><a class="' + link + '" href="#/register">Đăng ký</a>';
 
   return (

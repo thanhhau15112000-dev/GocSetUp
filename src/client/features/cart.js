@@ -4,6 +4,7 @@ import { getSession } from './auth-storage.js';
 import { clearReturnTarget, readReturnTarget, rememberReturnTarget } from './return-target.js';
 import { formatPrice, getPayablePrice } from '../utils/pricing.js';
 import { renderPriceBlock } from '../components/products.js';
+import { rememberPaymentOwner } from './orders.js';
 
 const storageKey = 'goc-setup-cart-v1';
 const maxQuantity = 99;
@@ -241,6 +242,7 @@ export function initializeCart(products) {
         || !result.fields || typeof result.fields !== 'object') {
         throw new Error('Phản hồi checkout SePay không hợp lệ.');
       }
+      rememberPaymentOwner(result.fields.order_invoice_number, session.email);
 
       const form = document.createElement('form');
       form.method = 'POST';
@@ -355,6 +357,12 @@ export function initializeCart(products) {
 
   app.addEventListener('click', handleClick);
   dialog.addEventListener('click', handleBackdropClick);
+  function handleStorage(event) {
+    if (event.key !== storageKey) return;
+    cart = safeReadCart(products);
+    render();
+  }
+  window.addEventListener('storage', handleStorage);
   persist();
   render();
 
@@ -369,5 +377,6 @@ export function initializeCart(products) {
     clearTimeout(toastTimer);
     app.removeEventListener('click', handleClick);
     dialog.removeEventListener('click', handleBackdropClick);
+    window.removeEventListener('storage', handleStorage);
   };
 }

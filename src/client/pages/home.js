@@ -3,6 +3,7 @@ import { renderProductDetail } from '../components/product-detail.js';
 import { renderAuthPage } from '../components/auth-page.js';
 import { renderSetupChatPage } from '../components/setup-chat.js';
 import { renderStudioPage } from '../components/studio.js';
+import { renderAccountPage } from '../components/account-page.js';
 import { initializeMobileNavigation } from '../features/mobile-navigation.js';
 import { initializeHorizontalScroll } from '../features/horizontal-scroll.js';
 import { initializeThemeToggle } from '../features/theme.js';
@@ -13,7 +14,8 @@ import { initializeCountdown } from '../features/countdown.js';
 import { initializeCarousel } from '../features/carousel.js';
 import { initializePlayful } from '../features/playful.js';
 import { initializeAuthForm } from '../features/authentication.js';
-import { logoutAccount } from '../features/auth-storage.js';
+import { getSession, logoutAccount } from '../features/auth-storage.js';
+import { initializeAccountPage } from '../features/account.js';
 import { initializeCart, initializeCartLoginPrompt } from '../features/cart.js';
 import { initializeSetupChat } from '../features/setup-chat.js';
 import { initializeStudio } from '../features/studio.js';
@@ -36,6 +38,7 @@ let cleanupCountdown = null;
 let cleanupCarousel = null;
 let cleanupPlayful = null;
 let cleanupProductDetail = null;
+let cleanupAccount = null;
 let renderVersion = 0;
 let activeTransition = null;
 
@@ -113,6 +116,7 @@ function parseRoute() {
   if (hash === '/logout' || hash === 'logout') return { type: 'logout' };
   if (hash === '/setup-ai' || hash === 'setup-ai') return { type: 'setup-chat', productSlug: new URLSearchParams(query).get('product') || '' };
   if (hash === '/studio' || hash === 'studio') return { type: 'studio' };
+  if (hash === '/account' || hash === 'account') return { type: 'account' };
 
   const productMatch = hash.match(/^\/product\/([^/]+)$/);
   if (productMatch) {
@@ -134,6 +138,10 @@ async function renderCurrentPage() {
     logoutAccount();
     window.history.replaceState(null, '', window.location.pathname + window.location.search + '#overview');
     route = { type: 'home', anchor: 'overview' };
+  }
+  if (route.type === 'account' && !getSession()) {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search + '#/login');
+    route = { type: 'login' };
   }
 
   const pageKey = route.type === 'product'
@@ -190,11 +198,25 @@ async function renderCurrentPage() {
     cleanupPlayful();
     cleanupPlayful = null;
   }
+  if (cleanupAccount) {
+    cleanupAccount();
+    cleanupAccount = null;
+  }
 
   if (route.type === 'login' || route.type === 'register') {
     transitionDOM(() => {
       app.innerHTML = renderAuthPage(route.type);
       initializeAuthForm();
+    });
+    activePage = pageKey;
+    return;
+  }
+
+  if (route.type === 'account') {
+    const session = getSession();
+    transitionDOM(() => {
+      app.innerHTML = renderAccountPage(session);
+      cleanupAccount = initializeAccountPage();
     });
     activePage = pageKey;
     return;

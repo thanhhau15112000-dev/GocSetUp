@@ -1,3 +1,5 @@
+import { saveConfirmedPayment } from '/src/client/features/orders.js';
+
 const params = new URLSearchParams(window.location.search);
 const invoice = (params.get('invoice') ?? '').trim().toUpperCase();
 const returnResult = params.get('result') ?? '';
@@ -15,6 +17,8 @@ const invoiceStatus = document.querySelector('#invoice-status');
 const invoiceItems = document.querySelector('#invoice-items');
 const invoiceTotal = document.querySelector('#invoice-total');
 const saveInvoiceButton = document.querySelector('#save-invoice');
+const pageTitle = document.querySelector('#checkout-page-title');
+const introDescription = document.querySelector('#checkout-intro-description');
 
 function formatVnd(amount) {
   return new Intl.NumberFormat('vi-VN', {
@@ -32,27 +36,46 @@ function setStatus(state, title, description) {
 
 function clearPurchasedCartItems(order) {
   try {
-    const processed = JSON.parse(localStorage.getItem(processedPaymentsKey) || '[]');
-    if (!Array.isArray(processed) || processed.includes(order.invoice)) return;
+    let processed = [];
+    try {
+      const savedProcessed = JSON.parse(localStorage.getItem(processedPaymentsKey) || '[]');
+      if (Array.isArray(savedProcessed)) processed = savedProcessed;
+    } catch {
+      // A malformed idempotency list should not keep a confirmed purchase in the cart.
+    }
+    if (processed.includes(order.invoice)) return;
 
-    const cart = JSON.parse(localStorage.getItem(cartStorageKey) || '[]');
+    const previousCart = localStorage.getItem(cartStorageKey);
+    const cart = JSON.parse(previousCart || '[]');
     if (!Array.isArray(cart)) return;
 
     const purchased = new Map(order.items.map((item) => [item.productId, item.quantity]));
     const remaining = cart.flatMap((item) => {
-      if (!item || typeof item.productId !== 'string' || !Number.isInteger(item.quantity)) return [];
-      const purchasedQuantity = purchased.get(item.productId) || 0;
-      purchased.delete(item.productId);
-      const quantity = item.quantity - purchasedQuantity;
+      if (!item || typeof item.productId !== 'string' || !Number.isInteger(item.quantity) || item.quantity < 1) return [];
+      const availableToRemove = purchased.get(item.productId) || 0;
+      const removed = Math.min(item.quantity, availableToRemove);
+      purchased.set(item.productId, availableToRemove - removed);
+      const quantity = item.quantity - removed;
       if (quantity <= 0) return [];
       return [{ productId: item.productId, quantity }];
     });
 
-    localStorage.setItem(processedPaymentsKey, JSON.stringify([...processed, order.invoice].slice(-100)));
     localStorage.setItem(cartStorageKey, JSON.stringify(remaining));
+    try {
+      localStorage.setItem(processedPaymentsKey, JSON.stringify([...processed, order.invoice].slice(-100)));
+    } catch (error) {
+      if (previousCart === null) localStorage.removeItem(cartStorageKey);
+      else localStorage.setItem(cartStorageKey, previousCart);
+      throw error;
+    }
   } catch {
     // Payment status is authoritative on the server; local cart cleanup is best-effort.
   }
+}
+
+function recordConfirmedPayment(order) {
+  clearPurchasedCartItems(order);
+  saveConfirmedPayment(order);
 }
 
 function displayOrder(order) {
@@ -93,6 +116,7 @@ function renderInvoice(order) {
   }));
   invoiceTotal.textContent = formatVnd(order.amount);
   invoiceDocument.hidden = false;
+  document.body.dataset.checkoutView = 'invoice';
   saveInvoiceButton.hidden = false;
   return true;
 }
@@ -109,14 +133,15 @@ async function pollPaymentStatus() {
 
   orderCode.textContent = invoice;
   if (returnResult === 'cancelled') {
-    setStatus('pending', 'Đang chờ xác nhận', 'M đã quay lại từ SePay. Server vẫn chờ IPN để xác định trạng thái thanh toán.');
+    setStatus('pending', 'Đang chờ xác nhận', 'Bạn đã quay lại từ SePay. Server vẫn chờ IPN để xác định trạng thái thanh toán.');
   } else if (returnResult === 'error') {
     setStatus('pending', 'Đang kiểm tra giao dịch', 'Trang trả về không xác nhận thanh toán; server sẽ kiểm tra IPN từ SePay.');
   } else {
     setStatus('pending', 'Đang chờ xác nhận', 'Server đang kiểm tra IPN từ SePay.');
   }
 
-  for (let attempt = 0; attempt < 45; attempt += 1) {
+  let attempt = 0;
+  while (true) {
     try {
       const response = await fetch('/api/payments/' + encodeURIComponent(invoice), {
         headers: { Accept: 'application/json' },
@@ -131,13 +156,18 @@ async function pollPaymentStatus() {
 
       displayOrder(order);
       if (order.status === 'paid') {
-        clearPurchasedCartItems(order);
+        recordConfirmedPayment(order);
         renderInvoice(order);
+        pageTitle.textContent = 'Thanh toán thành công';
+        introDescription.textContent = 'Đơn hàng đã được SePay xác nhận. Sản phẩm đã mua được xóa khỏi giỏ hàng.';
         setStatus('paid', 'Đã xác nhận thanh toán', 'Đơn đã được xác nhận từ SePay và tồn kho đã được cập nhật.');
         return;
       }
       if (order.status === 'paid_stock_issue') {
+        recordConfirmedPayment(order);
         renderInvoice(order);
+        pageTitle.textContent = 'Đã nhận thanh toán';
+        introDescription.textContent = 'SePay đã xác nhận thanh toán. Đơn cần cửa hàng xử lý do tồn kho thay đổi.';
         setStatus('error', 'Đã nhận tiền, cần xử lý đơn', 'Tồn kho không đủ tại thời điểm xác nhận. Liên hệ cửa hàng để xử lý đơn này.');
         return;
       }
@@ -149,10 +179,9 @@ async function pollPaymentStatus() {
       // A temporary network error does not change payment state; retry while the page is open.
     }
 
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    attempt += 1;
+    await new Promise((resolve) => setTimeout(resolve, attempt < 30 ? 2000 : 5000));
   }
-
-  setStatus('pending', 'Đang chờ SePay xác nhận', 'Chưa nhận được IPN. Tải lại trang sau ít phút để kiểm tra trạng thái mới nhất.');
 }
 
 void pollPaymentStatus();
