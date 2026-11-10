@@ -35,8 +35,8 @@ function renderResult(product, index) {
     '<a id="search-option-' + index + '" class="flex items-center gap-3 rounded-lg px-2 py-2 aria-selected:bg-panel" role="option" aria-selected="false" href="#/product/' + encodeURIComponent(product.slug) + '">' +
     '<img class="h-10 w-10 shrink-0 rounded-md border border-line bg-white object-contain p-1" src="' + escapeHtml(product.image || '') + '" alt="" loading="lazy" />' +
     '<span class="min-w-0 flex-1"><span class="block truncate text-sm font-medium">' + name + '</span>' +
-    '<span class="block truncate font-mono text-[10px] uppercase text-muted">' + escapeHtml(product.category) + '</span></span>' +
-    '<span class="flex shrink-0 flex-col items-end gap-0.5"><span class="font-mono text-xs font-semibold tabular-nums">' + escapeHtml(formatPrice(getPayablePrice(product))) + '</span>' + renderSaleBadge(product.sale) + '</span>' +
+    '<span class="block truncate text-[10px] uppercase text-muted">' + escapeHtml(product.category) + '</span></span>' +
+    '<span class="flex shrink-0 flex-col items-end gap-0.5"><span class="text-xs font-semibold tabular-nums">' + escapeHtml(formatPrice(getPayablePrice(product))) + '</span>' + renderSaleBadge(product.sale) + '</span>' +
     '</a></li>'
   );
 }

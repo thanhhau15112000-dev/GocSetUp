@@ -31,8 +31,6 @@ export function initializeHorizontalScroll() {
   const nameLabel = document.querySelector('[data-panel-name]');
   const progressBar = document.querySelector('[data-scroll-progress]');
   const navLinks = document.querySelectorAll('[data-nav-link]');
-  const pagePrev = document.querySelector('[data-page-step="-1"]');
-  const pageNext = document.querySelector('[data-page-step="1"]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let target = strip.scrollLeft;
   let frame = 0;
@@ -48,6 +46,19 @@ export function initializeHorizontalScroll() {
   const clamp = (value) => Math.min(maxScroll(), Math.max(0, value));
   const isModalOpen = () => Boolean(document.querySelector('dialog[open]'));
 
+  function advisorScroller(target) {
+    if (!(target instanceof Element)) return null;
+    return target.closest('[data-panel="advisor"]')?.querySelector('.advisor-card') ?? null;
+  }
+
+  function canScrollVertically(element, delta) {
+    if (!element || !delta || !['auto', 'scroll'].includes(window.getComputedStyle(element).overflowY)) return false;
+    if (element.scrollHeight <= element.clientHeight + 1) return false;
+    return delta < 0
+      ? element.scrollTop > 0
+      : element.scrollTop + element.clientHeight < element.scrollHeight - 1;
+  }
+
   function updateIndicator() {
     const max = maxScroll();
     if (progressBar) progressBar.style.transform = 'scaleX(' + (max > 0 ? strip.scrollLeft / max : 0) + ')';
@@ -55,8 +66,6 @@ export function initializeHorizontalScroll() {
     const probe = strip.scrollLeft + strip.clientWidth * 0.4;
     const active = panels.filter((panel) => panel.offsetLeft <= probe).pop() ?? panels[0];
     activeIndex = Math.max(0, panels.indexOf(active));
-    if (pagePrev) pagePrev.disabled = strip.scrollLeft <= 1;
-    if (pageNext) pageNext.disabled = strip.scrollLeft >= max - 1;
     if (nameLabel && active) nameLabel.textContent = active.dataset.panelLabel;
     // One-way flag: a panel's content animates in the first time it is mostly on screen.
     panels.forEach((panel) => {
@@ -136,6 +145,7 @@ export function initializeHorizontalScroll() {
 
   function handleWheel(event) {
     if (event.ctrlKey || isModalOpen()) return;
+    if (Math.abs(event.deltaY) >= Math.abs(event.deltaX) && canScrollVertically(advisorScroller(event.target), event.deltaY)) return;
     const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
     if (delta === 0) return;
 
@@ -155,20 +165,13 @@ export function initializeHorizontalScroll() {
     scrollToTarget((frame ? target : strip.scrollLeft) + pixels);
   }
 
-  // Jump a whole page (keys and the ‹ › buttons): relative to the page showing now, bypassing the magnet.
+  // Jump a whole page from the keyboard: relative to the page showing now, bypassing the magnet.
   function goToPage(delta) {
     const index = Math.max(0, Math.min(panels.length - 1, activeIndex + delta));
     clearTimeout(snapTimer);
     gestureActive = false;
     snapping = false;
     scrollToTarget(clamp(panels[index].offsetLeft));
-  }
-
-  // Previous / next page buttons (storefront-page.js indicator).
-  function handlePageStep(event) {
-    const button = event.target instanceof Element ? event.target.closest('[data-page-step]') : null;
-    if (!button || isModalOpen()) return;
-    goToPage(Number(button.dataset.pageStep));
   }
 
   // After a window resize the old pixel offset no longer matches page boundaries: realign to the page that was showing.
@@ -198,6 +201,18 @@ export function initializeHorizontalScroll() {
   function handleKeydown(event) {
     if (isModalOpen() || isTypingTarget(event.target) || event.altKey || event.ctrlKey || event.metaKey) return;
 
+    const advisor = advisorScroller(event.target);
+    if (event.key === 'PageDown' && canScrollVertically(advisor, 1)) {
+      advisor.scrollBy({ top: Math.max(120, advisor.clientHeight * 0.8), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      event.preventDefault();
+      return;
+    }
+    if (event.key === 'PageUp' && canScrollVertically(advisor, -1)) {
+      advisor.scrollBy({ top: -Math.max(120, advisor.clientHeight * 0.8), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      event.preventDefault();
+      return;
+    }
+
     if (event.target instanceof HTMLElement && event.target.closest('button, a, summary')) {
       if (event.key !== 'Home' && event.key !== 'End') return;
     }
@@ -213,7 +228,6 @@ export function initializeHorizontalScroll() {
   strip.addEventListener('wheel', handleWheel, { passive: false });
   strip.addEventListener('scroll', handleScroll, { passive: true });
   document.addEventListener('keydown', handleKeydown);
-  document.addEventListener('click', handlePageStep);
   window.addEventListener('resize', handleResize);
   updateIndicator();
 
@@ -223,7 +237,6 @@ export function initializeHorizontalScroll() {
     strip.removeEventListener('wheel', handleWheel);
     strip.removeEventListener('scroll', handleScroll);
     document.removeEventListener('keydown', handleKeydown);
-    document.removeEventListener('click', handlePageStep);
     window.removeEventListener('resize', handleResize);
   };
 }

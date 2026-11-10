@@ -2,6 +2,8 @@ let catalogRequest;
 
 function isValidSale(sale, price) {
   if (sale === null || sale === undefined) return true;
+  const hasExpiry = sale.endsOn !== undefined || sale.endsAt !== undefined;
+  const validExpiry = !hasExpiry || (typeof sale.endsOn === 'string' && Number.isFinite(Date.parse(sale.endsAt)));
   return Boolean(price)
     && Number.isFinite(sale.amount) && sale.amount >= 0
     && sale.amount <= sale.originalAmount
@@ -9,8 +11,8 @@ function isValidSale(sale, price) {
     && sale.currency === price.currency
     && Number.isFinite(sale.percent)
     && typeof sale.label === 'string'
-    && typeof sale.endsOn === 'string'
-    && Number.isFinite(Date.parse(sale.endsAt));
+    && (sale.type === undefined || typeof sale.type === 'string')
+    && validExpiry;
 }
 
 function isValidCatalog(catalog) {
@@ -25,7 +27,9 @@ function isValidCatalog(catalog) {
       || !product.slug
       || !categoryIds.has(product.categoryID)
       || !Number.isSafeInteger(product.stockQuantity)
-      || product.stockQuantity < 0) return false;
+      || product.stockQuantity < 0
+      || (product.features !== undefined && (!Array.isArray(product.features)
+        || product.features.some((feature) => typeof feature !== 'string')))) return false;
     productIds.add(product.id);
     if (!isValidSale(product.sale, product.price)) return false;
     return product.price === null || (

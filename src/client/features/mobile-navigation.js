@@ -2,6 +2,7 @@ export function initializeMobileNavigation() {
   const sidebar = document.querySelector('#site-sidebar');
   const backdrop = document.querySelector('#sidebar-backdrop');
   const toggle = document.querySelector('#menu-toggle');
+  const closeButton = sidebar?.querySelector('[data-sidebar-close]');
   const desktopViewport = window.matchMedia('(min-width: 64rem)');
 
   if (!sidebar || !backdrop || !toggle) return;
@@ -34,6 +35,7 @@ export function initializeMobileNavigation() {
   }
 
   toggle.addEventListener('click', handleToggle);
+  closeButton?.addEventListener('click', handleBackdropClick);
   backdrop.addEventListener('click', handleBackdropClick);
 
   sidebar.querySelectorAll('a[href^="#"]').forEach(function (link) {
@@ -49,6 +51,7 @@ export function initializeMobileNavigation() {
 
   return function cleanupMobileNavigation() {
     toggle.removeEventListener('click', handleToggle);
+    closeButton?.removeEventListener('click', handleBackdropClick);
     backdrop.removeEventListener('click', handleBackdropClick);
     document.removeEventListener('keydown', handleKeydown);
     desktopViewport.removeEventListener('change', handleViewportChange);

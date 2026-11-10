@@ -6,3 +6,8 @@ npm-debug.log*
 !.env.example
 src/server/data/payment-orders.json
 src/server/data/payment-orders.json.*.tmp
+
+src/server/data/accounts.json
+src/server/data/accounts.json.*.tmp
+src/server/data/avatars/
+supabase/.temp/

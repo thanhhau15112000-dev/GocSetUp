@@ -1,7 +1,7 @@
 import { getSession } from '../features/auth-storage.js';
 import { renderAnimatedGrid } from './animated-grid.js';
 
-const mono = 'font-mono text-[11px] uppercase tracking-[0.08em]';
+const mono = 'text-[11px] uppercase tracking-[0.08em]';
 const link = 'w-fit transition-colors hover:text-ink';
 
 // Separate full-viewport page after the advisor: only reached by scrolling past it.

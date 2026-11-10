@@ -1,4 +1,3 @@
-import { saveConfirmedPayment } from '/src/client/features/orders.js';
 import { renderTopBar, renderSidebar } from '/src/client/components/navigation.js';
 import { initializeMobileNavigation } from '/src/client/features/mobile-navigation.js';
 import { initializeThemeToggle } from '/src/client/features/theme.js';
@@ -84,7 +83,6 @@ function clearPurchasedCartItems(order) {
 
 function recordConfirmedPayment(order) {
   clearPurchasedCartItems(order);
-  saveConfirmedPayment(order);
 }
 
 function displayOrder(order) {

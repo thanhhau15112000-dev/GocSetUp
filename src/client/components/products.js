@@ -3,33 +3,29 @@ import { formatStock, isLowStock } from '../utils/inventory.js';
 import { formatPrice, formatSaleEnd, getPayablePrice } from '../utils/pricing.js';
 import { renderAnimatedGrid } from './animated-grid.js';
 
-const mono = 'font-mono text-[11px] uppercase tracking-[0.08em]';
+const mono = 'text-[11px] uppercase tracking-[0.08em]';
 
-// Two tags: NEW (new arrival) and the discount percentage.
+// Show whether the sale is a new arrival and its discount percentage.
 export function renderSaleBadge(sale) {
   if (!sale) return '';
-  const tag = 'whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em]';
-  return '<span class="inline-flex gap-1"><span class="' + tag + ' bg-accent text-accent-text">New</span><span class="' + tag + ' bg-sale text-sale-text">-' + escapeHtml(sale.percent) + '%</span></span>';
+  const tag = 'whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em]';
+  const kind = sale.type && sale.type !== 'new-arrival' ? 'Sale' : 'New';
+  return '<span class="inline-flex gap-1"><span class="' + tag + ' bg-accent text-accent-text">' + kind + '</span><span class="' + tag + ' bg-sale text-sale-text">-' + escapeHtml(sale.percent) + '%</span></span>';
 }
 
 export function renderPriceBlock(product, sizeClass = 'text-sm', { compact = false } = {}) {
   const payable = formatPrice(getPayablePrice(product));
   const original = product.sale
-    ? '<s class="font-mono text-xs text-muted">' + escapeHtml(formatPrice(product.price)) + '</s>'
+    ? '<s class="text-xs text-muted">' + escapeHtml(formatPrice(product.price)) + '</s>'
     : '';
-  // Foreign-currency prices also show an approximate VND value (reference rate, estimate only).
-  const payableCurrency = getPayablePrice(product)?.currency;
-  const approxVnd = payableCurrency && payableCurrency !== 'VND' && Number.isFinite(product.priceVnd)
-    ? '<span class="font-mono text-[10px] text-muted" title="Quy đổi ước tính theo tỷ giá tham khảo">≈ ' + escapeHtml(formatPrice({ amount: product.priceVnd, currency: 'VND' })) + '</span>'
-    : '';
-  const saleEnd = product.sale && !compact
-    ? '<span class="font-mono text-[10px] uppercase text-sale">Đến hết ' + escapeHtml(formatSaleEnd(product.sale.endsOn)) + '</span>'
+  const saleEnd = product.sale?.endsOn && !compact
+    ? '<span class="text-[10px] uppercase text-sale">Đến hết ' + escapeHtml(formatSaleEnd(product.sale.endsOn)) + '</span>'
     : '';
 
   return (
     '<div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">' +
-    '<span class="font-mono font-semibold tabular-nums ' + sizeClass + '">' + escapeHtml(payable) + '</span>' +
-    original + approxVnd + saleEnd +
+    '<span class="font-semibold tabular-nums ' + sizeClass + '">' + escapeHtml(payable) + '</span>' +
+    original + saleEnd +
     '</div>'
   );
 }
@@ -50,7 +46,7 @@ export function renderProductCard(product) {
     '<span class="absolute left-2 top-2">' + renderSaleBadge(product.sale) + '</span>' +
     '</a>' +
     '<div class="grid gap-1 p-3">' +
-    '<p class="hidden items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.06em] text-muted sm:flex"><span class="truncate">' + escapeHtml(product.category) + '</span><span class="shrink-0' + (isLowStock(product.stockQuantity) ? ' font-semibold text-sale' : '') + '">' + (isOutOfStock ? 'Hết hàng' : escapeHtml(formatStock(product.stockQuantity))) + '</span></p>' +
+    '<p class="hidden items-center justify-between gap-2 text-[10px] uppercase tracking-[0.06em] text-muted sm:flex"><span class="truncate">' + escapeHtml(product.category) + '</span><span class="shrink-0' + (isLowStock(product.stockQuantity) ? ' font-semibold text-sale' : '') + '">' + (isOutOfStock ? 'Hết hàng' : escapeHtml(formatStock(product.stockQuantity))) + '</span></p>' +
     '<h3 class="truncate text-sm font-medium leading-snug tracking-[-0.01em]"><a href="' + productUrl + '">' + name + '</a></h3>' +
     '<div class="mt-1 flex items-center justify-between gap-2">' + renderPriceBlock(product, 'text-xs', { compact: true }) +
     '<button class="chip-btn inline-flex h-8 shrink-0 items-center rounded-md bg-accent px-3 text-xs font-medium text-accent-text transition-transform active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-panel disabled:text-muted" type="button" data-magnetic data-cart-add data-product-id="' + escapeHtml(product.id) + '"' + (isOutOfStock ? ' disabled' : '') + '>' + (isOutOfStock ? 'Hết' : 'Thêm') + '</button></div>' +

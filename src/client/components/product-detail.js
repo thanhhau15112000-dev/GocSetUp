@@ -5,8 +5,31 @@ import { renderAppShell } from './app-shell.js';
 import { renderPriceBlock, renderSaleBadge } from './products.js';
 import { formatSaleEnd } from '../utils/pricing.js';
 import { renderAnimatedGrid } from './animated-grid.js';
+import { renderReviewsPanel, renderStars } from './product-reviews.js';
+import { formatAverage, formatSold, summarizeReviews } from '../utils/reviews.js';
 
-const mono = 'font-mono text-[11px] uppercase tracking-[0.08em]';
+const mono = 'text-[11px] uppercase tracking-[0.08em]';
+
+function renderRatingLine(product) {
+  const summary = summarizeReviews(product);
+  const rating = summary.count
+    ? renderStars(summary.average, 'text-sm') + '<span class="tabular-nums text-ink">' + formatAverage(summary.average) + '</span><span>(' + summary.count + ' đánh giá)</span>'
+    : '<span>Chưa có đánh giá</span>';
+  return '<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">' +
+    '<button type="button" class="inline-flex items-center gap-2 hover:text-ink" data-reviews-jump>' + rating + '</button>' +
+    '<span class="' + mono + ' tabular-nums">' + escapeHtml(formatSold(summary.sold)) + '</span></div>';
+}
+
+// Tab row at the bottom of the detail page; the first screen (product stage) stays exactly one viewport tall.
+function renderReviewsSection(product) {
+  const summary = summarizeReviews(product);
+  return '<section id="product-reviews" class="relative z-10 mx-auto w-full max-w-7xl scroll-mt-20 px-4 pb-20 sm:px-6" aria-labelledby="product-reviews-tab">' +
+    '<div role="tablist" aria-label="Thông tin sản phẩm" class="flex gap-6 border-b border-line">' +
+    '<button type="button" role="tab" id="product-reviews-tab" aria-selected="true" aria-controls="product-reviews-panel" class="' + mono + ' -mb-px border-b-2 border-ink pb-3 text-ink">Đánh giá (' + summary.count + ')</button>' +
+    '</div>' +
+    '<div role="tabpanel" id="product-reviews-panel" aria-labelledby="product-reviews-tab">' + renderReviewsPanel(product) + '</div>' +
+    '</section>';
+}
 
 function renderNotFound() {
   return renderAppShell(
@@ -23,10 +46,13 @@ function renderNotFound() {
 // Strip across the top of the product image, only while a sale applies; features/countdown.js ticks the time.
 function renderSaleStrip(product) {
   if (!product.sale) return '';
+  const countdown = product.sale.endsOn && product.sale.endsAt
+    ? '<p class="' + mono + ' truncate text-right text-sale"><span data-countdown-label>Hết sau</span> <time class="font-semibold tabular-nums" data-countdown-end="' + escapeHtml(product.sale.endsAt) + '" datetime="' + escapeHtml(product.sale.endsAt) + '" title="Đến hết ngày ' + escapeHtml(formatSaleEnd(product.sale.endsOn)) + '">…</time></p>'
+    : '';
   return (
     '<div class="absolute inset-x-0 top-0 flex items-center justify-between gap-3 border-b border-sale/30 bg-sale/10 px-3 py-2 sm:px-4" role="status">' +
     renderSaleBadge(product.sale) +
-    '<p class="' + mono + ' truncate text-right text-sale"><span data-countdown-label>Hết sau</span> <time class="font-semibold tabular-nums" data-countdown-end="' + escapeHtml(product.sale.endsAt) + '" datetime="' + escapeHtml(product.sale.endsAt) + '" title="Đến hết ngày ' + escapeHtml(formatSaleEnd(product.sale.endsOn)) + '">…</time></p>' +
+    countdown +
     '</div>'
   );
 }
@@ -54,15 +80,22 @@ export function renderProductDetail(product, products = []) {
   const name = escapeHtml(product.name);
   const category = escapeHtml(product.category);
   const description = escapeHtml(product.description || 'Thông tin sản phẩm đang được cập nhật.');
+  const features = Array.isArray(product.features)
+    ? product.features.filter((feature) => typeof feature === 'string' && feature.trim()).slice(0, 12)
+    : [];
+  const featureList = features.length
+    ? '<section class="mt-5" aria-labelledby="product-features-title"><h2 id="product-features-title" class="text-sm font-medium">Điểm nổi bật</h2>' +
+      '<ul class="mt-2 grid gap-2 text-sm leading-6 text-muted">' + features.map((feature) => '<li class="flex gap-2"><span class="shrink-0 text-ink" aria-hidden="true">·</span><span>' + escapeHtml(feature) + '</span></li>').join('') + '</ul></section>'
+    : '';
   const image = escapeHtml(product.image);
   const stock = formatStock(product.stockQuantity);
   const isOutOfStock = !(product.stockQuantity > 0);
   const payableLabel = product.price ? escapeHtml(formatPrice(product.sale ? { amount: product.sale.amount, currency: product.sale.currency } : product.price)) : '';
 
   return renderAppShell(
-    '<main class="relative isolate flex h-dvh flex-col overflow-hidden bg-paper">' +
+    '<main class="relative isolate min-h-dvh bg-paper">' +
     renderAnimatedGrid({ id: 'grid-detail', mask: 'radial-gradient(ellipse 950px 750px at 50% 50%,#000 15%,transparent 85%)' }) +
-    '<div class="relative z-10 mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col px-4 pb-4 pt-[4.25rem] sm:px-6 sm:pb-6">' +
+    '<div class="relative z-10 mx-auto flex h-dvh w-full max-w-7xl flex-col px-4 pb-4 pt-[4.25rem] sm:px-6 sm:pb-6">' +
     '<section class="product-detail-layout product-detail-stage grid min-h-0 flex-1 grid-rows-[minmax(0,0.8fr)_minmax(0,1fr)] gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-1 lg:gap-10" aria-labelledby="product-title">' +
     '<figure class="relative min-h-0 overflow-hidden rounded-2xl border border-line bg-white">' +
     '<img class="h-full w-full object-contain p-4 sm:p-8" src="' + image + '" alt="' + name + '" fetchpriority="high" />' +
@@ -73,7 +106,9 @@ export function renderProductDetail(product, products = []) {
     '<a class="shrink-0 hover:text-ink" href="#overview">Trang chủ</a><span aria-hidden="true">/</span><a class="shrink-0 hover:text-ink" href="#featured">Sản phẩm</a><span aria-hidden="true">/</span><span class="truncate text-ink">' + category + '</span>' +
     '</nav>' +
     '<h1 id="product-title" class="product-detail-title mt-3 line-clamp-3 text-3xl font-medium uppercase leading-[1] tracking-[-0.04em] sm:text-5xl lg:text-6xl">' + name + '</h1>' +
-    '<p class="product-detail-description mt-3 line-clamp-2 max-w-md text-sm leading-6 text-muted">' + description + '</p>' +
+    renderRatingLine(product) +
+    '<div class="mt-3 min-h-0 flex-1 overflow-y-auto pr-1">' +
+    '<p class="product-detail-description max-w-2xl whitespace-pre-line text-sm leading-6 text-muted">' + description + '</p>' + featureList + '</div>' +
     '<div class="mt-4 border-y border-line py-3">' +
     renderPriceBlock(product, 'text-xl sm:text-2xl', { compact: true }) +
     '</div>' +
@@ -91,6 +126,7 @@ export function renderProductDetail(product, products = []) {
     '</div>' +
     '</section>' +
     '</div>' +
+    renderReviewsSection(product) +
     '</main>',
   );
 }

@@ -6,8 +6,7 @@
   --surface: var(--color-surface, #ffffff);
   --panel: var(--color-panel, #efefef);
   --accent: var(--color-ink, #0e0e0e);
-  --mono: var(--font-mono, ui-monospace, monospace);
-  --sans: var(--font-sans, "Rethink Sans", system-ui, sans-serif);
+  --sans: var(--font-sans, "Manrope", "Rethink Sans", system-ui, sans-serif);
 }
 
 * {
@@ -23,6 +22,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
+  font-weight: 400;
   font-size: 13px;
   -webkit-font-smoothing: antialiased;
 }
@@ -110,7 +110,7 @@ button, a {
 }
 
 .range-heading output {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--ink);

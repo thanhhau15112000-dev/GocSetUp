@@ -11,7 +11,7 @@ export function renderStudioPage() {
     // Left Card: Studio Controls (shadcn Card style)
     '<aside class="flex min-h-0 flex-col rounded-2xl border border-line bg-surface p-5 shadow-sm" aria-label="Bảng điều khiển 3D">' +
     '<header class="shrink-0 pb-3 border-b border-line">' +
-    '<p class="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">05 / Studio 3D</p>' +
+    '<p class="text-[11px] uppercase tracking-[0.12em] text-muted">05 / Studio 3D</p>' +
     '<h1 class="mt-1 text-2xl font-semibold leading-tight tracking-[-0.03em] text-ink">Thiết kế góc của bạn.</h1>' +
     '</header>' +
 
@@ -19,8 +19,8 @@ export function renderStudioPage() {
     // Camera views
     '<div>' +
     '<div class="flex items-center justify-between">' +
-    '<span class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted font-medium">Góc nhìn</span>' +
-    '<span class="font-mono text-[10px] text-muted">01 — 03</span>' +
+    '<span class="text-[10px] uppercase tracking-[0.08em] text-muted font-medium">Góc nhìn</span>' +
+    '<span class="text-[10px] text-muted">01 — 03</span>' +
     '</div>' +
     '<div class="view-list mt-1.5 grid grid-cols-3 gap-1 rounded-lg bg-panel p-1" role="group" aria-label="Chọn góc nhìn">' +
     '<button class="view-button is-active" data-view="corner" type="button">Góc phòng</button>' +
@@ -32,8 +32,8 @@ export function renderStudioPage() {
     // Lighting modes
     '<div>' +
     '<div class="flex items-center justify-between">' +
-    '<span class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted font-medium">Mô phỏng ánh sáng</span>' +
-    '<span class="font-mono text-[10px] text-muted" id="lighting-mode-label">BAN NGÀY</span>' +
+    '<span class="text-[10px] uppercase tracking-[0.08em] text-muted font-medium">Mô phỏng ánh sáng</span>' +
+    '<span class="text-[10px] text-muted" id="lighting-mode-label">BAN NGÀY</span>' +
     '</div>' +
     '<div class="light-modes mt-1.5 grid grid-cols-4 gap-1 rounded-lg bg-panel p-1" role="group" aria-label="Chế độ ánh sáng">' +
     '<button class="light-mode is-active" data-mode="day" type="button">Ngày</button>' +
@@ -82,8 +82,8 @@ export function renderStudioPage() {
     // Components toggles
     '<div>' +
     '<div class="flex items-center justify-between">' +
-    '<span class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted font-medium">Thành phần phòng</span>' +
-    '<span class="font-mono text-[10px] text-muted" id="item-count">05 MÓN</span>' +
+    '<span class="text-[10px] uppercase tracking-[0.08em] text-muted font-medium">Thành phần phòng</span>' +
+    '<span class="text-[10px] text-muted" id="item-count">05 MÓN</span>' +
     '</div>' +
     '<div class="object-list mt-1.5 flex flex-wrap gap-1.5" id="object-list"></div>' +
     '</div>' +
@@ -105,9 +105,9 @@ export function renderStudioPage() {
     '<div class="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-4 pointer-events-none">' +
     '<div class="flex items-center gap-2 rounded-full border border-line/80 bg-surface/85 px-3 py-1 backdrop-blur shadow-sm pointer-events-auto">' +
     '<span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>' +
-    '<span class="font-mono text-[10px] uppercase tracking-[0.1em] font-semibold text-ink">Không gian 3D tương tác</span>' +
+    '<span class="text-[10px] uppercase tracking-[0.1em] font-semibold text-ink">Không gian 3D tương tác</span>' +
     '</div>' +
-    '<div class="flex items-center gap-1.5 rounded-full border border-line/80 bg-surface/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted backdrop-blur shadow-sm pointer-events-auto">' +
+    '<div class="flex items-center gap-1.5 rounded-full border border-line/80 bg-surface/85 px-3 py-1 text-[10px] uppercase tracking-[0.08em] text-muted backdrop-blur shadow-sm pointer-events-auto">' +
     '<span>Rê chuột để xoay 360°</span>' +
     '</div>' +
     '</div>' +
@@ -115,15 +115,15 @@ export function renderStudioPage() {
     '<div id="stage" class="stage h-full w-full flex-1 cursor-grab active:cursor-grabbing">' +
     '<div class="stage-loading absolute inset-0 z-20 flex items-center justify-center gap-2 bg-surface" id="stage-status">' +
     '<span class="loading-mark"></span>' +
-    '<span class="font-mono text-xs uppercase tracking-[0.1em] text-muted">Đang dựng không gian 3D…</span>' +
+    '<span class="text-xs uppercase tracking-[0.1em] text-muted">Đang dựng không gian 3D…</span>' +
     '</div>' +
     '</div>' +
 
     '<div class="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between p-4 pointer-events-none">' +
-    '<div class="rounded-xl border border-line/80 bg-surface/85 px-3 py-1.5 backdrop-blur shadow-sm pointer-events-auto font-mono text-[10px] uppercase tracking-[0.1em] text-muted">' +
+    '<div class="rounded-xl border border-line/80 bg-surface/85 px-3 py-1.5 backdrop-blur shadow-sm pointer-events-auto text-[10px] uppercase tracking-[0.1em] text-muted">' +
     '<span>Phòng setup tham chiếu</span> <span class="text-line mx-1">·</span> <span class="text-ink font-semibold">Tỷ lệ 1:1</span>' +
     '</div>' +
-    '<div class="rounded-xl border border-line/80 bg-surface/85 px-3 py-1.5 backdrop-blur shadow-sm pointer-events-auto font-mono text-[10px] uppercase tracking-[0.1em] text-muted">' +
+    '<div class="rounded-xl border border-line/80 bg-surface/85 px-3 py-1.5 backdrop-blur shadow-sm pointer-events-auto text-[10px] uppercase tracking-[0.1em] text-muted">' +
     'WebGL 3D' +
     '</div>' +
     '</div>' +

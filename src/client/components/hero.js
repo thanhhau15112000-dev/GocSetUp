@@ -1,6 +1,6 @@
 import { renderAnimatedGrid } from './animated-grid.js';
 
-const pill = 'inline-flex h-10 items-center justify-center rounded-full px-5 font-mono text-[11px] uppercase tracking-[0.08em] transition-transform active:scale-[0.97]';
+const pill = 'inline-flex h-10 items-center justify-center rounded-full px-5 text-[11px] uppercase tracking-[0.08em] transition-transform active:scale-[0.97]';
 
 // Setup styles shown by the hero carousel (features/carousel.js advances them).
 const heroSlides = [
@@ -38,7 +38,7 @@ export function renderHero() {
     renderAnimatedGrid({ id: 'grid-hero', mask: 'radial-gradient(ellipse 650px 550px at 28% 50%,#000 20%,transparent 80%)' }) +
     '<div class="relative z-10 grid h-full grid-rows-[minmax(0,1fr)_auto] gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-1 lg:gap-8">' +
     '<div class="flex flex-col justify-end pb-2 lg:pb-6">' +
-    '<p class="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">Thiết bị cho góc làm việc</p>' +
+    '<p class="text-[11px] uppercase tracking-[0.12em] text-muted">Thiết bị cho góc làm việc</p>' +
     '<h1 class="mt-3 text-5xl font-medium uppercase leading-[0.95] tracking-[-0.045em] sm:text-7xl xl:text-8xl" aria-label="Góc Setup"><span aria-hidden="true">' + renderLetters('Góc') + '<br />' + renderLetters('Setup') + '</span></h1>' +
     '<p class="mt-4 max-w-sm text-sm leading-6 text-muted">Đồ setup cho một góc làm việc gọn gàng, thoải mái và đúng nhu cầu.</p>' +
     '<div class="mt-5 flex flex-wrap gap-3">' +
@@ -49,7 +49,7 @@ export function renderHero() {
     '<figure class="relative order-first min-h-0 overflow-hidden rounded-2xl bg-deep lg:order-none" data-carousel aria-roledescription="carousel" aria-label="Các phong cách góc setup">' +
     renderSlides() +
     '<div class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-black/60 to-transparent p-4 text-hero-text">' +
-    '<figcaption class="font-mono text-[11px] uppercase tracking-[0.1em]" aria-live="polite"><span class="hidden sm:inline">Phong cách · </span><span data-slide-label>' + heroSlides[0].label + '</span></figcaption>' +
+    '<figcaption class="text-[11px] uppercase tracking-[0.1em]" aria-live="polite"><span class="hidden sm:inline">Phong cách · </span><span data-slide-label>' + heroSlides[0].label + '</span></figcaption>' +
     '<div class="flex items-center gap-1.5">' + renderDots() + '</div>' +
     '</div>' +
     '</figure>' +

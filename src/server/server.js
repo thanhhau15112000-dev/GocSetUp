@@ -2,9 +2,10 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { handlePaymentRequest } from './payments.js';
-import { handleAdminRequest } from './admin.js';
+import { handleAdminRequest, isAuthorizedAdminRequest } from './admin.js';
+import { handleAuthRequest, hasActiveUserSession } from './auth.js';
 import { applySales, todayInStoreTimezone } from './sales.js';
-import { parseRates, withReferencePrices } from './rates.js';
+import { listCatalogRecords } from './supabase.js';
 
 const projectRoot = process.cwd();
 const publicRoot = resolve(projectRoot, 'public');
@@ -13,9 +14,8 @@ const clientRoot = resolve(projectRoot, 'src', 'client');
 const demoSourceRoot = resolve(projectRoot, 'src', 'demo-setup');
 const threeBuildRoot = resolve(projectRoot, 'node_modules', 'three', 'build');
 const threeAddonsRoot = resolve(projectRoot, 'node_modules', 'three', 'examples', 'jsm');
+const chartBuildRoot = resolve(projectRoot, 'node_modules', 'chart.js', 'dist');
 const demoPublicRoot = resolve(publicRoot, 'demo-setup');
-const databaseApiRoot = 'http://127.0.0.1:3001';
-
 const contentTypes = new Map([
   ['.css', 'text/css; charset=utf-8'],
   ['.html', 'text/html; charset=utf-8'],
@@ -61,6 +61,7 @@ function resolveRequestPath(pathname) {
     ['/assets/', assetsRoot],
     ['/src/client/', clientRoot],
     ['/src/demo-setup/', demoSourceRoot],
+    ['/vendor/chart/', chartBuildRoot],
     ['/vendor/three/build/', threeBuildRoot],
     ['/vendor/three/examples/jsm/', threeAddonsRoot],
     ['/demo-setup/', demoPublicRoot],
@@ -171,7 +172,6 @@ function sanitizeChatProducts(value) {
       && typeof product.price.currency === 'string' && /^[A-Z]{3}$/.test(product.price.currency)) {
       item.price = { amount: product.price.amount, currency: product.price.currency };
     }
-    if (Number.isFinite(product.priceVnd) && product.priceVnd >= 0) item.priceVnd = product.priceVnd;
     return [item];
   });
 }
@@ -408,43 +408,22 @@ async function sendSetupChat(request, response) {
 // Sale rules are optional: if they cannot be loaded the catalog is served without sales.
 async function loadSaleRules() {
   try {
-    const response = await fetch(databaseApiRoot + '/sales', { headers: { Accept: 'application/json' } });
-    return response.ok ? await response.json() : [];
+    return await listCatalogRecords('sales');
   } catch {
     return [];
   }
 }
 
-// Exchange rates are optional too: without them products simply have no priceVnd and sort last by price.
-async function loadRates() {
-  try {
-    const response = await fetch(databaseApiRoot + '/exchangeRates', { headers: { Accept: 'application/json' } });
-    return parseRates(response.ok ? await response.json() : null);
-  } catch {
-    return {};
-  }
-}
-
 async function loadCatalogData() {
-  const [categoriesResponse, productsResponse, saleRules, rates] = await Promise.all([
-    fetch(databaseApiRoot + '/categories', { headers: { Accept: 'application/json' } }),
-    fetch(databaseApiRoot + '/products', { headers: { Accept: 'application/json' } }),
+  const [categories, products, saleRules] = await Promise.all([
+    listCatalogRecords('categories'),
+    listCatalogRecords('products'),
     loadSaleRules(),
-    loadRates(),
-  ]);
-
-  if (!categoriesResponse.ok || !productsResponse.ok) {
-    throw new Error('Database API request failed');
-  }
-
-  const [categories, products] = await Promise.all([
-    categoriesResponse.json(),
-    productsResponse.json(),
   ]);
   const catalog = {
     schemaVersion: 1,
     categories,
-    products: Array.isArray(products) ? withReferencePrices(applySales(products, saleRules, todayInStoreTimezone()), rates) : products,
+    products: Array.isArray(products) ? applySales(products, saleRules, todayInStoreTimezone()) : products,
   };
   const categoryIds = new Set(catalog.categories?.map((category) => category.id));
   const hasValidProducts = Array.isArray(catalog.products)
@@ -452,7 +431,9 @@ async function loadCatalogData() {
       && product.slug
       && categoryIds.has(product.categoryID)
       && Number.isSafeInteger(product.stockQuantity)
-      && product.stockQuantity >= 0);
+      && product.stockQuantity >= 0
+      && (product.features === undefined || (Array.isArray(product.features)
+        && product.features.every((feature) => typeof feature === 'string' && feature.length <= 240))));
 
   if (!Array.isArray(catalog.categories) || !hasValidProducts) {
     throw new Error('Invalid catalog data');
@@ -493,6 +474,7 @@ const server = createServer(async (request, response) => {
     return;
   }
 
+  if (await handleAuthRequest(pathname, request, response)) return;
   if (await handlePaymentRequest(pathname, request, response, { loadCatalogData })) return;
   if (await handleAdminRequest(pathname, request, response)) return;
 
@@ -500,6 +482,11 @@ const server = createServer(async (request, response) => {
     if (request.method !== 'POST') {
       response.writeHead(405, { Allow: 'POST', 'Content-Type': 'application/json; charset=utf-8' });
       response.end(JSON.stringify({ error: 'Method not allowed' }));
+      return;
+    }
+    if (!hasActiveUserSession(request) && !isAuthorizedAdminRequest(request)) {
+      request.resume();
+      sendJson(response, 401, { error: 'Đăng nhập để sử dụng chuyên gia AI.' });
       return;
     }
     await sendSetupChat(request, response);

@@ -169,7 +169,7 @@
       "category": "Bàn phím",
       "categoryID": "cat-keyboard",
       "image": "/assets/images/products/keyboard.webp",
-      "description": "Bàn phím không dây gọn cho góc làm việc tập trung.",
+      "description": "Bàn phím không dây gọn cho góc làm việc tập trung. Thiết kế nhỏ giúp dành thêm chỗ cho chuột và các vật dụng cần đặt gần tay, phù hợp bàn làm việc ưu tiên bề mặt thoáng.",
       "price": {
         "amount": 784000,
         "currency": "VND",
@@ -179,8 +179,41 @@
         "checkedAt": "2026-10-12",
         "note": "Giá listing tham khảo; có thể đổi theo màu và voucher."
       },
-      "stockQuantity": 12,
-      "receivedAt": "2026-10-12"
+      "stockQuantity": 2,
+      "receivedAt": "2026-10-12",
+      "saleId": "specSale",
+      "processedPaymentInvoices": [
+        "GS180744BF98F9954D3D510EA0"
+      ],
+      "features": [
+        "Kết nối không dây",
+        "Thiết kế gọn",
+        "Dành cho góc làm việc tập trung"
+      ],
+      "sold": 38,
+      "reviews": [
+        {
+          "id": "rv-silentkey-ts01-1",
+          "author": "Minh Anh",
+          "rating": 5,
+          "comment": "Bàn phím nhỏ gọn, để cạnh chuột vẫn còn nhiều chỗ trên bàn. Dùng không dây nên mặt bàn gọn hẳn.",
+          "createdAt": "2026-10-24"
+        },
+        {
+          "id": "rv-silentkey-ts01-2",
+          "author": "Quốc Bảo",
+          "rating": 4,
+          "comment": "Hợp với công việc văn phòng. Ban đầu hơi lạ tay vì bố cục gọn, dùng vài ngày là quen.",
+          "createdAt": "2026-11-01"
+        },
+        {
+          "id": "rv-silentkey-ts01-3",
+          "author": "Thu Hà",
+          "rating": 3,
+          "comment": "Dùng ổn, đúng như mô tả. Mình mong có thêm lựa chọn màu cho hợp với bàn.",
+          "createdAt": "2026-11-05"
+        }
+      ]
     },
     {
       "id": "prod-wallhack-sp005",
@@ -191,10 +224,10 @@
       "category": "Lót chuột gaming",
       "categoryID": "cat-gaming-mousepad",
       "image": "/assets/images/products/mousepad.png",
-      "description": "Bề mặt kính dành cho thao tác chuột trong góc setup.",
+      "description": "Bề mặt kính tạo vùng thao tác chuột riêng trên bàn. Tấm lót phù hợp với góc setup muốn phân định khu vực điều khiển và tạo một bề mặt riêng cho chuột.",
       "price": {
-        "amount": 272.65,
-        "currency": "SGD",
+        "amount": 5317000,
+        "currency": "VND",
         "sourceName": "Shopee Singapore",
         "sourceUrl": "https://shopee.sg/WALLHACK-SP-005-Black-Glass-Gaming-Mousepad-510x440mm-2.5mm-Tempered-Glass-Speed%E3%80%90Direct-from-Japan%E3%80%91-i.1241206651.53703989632",
         "seller": "Soul of Japan",
@@ -202,7 +235,33 @@
         "note": "Listing nước ngoài; chưa gồm vận chuyển, thuế và phí nhập khẩu."
       },
       "stockQuantity": 4,
-      "receivedAt": "2026-10-10"
+      "receivedAt": "2026-10-10",
+      "processedPaymentInvoices": [
+        "GSB4341B54358BD363279F666D",
+        "GS180744BF98F9954D3D510EA0"
+      ],
+      "features": [
+        "Bề mặt kính",
+        "Dành cho thao tác chuột",
+        "Tạo vùng thao tác riêng trên bàn"
+      ],
+      "sold": 21,
+      "reviews": [
+        {
+          "id": "rv-wallhack-sp005-1",
+          "author": "Gia Huy",
+          "rating": 5,
+          "comment": "Bề mặt kính trơn, chuột di nhẹ. Đặt lên bàn nhìn gọn và có vùng riêng cho chuột.",
+          "createdAt": "2026-10-22"
+        },
+        {
+          "id": "rv-wallhack-sp005-2",
+          "author": "Hoàng Nam",
+          "rating": 4,
+          "comment": "Chất lượng tốt nhưng kính dễ in dấu tay nên phải lau thường xuyên. Giá hơi cao so với lót vải.",
+          "createdAt": "2026-11-03"
+        }
+      ]
     },
     {
       "id": "prod-headphone-stand-hs01",
@@ -211,7 +270,7 @@
       "category": "Giá treo tai nghe",
       "categoryID": "cat-headphone-stand",
       "image": "/assets/images/products/headphone-stand.png",
-      "description": "Giải pháp đặt tai nghe gọn trên hoặc cạnh bàn.",
+      "description": "Giá đặt tai nghe trên mặt bàn hoặc cạnh bàn để tai nghe có vị trí cất riêng sau khi sử dụng. Cách bố trí này giúp giữ khu vực làm việc gọn và thuận tiện lấy lại khi cần.",
       "price": {
         "amount": 439000,
         "currency": "VND",
@@ -222,7 +281,36 @@
         "note": "Giá tham khảo từ gian hàng chính hãng."
       },
       "stockQuantity": 8,
-      "receivedAt": "2026-10-08"
+      "receivedAt": "2026-10-08",
+      "features": [
+        "Đặt trên hoặc cạnh bàn",
+        "Tạo vị trí riêng cho tai nghe",
+        "Giúp mặt bàn gọn hơn"
+      ],
+      "sold": 54,
+      "reviews": [
+        {
+          "id": "rv-headphone-stand-hs01-1",
+          "author": "Ngọc Mai",
+          "rating": 5,
+          "comment": "Có chỗ treo tai nghe riêng nên không còn để lăn trên bàn. Lấy ra dùng rất tiện.",
+          "createdAt": "2026-10-20"
+        },
+        {
+          "id": "rv-headphone-stand-hs01-2",
+          "author": "Đức Anh",
+          "rating": 4,
+          "comment": "Gọn và chắc tay, lắp nhanh, hợp với bàn nhỏ.",
+          "createdAt": "2026-10-30"
+        },
+        {
+          "id": "rv-headphone-stand-hs01-3",
+          "author": "Phương Linh",
+          "rating": 5,
+          "comment": "Mua thêm một cái cho góc làm việc thứ hai, vẫn hài lòng.",
+          "createdAt": "2026-11-06"
+        }
+      ]
     },
     {
       "id": "prod-brio-500",
@@ -231,7 +319,7 @@
       "category": "Webcam",
       "categoryID": "cat-webcam",
       "image": "/assets/images/products/webcam.png",
-      "description": "Webcam tham khảo cho góc làm việc có họp trực tuyến.",
+      "description": "Webcam tham khảo cho góc làm việc có họp trực tuyến. Bố trí một vị trí cố định cho webcam giúp khu vực họp sẵn sàng sử dụng mà không phải dọn lại bàn mỗi lần bắt đầu cuộc gọi.",
       "price": {
         "amount": 2784000,
         "currency": "VND",
@@ -242,7 +330,29 @@
         "note": "Giá sau voucher trên listing lúc tra cứu; có thể thay đổi."
       },
       "stockQuantity": 6,
-      "receivedAt": "2026-10-07"
+      "receivedAt": "2026-10-07",
+      "features": [
+        "Dành cho họp trực tuyến",
+        "Bố trí cố định trên góc làm việc",
+        "Phù hợp bàn làm việc tại nhà"
+      ],
+      "sold": 17,
+      "reviews": [
+        {
+          "id": "rv-brio-500-1",
+          "author": "Tuấn Kiệt",
+          "rating": 4,
+          "comment": "Hình ảnh rõ trong các buổi họp online, cắm là dùng. Đặt cố định trên màn hình nên không phải dọn lại bàn.",
+          "createdAt": "2026-10-18"
+        },
+        {
+          "id": "rv-brio-500-2",
+          "author": "Bảo Châu",
+          "rating": 5,
+          "comment": "Mình họp hằng ngày, webcam chạy ổn định và không phải chỉnh nhiều.",
+          "createdAt": "2026-10-29"
+        }
+      ]
     },
     {
       "id": "prod-cm03",
@@ -251,7 +361,7 @@
       "category": "Máng quản lý dây",
       "categoryID": "cat-cable-management",
       "image": "/assets/images/products/cable-tray.png",
-      "description": "Phụ kiện giúp gom dây và bộ nguồn dưới mặt bàn.",
+      "description": "Máng đặt dưới mặt bàn để gom dây cáp và bộ nguồn khỏi khu vực thao tác. Giải pháp này giữ dây gọn bên dưới, giúp mặt bàn dễ sắp xếp và vệ sinh hơn.",
       "price": {
         "amount": 499000,
         "currency": "VND",
@@ -262,7 +372,36 @@
         "note": "Mức thấp nhất trong các phân loại hiển thị; giá thay đổi theo phân loại."
       },
       "stockQuantity": 10,
-      "receivedAt": "2026-09-20"
+      "receivedAt": "2026-09-20",
+      "features": [
+        "Lắp dưới mặt bàn",
+        "Gom dây và bộ nguồn",
+        "Giải phóng khu vực thao tác phía trên"
+      ],
+      "sold": 33,
+      "reviews": [
+        {
+          "id": "rv-cm03-1",
+          "author": "Văn Hiếu",
+          "rating": 5,
+          "comment": "Gom được ổ điện và dây xuống dưới bàn, mặt bàn nhìn sạch hơn hẳn.",
+          "createdAt": "2026-10-02"
+        },
+        {
+          "id": "rv-cm03-2",
+          "author": "Lan Anh",
+          "rating": 4,
+          "comment": "Lắp dưới mặt bàn khá nhanh. Nên đo trước độ dày mặt bàn của mình.",
+          "createdAt": "2026-10-15"
+        },
+        {
+          "id": "rv-cm03-3",
+          "author": "Thanh Tùng",
+          "rating": 4,
+          "comment": "Chứa được bộ nguồn và vài dây, dọn dẹp bàn dễ hơn trước.",
+          "createdAt": "2026-11-02"
+        }
+      ]
     },
     {
       "id": "prod-orbitkey-desk-mat-large",
@@ -271,17 +410,39 @@
       "category": "Tấm lót bàn",
       "categoryID": "cat-desk-mat",
       "image": "/assets/images/products/desk-mat.png",
-      "description": "Tấm lót cỡ lớn tạo vùng thao tác riêng trên mặt bàn.",
+      "description": "Tấm lót cỡ lớn tạo một vùng làm việc liền mạch trên mặt bàn. Có thể dùng để phân định khu vực đặt bàn phím, chuột và các vật dụng thường dùng trong ngày.",
       "price": {
-        "amount": 99.9,
-        "currency": "USD",
+        "amount": 2537000,
+        "currency": "VND",
         "sourceName": "Orbitkey Asia",
         "sourceUrl": "https://www.orbitkey.asia/collections/desk-mats",
         "checkedAt": "2026-10-12",
         "note": "Giá hãng bằng USD; chưa gồm phí giao hàng, thuế và quy đổi sang VND."
       },
-      "stockQuantity": 0,
-      "receivedAt": "2026-09-28"
+      "stockQuantity": 3,
+      "receivedAt": "2026-09-28",
+      "features": [
+        "Kích thước Large",
+        "Tạo vùng thao tác riêng",
+        "Dùng cho bàn phím, chuột và phụ kiện"
+      ],
+      "sold": 29,
+      "reviews": [
+        {
+          "id": "rv-orbitkey-desk-mat-large-1",
+          "author": "Khánh Linh",
+          "rating": 5,
+          "comment": "Cỡ Large trải đủ cả bàn phím lẫn chuột, mặt bàn nhìn liền mạch.",
+          "createdAt": "2026-10-10"
+        },
+        {
+          "id": "rv-orbitkey-desk-mat-large-2",
+          "author": "Minh Quân",
+          "rating": 4,
+          "comment": "Bề mặt dễ chịu, màu đen nhìn gọn. Vài ngày đầu có mùi mới nhẹ, sau đó hết.",
+          "createdAt": "2026-10-25"
+        }
+      ]
     },
     {
       "id": "prod-zone-vibe-100",
@@ -290,7 +451,7 @@
       "category": "Tai nghe",
       "categoryID": "cat-headphones",
       "image": "/assets/images/products/headphones.png",
-      "description": "Tai nghe tham khảo cho công việc và giải trí.",
+      "description": "Tai nghe tham khảo cho cả công việc và giải trí. Có thể đặt trong góc làm việc để chuyển đổi giữa các cuộc họp và thời gian nghe nội dung cá nhân.",
       "price": {
         "amount": 2439000,
         "currency": "VND",
@@ -300,8 +461,44 @@
         "checkedAt": "2026-10-12",
         "note": "Giá listing gian hàng chính hãng; khuyến mãi có thể thay đổi."
       },
-      "stockQuantity": 5,
-      "receivedAt": "2026-08-15"
+      "stockQuantity": 11,
+      "receivedAt": "2026-08-15",
+      "features": [
+        "Dùng cho công việc",
+        "Dùng cho giải trí",
+        "Phù hợp bố trí tại góc làm việc"
+      ],
+      "sold": 96,
+      "reviews": [
+        {
+          "id": "rv-zone-vibe-100-1",
+          "author": "Anh Thư",
+          "rating": 5,
+          "comment": "Dùng cho cả họp lẫn nghe nhạc đều ổn, đeo vài tiếng không bị mệt tai.",
+          "createdAt": "2026-09-02"
+        },
+        {
+          "id": "rv-zone-vibe-100-2",
+          "author": "Đình Phúc",
+          "rating": 4,
+          "comment": "Đúng nhu cầu văn phòng, giá hợp lý.",
+          "createdAt": "2026-09-28"
+        },
+        {
+          "id": "rv-zone-vibe-100-3",
+          "author": "Mai Trang",
+          "rating": 4,
+          "comment": "Chuyển qua lại giữa họp và nghe nhạc thuận tiện. Hài lòng với mức giá.",
+          "createdAt": "2026-10-17"
+        },
+        {
+          "id": "rv-zone-vibe-100-4",
+          "author": "Quang Vinh",
+          "rating": 3,
+          "comment": "Dùng được, nhưng với mình phần đệm tai hơi chật khi đeo lâu.",
+          "createdAt": "2026-11-01"
+        }
+      ]
     },
     {
       "id": "prod-heat-lock-tc01",
@@ -310,7 +507,7 @@
       "category": "Bình giữ nhiệt",
       "categoryID": "cat-tumbler",
       "image": "/assets/images/products/tumbler.png",
-      "description": "Bình cá nhân đặt cạnh góc làm việc hằng ngày.",
+      "description": "Bình cá nhân để cạnh khu vực làm việc, giúp đồ uống luôn ở gần trong ngày. Vị trí đặt bình riêng cũng giúp hạn chế để chai lọ rải rác trên mặt bàn.",
       "price": {
         "amount": 269000,
         "currency": "VND",
@@ -321,7 +518,36 @@
         "note": "Giá listing tham khảo; có thể đổi theo phân loại và voucher."
       },
       "stockQuantity": 9,
-      "receivedAt": "2026-09-05"
+      "receivedAt": "2026-09-05",
+      "features": [
+        "Dùng hằng ngày",
+        "Đặt cạnh góc làm việc",
+        "Giữ khu vực bàn gọn gàng"
+      ],
+      "sold": 72,
+      "reviews": [
+        {
+          "id": "rv-heat-lock-tc01-1",
+          "author": "Thu Trang",
+          "rating": 5,
+          "comment": "Để cạnh bàn là có sẵn đồ uống cả buổi, giữ nhiệt tốt.",
+          "createdAt": "2026-09-18"
+        },
+        {
+          "id": "rv-heat-lock-tc01-2",
+          "author": "Văn Long",
+          "rating": 4,
+          "comment": "Gọn, cầm vừa tay, nắp đóng chắc.",
+          "createdAt": "2026-10-08"
+        },
+        {
+          "id": "rv-heat-lock-tc01-3",
+          "author": "Phạm Nhi",
+          "rating": 5,
+          "comment": "Dùng hằng ngày hơn một tháng rồi, chưa thấy vấn đề gì.",
+          "createdAt": "2026-10-27"
+        }
+      ]
     },
     {
       "id": "prod-hyperwork-macro",
@@ -330,7 +556,7 @@
       "category": "Chuột",
       "categoryID": "cat-mouse",
       "image": "/assets/images/products/mouse.jpg",
-      "description": "Chuột không dây công thái học trọng lượng nhẹ cho công việc và tác vụ hằng ngày.",
+      "description": "Chuột không dây công thái học, trọng lượng nhẹ cho công việc và các tác vụ hằng ngày. Thiết kế hướng đến thao tác thường xuyên tại bàn, đồng thời giảm bớt dây nối trên bề mặt làm việc.",
       "price": {
         "amount": 890000,
         "currency": "VND",
@@ -340,8 +566,40 @@
         "checkedAt": "2026-10-15",
         "note": "Giá niêm yết tham khảo trên trang chính hãng."
       },
-      "stockQuantity": 15,
-      "receivedAt": "2026-10-20"
+      "stockQuantity": 14,
+      "receivedAt": "2026-10-20",
+      "processedPaymentInvoices": [
+        "GS9B40E42EE9A6804B233A7881"
+      ],
+      "features": [
+        "Kết nối không dây",
+        "Thiết kế công thái học",
+        "Trọng lượng nhẹ"
+      ],
+      "sold": 41,
+      "reviews": [
+        {
+          "id": "rv-hyperwork-macro-1",
+          "author": "Hoài Nam",
+          "rating": 5,
+          "comment": "Chuột nhẹ, cầm vừa tay, không dây nên bàn đỡ rối.",
+          "createdAt": "2026-10-28"
+        },
+        {
+          "id": "rv-hyperwork-macro-2",
+          "author": "Thùy Dương",
+          "rating": 4,
+          "comment": "Dùng cả ngày đỡ mỏi tay hơn chuột cũ của mình. Phím bấm thuận tay.",
+          "createdAt": "2026-11-03"
+        },
+        {
+          "id": "rv-hyperwork-macro-3",
+          "author": "Gia Bảo",
+          "rating": 4,
+          "comment": "Thiết kế công thái học dễ làm quen, dùng cho công việc hằng ngày rất ổn.",
+          "createdAt": "2026-11-07"
+        }
+      ]
     },
     {
       "id": "prod-hyperwork-ds02",
@@ -350,7 +608,7 @@
       "category": "Kệ nâng màn hình",
       "categoryID": "cat-monitor-riser",
       "image": "/assets/images/products/monitor-riser.jpg",
-      "description": "Kệ nâng màn hình bằng kim loại kết hợp gỗ giúp tối ưu tư thế nhìn và tạo khoảng trống bàn.",
+      "description": "Kệ nâng màn hình kết hợp kim loại và gỗ, giúp đưa màn hình lên khỏi mặt bàn và tạo khoảng trống phía dưới để sắp xếp vật dụng. Phù hợp góc làm việc cần phân tầng khu vực hiển thị và lưu trữ.",
       "price": {
         "amount": 850000,
         "currency": "VND",
@@ -361,7 +619,29 @@
         "note": "Giá niêm yết tham khảo trên trang chính hãng."
       },
       "stockQuantity": 7,
-      "receivedAt": "2026-10-20"
+      "receivedAt": "2026-10-20",
+      "features": [
+        "Kết hợp kim loại và gỗ",
+        "Nâng màn hình khỏi mặt bàn",
+        "Tạo khoảng trống lưu trữ bên dưới"
+      ],
+      "sold": 26,
+      "reviews": [
+        {
+          "id": "rv-hyperwork-ds02-1",
+          "author": "Đức Thịnh",
+          "rating": 5,
+          "comment": "Kệ chắc, kết hợp kim loại và gỗ nhìn đẹp. Phía dưới để được bàn phím và vài đồ nhỏ.",
+          "createdAt": "2026-10-29"
+        },
+        {
+          "id": "rv-hyperwork-ds02-2",
+          "author": "Mỹ Linh",
+          "rating": 4,
+          "comment": "Màn hình nâng lên vừa tầm mắt hơn, lắp ráp đơn giản.",
+          "createdAt": "2026-11-04"
+        }
+      ]
     },
     {
       "id": "prod-hyperwork-t9-pro-iii",
@@ -370,7 +650,7 @@
       "category": "Arm màn hình",
       "categoryID": "cat-monitor-arm",
       "image": "/assets/images/products/monitor-arm.png",
-      "description": "Tay nâng màn hình đơn chịu tải lớn, trợ lực lò xo cơ khí chính xác.",
+      "description": "Arm đơn cho một màn hình, sử dụng trợ lực lò xo cơ khí để hỗ trợ điều chỉnh vị trí. Thiết kế dạng arm giúp giải phóng phần chân đế khỏi mặt bàn và linh hoạt bố trí màn hình.",
       "price": {
         "amount": 1190000,
         "currency": "VND",
@@ -381,7 +661,29 @@
         "note": "Giá niêm yết tham khảo trên trang chính hãng."
       },
       "stockQuantity": 9,
-      "receivedAt": "2026-10-20"
+      "receivedAt": "2026-10-20",
+      "features": [
+        "Dành cho một màn hình",
+        "Trợ lực lò xo cơ khí",
+        "Giải phóng diện tích mặt bàn"
+      ],
+      "sold": 19,
+      "reviews": [
+        {
+          "id": "rv-hyperwork-t9-pro-iii-1",
+          "author": "Việt Hoàng",
+          "rating": 5,
+          "comment": "Arm điều chỉnh nhẹ nhàng, màn hình giữ đúng vị trí và bàn trống hẳn chỗ chân đế.",
+          "createdAt": "2026-11-01"
+        },
+        {
+          "id": "rv-hyperwork-t9-pro-iii-2",
+          "author": "Ngọc Hân",
+          "rating": 4,
+          "comment": "Cần kẹp thật chắc vào mặt bàn trước khi lắp màn hình. Lắp xong thì dùng rất ổn.",
+          "createdAt": "2026-11-06"
+        }
+      ]
     },
     {
       "id": "prod-hyperwork-nova-dl02",
@@ -390,7 +692,7 @@
       "category": "Đèn bàn",
       "categoryID": "cat-desk-lamp",
       "image": "/assets/images/products/desk-lamp.jpg",
-      "description": "Đèn kẹp bàn công thái học góc chiếu rộng với điều khiển cảm ứng đa mức sáng.",
+      "description": "Đèn kẹp bàn có góc chiếu rộng và điều khiển cảm ứng đa mức sáng. Kiểu kẹp giúp bố trí đèn ở cạnh bàn, dành lại diện tích cho các vật dụng làm việc.",
       "price": {
         "amount": 990000,
         "currency": "VND",
@@ -401,7 +703,36 @@
         "note": "Giá niêm yết tham khảo trên trang chính hãng."
       },
       "stockQuantity": 11,
-      "receivedAt": "2026-10-20"
+      "receivedAt": "2026-10-20",
+      "features": [
+        "Kẹp vào cạnh bàn",
+        "Góc chiếu rộng",
+        "Điều khiển cảm ứng nhiều mức sáng"
+      ],
+      "sold": 34,
+      "reviews": [
+        {
+          "id": "rv-hyperwork-nova-dl02-1",
+          "author": "Thanh Vân",
+          "rating": 5,
+          "comment": "Đèn kẹp cạnh bàn nên không chiếm chỗ. Chạm để đổi mức sáng khá tiện.",
+          "createdAt": "2026-10-27"
+        },
+        {
+          "id": "rv-hyperwork-nova-dl02-2",
+          "author": "Bá Lộc",
+          "rating": 4,
+          "comment": "Ánh sáng đều, góc chiếu rộng. Thỉnh thoảng phải chạm lại một lần mới nhận.",
+          "createdAt": "2026-11-02"
+        },
+        {
+          "id": "rv-hyperwork-nova-dl02-3",
+          "author": "Kim Ngân",
+          "rating": 5,
+          "comment": "Đèn gọn, ánh sáng dễ chịu khi làm việc buổi tối.",
+          "createdAt": "2026-11-08"
+        }
+      ]
     },
     {
       "id": "prod-hyperwork-active-dp03",
@@ -410,7 +741,7 @@
       "category": "Bàn nâng hạ",
       "categoryID": "cat-standing-desk",
       "image": "/assets/images/products/standing-desk.jpg",
-      "description": "Bàn nâng hạ 2 motor chuyển động êm ái, bộ nhớ vị trí thông minh.",
+      "description": "Bàn nâng hạ sử dụng hai motor, chuyển động êm và có bộ nhớ vị trí. Người dùng có thể lưu các mức chiều cao quen thuộc để đổi tư thế làm việc thuận tiện hơn.",
       "price": {
         "amount": 5490000,
         "currency": "VND",
@@ -421,7 +752,29 @@
         "note": "Giá niêm yết khung bàn tham khảo trên trang chính hãng."
       },
       "stockQuantity": 3,
-      "receivedAt": "2026-10-20"
+      "receivedAt": "2026-10-20",
+      "features": [
+        "Hai motor nâng hạ",
+        "Chuyển động êm",
+        "Bộ nhớ vị trí"
+      ],
+      "sold": 12,
+      "reviews": [
+        {
+          "id": "rv-hyperwork-active-dp03-1",
+          "author": "Trọng Nghĩa",
+          "rating": 5,
+          "comment": "Nâng hạ êm, lưu được chiều cao ngồi và đứng nên chuyển tư thế nhanh.",
+          "createdAt": "2026-10-31"
+        },
+        {
+          "id": "rv-hyperwork-active-dp03-2",
+          "author": "Bích Phượng",
+          "rating": 4,
+          "comment": "Bàn chắc chắn. Lắp ráp mất thời gian, nên có thêm người phụ.",
+          "createdAt": "2026-11-05"
+        }
+      ]
     },
     {
       "id": "prod-hyperwork-airy-pro-oc04",
@@ -430,7 +783,7 @@
       "category": "Ghế công thái học",
       "categoryID": "cat-ergonomic-chair",
       "image": "/assets/images/products/chair.jpg",
-      "description": "Ghế lưới công thái học hỗ trợ tựa lưng thích ứng và đệm đỡ thắt lưng đa điểm.",
+      "description": "Ghế lưới công thái học với tựa lưng thích ứng và đệm đỡ thắt lưng đa điểm. Cấu trúc hỗ trợ bố trí chỗ ngồi làm việc lâu dài và tạo điểm tựa cho vùng lưng.",
       "price": {
         "amount": 3890000,
         "currency": "VND",
@@ -440,8 +793,30 @@
         "checkedAt": "2026-10-15",
         "note": "Giá niêm yết tham khảo trên trang chính hãng."
       },
-      "stockQuantity": 4,
-      "receivedAt": "2026-10-20"
+      "stockQuantity": 6,
+      "receivedAt": "2026-10-20",
+      "features": [
+        "Lưng ghế dạng lưới",
+        "Tựa lưng thích ứng",
+        "Đệm đỡ thắt lưng đa điểm"
+      ],
+      "sold": 15,
+      "reviews": [
+        {
+          "id": "rv-hyperwork-airy-pro-oc04-1",
+          "author": "Hữu Phước",
+          "rating": 5,
+          "comment": "Lưng lưới thoáng, đệm đỡ thắt lưng có điểm tựa rõ khi ngồi lâu.",
+          "createdAt": "2026-10-30"
+        },
+        {
+          "id": "rv-hyperwork-airy-pro-oc04-2",
+          "author": "Diệu Linh",
+          "rating": 4,
+          "comment": "Ngồi cả ngày đỡ mỏi lưng hơn ghế cũ. Cần chỉnh một chút mới vừa người.",
+          "createdAt": "2026-11-04"
+        }
+      ]
     },
     {
       "id": "prod-hyperwork-walnut-wr01",
@@ -450,7 +825,7 @@
       "category": "Tựa tay bàn phím",
       "categoryID": "cat-wrist-rest",
       "image": "/assets/images/products/wrist-rest.jpg",
-      "description": "Kê tay gỗ óc chó tự nhiên gia công vát góc thoải mái cho cổ tay khi gõ phím lâu.",
+      "description": "Kê tay bằng gỗ óc chó tự nhiên, bề mặt được gia công vát góc. Sản phẩm đặt trước bàn phím để tạo điểm tựa cho cổ tay trong các phiên gõ phím kéo dài.",
       "price": {
         "amount": 320000,
         "currency": "VND",
@@ -461,7 +836,36 @@
         "note": "Giá niêm yết tham khảo trên trang chính hãng."
       },
       "stockQuantity": 20,
-      "receivedAt": "2026-10-20"
+      "receivedAt": "2026-10-20",
+      "features": [
+        "Gỗ óc chó tự nhiên",
+        "Gia công vát góc",
+        "Đặt trước bàn phím để kê cổ tay"
+      ],
+      "sold": 47,
+      "reviews": [
+        {
+          "id": "rv-hyperwork-walnut-wr01-1",
+          "author": "Thế Anh",
+          "rating": 5,
+          "comment": "Gỗ óc chó nhìn đẹp, cạnh vát nên kê cổ tay không bị cấn.",
+          "createdAt": "2026-10-27"
+        },
+        {
+          "id": "rv-hyperwork-walnut-wr01-2",
+          "author": "Hồng Nhung",
+          "rating": 5,
+          "comment": "Gõ phím lâu thấy cổ tay dễ chịu hơn.",
+          "createdAt": "2026-11-02"
+        },
+        {
+          "id": "rv-hyperwork-walnut-wr01-3",
+          "author": "Công Danh",
+          "rating": 4,
+          "comment": "Đúng như mô tả. Nên đối chiếu chiều dài với bàn phím đang dùng trước khi mua.",
+          "createdAt": "2026-11-06"
+        }
+      ]
     },
     {
       "id": "prod-hyperwork-lt03",
@@ -470,7 +874,7 @@
       "category": "Giá treo laptop",
       "categoryID": "cat-laptop-stand",
       "image": "/assets/images/products/laptop-stand.png",
-      "description": "Khay kẹp đỡ laptop ngàm VESA gắn trực tiếp vào arm màn hình giúp giải phóng mặt bàn.",
+      "description": "Khay đỡ laptop dùng ngàm VESA để gắn trực tiếp lên arm màn hình tương thích. Cách lắp này đưa laptop khỏi mặt bàn và gom thiết bị vào cùng một khu vực hiển thị.",
       "price": {
         "amount": 350000,
         "currency": "VND",
@@ -480,8 +884,33 @@
         "checkedAt": "2026-10-15",
         "note": "Giá niêm yết tham khảo trên trang chính hãng."
       },
-      "stockQuantity": 14,
-      "receivedAt": "2026-10-20"
+      "stockQuantity": 13,
+      "receivedAt": "2026-10-20",
+      "processedPaymentInvoices": [
+        "GS26B40D962F7DA26FF0D81670"
+      ],
+      "features": [
+        "Khay đỡ laptop",
+        "Ngàm VESA",
+        "Gắn lên arm màn hình tương thích"
+      ],
+      "sold": 23,
+      "reviews": [
+        {
+          "id": "rv-hyperwork-lt03-1",
+          "author": "Minh Tâm",
+          "rating": 5,
+          "comment": "Gắn vào arm màn hình bằng ngàm VESA khá chắc, laptop lên khỏi mặt bàn.",
+          "createdAt": "2026-10-29"
+        },
+        {
+          "id": "rv-hyperwork-lt03-2",
+          "author": "Yến Nhi",
+          "rating": 4,
+          "comment": "Cần arm tương thích VESA mới gắn được. Lắp xong gọn và bàn rộng ra hẳn.",
+          "createdAt": "2026-11-03"
+        }
+      ]
     },
     {
       "id": "prod-hyperwork-storage-tray-at01",
@@ -490,7 +919,7 @@
       "category": "Khay để đồ",
       "categoryID": "cat-storage-tray",
       "image": "/assets/images/products/storage-tray.png",
-      "description": "Khay đựng phụ kiện bàn làm việc thiết kế ngăn thông minh, giữ các món đồ nhỏ ngăn nắp.",
+      "description": "Khay có các ngăn để gom phụ kiện và vật dụng nhỏ trên bàn làm việc. Sắp xếp đồ theo từng ngăn giúp dễ tìm lại và giữ khu vực thao tác ngăn nắp.",
       "price": {
         "amount": 280000,
         "currency": "VND",
@@ -501,7 +930,36 @@
         "note": "Giá niêm yết tham khảo trên trang chính hãng."
       },
       "stockQuantity": 18,
-      "receivedAt": "2026-10-20"
+      "receivedAt": "2026-10-20",
+      "features": [
+        "Thiết kế nhiều ngăn",
+        "Dành cho phụ kiện và đồ nhỏ",
+        "Giúp sắp xếp mặt bàn"
+      ],
+      "sold": 58,
+      "reviews": [
+        {
+          "id": "rv-hyperwork-storage-tray-at01-1",
+          "author": "Ngọc Ánh",
+          "rating": 5,
+          "comment": "Chia ngăn nên cáp, bút và đồ nhỏ không bị lẫn vào nhau.",
+          "createdAt": "2026-10-26"
+        },
+        {
+          "id": "rv-hyperwork-storage-tray-at01-2",
+          "author": "Thành Đạt",
+          "rating": 4,
+          "comment": "Tiện để gom phụ kiện, tìm lại đồ nhanh hơn.",
+          "createdAt": "2026-11-01"
+        },
+        {
+          "id": "rv-hyperwork-storage-tray-at01-3",
+          "author": "Khả Hân",
+          "rating": 4,
+          "comment": "Khay gọn, đặt vừa trên bàn làm việc của mình.",
+          "createdAt": "2026-11-07"
+        }
+      ]
     },
     {
       "id": "prod-hyperwork-cup-holder-ch01",
@@ -510,7 +968,7 @@
       "category": "Kẹp cốc bàn",
       "categoryID": "cat-cup-holder",
       "image": "/assets/images/products/cup-holder.png",
-      "description": "Giá kẹp ly nước cạnh bàn tích hợp móc treo tai nghe tiện lợi, tránh đổ nước vào thiết bị.",
+      "description": "Giá kẹp ly gắn cạnh bàn, có thêm móc treo tai nghe. Bố trí ly ở bên cạnh thay vì giữa mặt bàn giúp dành chỗ cho thiết bị và giảm nguy cơ đổ nước lên đồ điện tử.",
       "price": {
         "amount": 290000,
         "currency": "VND",
@@ -520,8 +978,33 @@
         "checkedAt": "2026-10-15",
         "note": "Giá niêm yết tham khảo trên trang chính hãng."
       },
-      "stockQuantity": 22,
-      "receivedAt": "2026-10-20"
+      "stockQuantity": 21,
+      "receivedAt": "2026-10-20",
+      "processedPaymentInvoices": [
+        "GS8ACCAED6E13F4EDDD445C568"
+      ],
+      "features": [
+        "Kẹp cạnh bàn",
+        "Tích hợp móc treo tai nghe",
+        "Đưa ly ra khỏi vùng thiết bị"
+      ],
+      "sold": 44,
+      "reviews": [
+        {
+          "id": "rv-hyperwork-cup-holder-ch01-1",
+          "author": "Văn Toàn",
+          "rating": 5,
+          "comment": "Kẹp cạnh bàn nên ly không còn nằm cạnh bàn phím. Có thêm móc treo tai nghe rất tiện.",
+          "createdAt": "2026-10-28"
+        },
+        {
+          "id": "rv-hyperwork-cup-holder-ch01-2",
+          "author": "Thảo Nguyên",
+          "rating": 4,
+          "comment": "Kẹp chắc, dùng tiện, đúng thứ mình cần.",
+          "createdAt": "2026-11-04"
+        }
+      ]
     },
     {
       "id": "prod-hyperwork-footrest-fr01",
@@ -530,7 +1013,7 @@
       "category": "Gác chân",
       "categoryID": "cat-footrest",
       "image": "/assets/images/products/footrest.png",
-      "description": "Kệ để chân công thái học điều chỉnh góc nghiêng tự nhiên, giảm áp lực lên đùi và hông.",
+      "description": "Kệ để chân công thái học có thể điều chỉnh góc nghiêng. Sản phẩm tạo điểm tựa cho bàn chân khi ngồi làm việc và giúp người dùng thay đổi tư thế chân trong ngày.",
       "price": {
         "amount": 590000,
         "currency": "VND",
@@ -541,7 +1024,29 @@
         "note": "Giá niêm yết tham khảo trên trang chính hãng."
       },
       "stockQuantity": 8,
-      "receivedAt": "2026-10-20"
+      "receivedAt": "2026-10-20",
+      "features": [
+        "Điều chỉnh góc nghiêng",
+        "Tạo điểm tựa cho bàn chân",
+        "Dùng khi làm việc tại bàn"
+      ],
+      "sold": 22,
+      "reviews": [
+        {
+          "id": "rv-hyperwork-footrest-fr01-1",
+          "author": "Anh Khoa",
+          "rating": 5,
+          "comment": "Chỉnh được góc nghiêng nên chọn được tư thế chân vừa ý.",
+          "createdAt": "2026-10-30"
+        },
+        {
+          "id": "rv-hyperwork-footrest-fr01-2",
+          "author": "Thùy Trâm",
+          "rating": 4,
+          "comment": "Ngồi lâu đỡ mỏi chân hơn. Kích thước vừa với gầm bàn nhà mình.",
+          "createdAt": "2026-11-05"
+        }
+      ]
     },
     {
       "id": "prod-orbitkey-magnetic-cable-holder",
@@ -550,17 +1055,39 @@
       "category": "Kẹp dây từ tính",
       "categoryID": "cat-magnetic-cable-holder",
       "image": "/assets/images/products/cable-holder.jpg",
-      "description": "Kẹp dây sạc nam châm hít chặt cố định đầu dây cáp trên bàn hoặc mép lót bàn Orbitkey.",
+      "description": "Kẹp dây nam châm giữ đầu cáp ở vị trí dễ lấy trên bàn hoặc mép tấm lót tương thích. Thiết kế giúp đầu dây không trượt khỏi khu vực thao tác sau khi rút thiết bị.",
       "price": {
-        "amount": 16.9,
-        "currency": "USD",
+        "amount": 429000,
+        "currency": "VND",
         "sourceName": "Orbitkey",
         "sourceUrl": "https://www.orbitkey.com/products/magnetic-cable-holder",
         "checkedAt": "2026-10-15",
         "note": "Giá hãng bằng USD; chưa bao gồm thuế và phí giao hàng quốc tế."
       },
       "stockQuantity": 12,
-      "receivedAt": "2026-10-20"
+      "receivedAt": "2026-10-20",
+      "features": [
+        "Cơ chế giữ bằng nam châm",
+        "Giữ đầu dây ở vị trí dễ lấy",
+        "Dùng trên bàn hoặc mép desk mat"
+      ],
+      "sold": 36,
+      "reviews": [
+        {
+          "id": "rv-orbitkey-magnetic-cable-holder-1",
+          "author": "Bảo Ngọc",
+          "rating": 5,
+          "comment": "Nam châm giữ đầu cáp chắc, rút thiết bị ra không bị tụt khỏi bàn.",
+          "createdAt": "2026-10-28"
+        },
+        {
+          "id": "rv-orbitkey-magnetic-cable-holder-2",
+          "author": "Duy Mạnh",
+          "rating": 4,
+          "comment": "Nhỏ gọn nhưng hữu ích. Để ở mép desk mat dùng khá tiện.",
+          "createdAt": "2026-11-02"
+        }
+      ]
     }
   ],
   "sales": [
@@ -571,12 +1098,14 @@
       "enabled": true,
       "maxAgeDays": 7,
       "discountPercent": 10
+    },
+    {
+      "id": "specSale",
+      "type": "hang ton kho",
+      "name": "special sale",
+      "enabled": true,
+      "maxAgeDays": null,
+      "discountPercent": 12
     }
-  ],
-  "exchangeRates": {
-    "note": "Tỷ giá tham khảo (ước tính) chỉ dùng để sắp xếp sản phẩm theo giá, không dùng để hiển thị hay thanh toán",
-    "VND": 1,
-    "USD": 25400,
-    "SGD": 19500
-  }
+  ]
 }

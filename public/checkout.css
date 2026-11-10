@@ -12,6 +12,7 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 400;
 }
 
 .checkout-chrome {
@@ -32,7 +33,7 @@ body {
 .checkout-breadcrumb,
 .checkout-kicker {
   color: var(--color-muted);
-  font: 10px var(--font-mono);
+  font: 10px var(--font-sans);
   letter-spacing: .1em;
 }
 
@@ -60,7 +61,7 @@ body {
 .checkout-intro h1 {
   margin: 6px 0 5px;
   font-size: clamp(25px, 3.2vw, 36px);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -.045em;
   line-height: 1.08;
 }
@@ -81,12 +82,12 @@ body {
 
 .checkout-step span {
   color: var(--color-muted);
-  font: 9px var(--font-mono);
+  font: 9px var(--font-sans);
   letter-spacing: .08em;
 }
 
 .checkout-step strong {
-  font: 500 22px var(--font-serif);
+  font: 500 22px var(--font-sans);
   letter-spacing: -.04em;
 }
 
@@ -124,7 +125,7 @@ body {
 .order-panel h2 {
   margin-top: 6px;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -.025em;
 }
 
@@ -135,7 +136,7 @@ body {
   place-items: center;
   border: 1px solid var(--color-line);
   color: var(--color-muted);
-  font: 9px var(--font-mono);
+  font: 9px var(--font-sans);
   letter-spacing: .1em;
 }
 
@@ -212,7 +213,7 @@ body {
   max-width: 65%;
   overflow-wrap: anywhere;
   color: var(--color-ink);
-  font: 10px var(--font-mono);
+  font: 10px var(--font-sans);
   text-align: right;
 }
 
@@ -302,7 +303,7 @@ body {
 .invoice-heading h2 {
   margin-top: 4px;
   font-size: 17px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -.03em;
 }
 
@@ -313,7 +314,7 @@ body {
   flex: none;
   place-items: center;
   border: 1px solid var(--color-line);
-  font: 10px var(--font-mono);
+  font: 10px var(--font-sans);
   letter-spacing: .06em;
 }
 
@@ -337,7 +338,7 @@ body {
 
 .invoice-meta dd {
   overflow-wrap: anywhere;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   text-align: right;
 }
 

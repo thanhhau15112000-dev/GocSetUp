@@ -1,5 +1,6 @@
 import { loadCatalog } from '../data/catalog.js';
-import { getSession } from './auth-storage.js';
+import { getAdminToken, getAuthToken, getSession, logoutAccount } from './auth-storage.js';
+import { rememberReturnTarget } from './return-target.js';
 import { formatPrice, getPayablePrice } from '../utils/pricing.js';
 
 const imageLimit = 5 * 1024 * 1024;
@@ -38,6 +39,36 @@ function getChatStorageKeys() {
   const scope = encodeURIComponent(account?.email?.trim().toLowerCase() || 'guest');
   const key = sessionStoragePrefix + scope;
   return { sessions: key, active: key + ':active' };
+}
+
+function getSetupChatAuthorization() {
+  const token = getAuthToken();
+  if (token) return 'Bearer ' + token;
+  const adminToken = getAdminToken();
+  return adminToken ? 'Basic ' + adminToken : '';
+}
+
+function hasSetupChatAccess() {
+  return Boolean(getSession() && getSetupChatAuthorization());
+}
+
+export async function verifySetupChatAccess() {
+  if (!hasSetupChatAccess()) return { authorized: false, unavailable: false };
+  const authorization = getSetupChatAuthorization();
+  const endpoint = authorization.startsWith('Basic ') ? '/api/admin/collections' : '/api/auth/session';
+  try {
+    const response = await fetch(endpoint, {
+      headers: { Accept: 'application/json', Authorization: authorization },
+    });
+    if (response.ok) return { authorized: true, unavailable: false };
+    if (response.status === 401) {
+      try { logoutAccount(); } catch {}
+      return { authorized: false, unavailable: false };
+    }
+    return { authorized: false, unavailable: true };
+  } catch {
+    return { authorized: false, unavailable: true };
+  }
 }
 
 function readSavedSessions(storageKey) {
@@ -146,7 +177,7 @@ function appendRecommendationCards(container, slugs, catalogProducts) {
     const details = document.createElement('span');
     details.className = 'grid min-w-0 flex-1 gap-1';
     const category = document.createElement('span');
-    category.className = 'truncate font-mono text-[10px] uppercase tracking-[0.06em] text-muted';
+    category.className = 'truncate text-[10px] uppercase tracking-[0.06em] text-muted';
     category.textContent = product.category || 'Sản phẩm';
     const name = document.createElement('span');
     name.className = 'truncate text-sm font-medium text-ink';
@@ -177,9 +208,10 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
   const sendButton = page?.querySelector('[data-chat-send]');
   const feed = page?.querySelector('[data-chat-feed]');
   const empty = page?.querySelector('[data-chat-empty]');
-  const productContext = page?.querySelector('[data-chat-product-context]');
-  if (!page || !form || !input || !fileInput || !uploadButton || !preview || !notice || !sendButton || !feed || !empty) return;
-  const pendingPrompt = takeSetupChatPrompt();
+  const loginDialog = page?.querySelector('[data-chat-login-dialog]');
+  if (!page || !form || !input || !fileInput || !uploadButton || !preview || !notice || !sendButton || !feed || !empty || !loginDialog) return;
+  const hasAccess = hasSetupChatAccess();
+  sendButton.disabled = true;
 
   const storageKeys = getChatStorageKeys();
   const sessions = readSavedSessions(storageKeys.sessions);
@@ -192,6 +224,8 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
   let isSending = false;
   let active = true;
   let requestController = null;
+  let hasVerifiedAccess = false;
+  let isCheckingAccess = false;
   const heading = empty.querySelector('[data-chat-heading]');
   const intro = empty.querySelector('[data-chat-intro]');
   const defaultSuggestions = [...page.querySelectorAll('[data-chat-suggestion]')].map((button) => button.dataset.chatSuggestion);
@@ -201,6 +235,49 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
 
   function getCurrentSession() {
     return sessions.find((session) => session.id === currentSessionId) ?? null;
+  }
+
+  function showLoginRequired() {
+    sendButton.disabled = true;
+    if (!loginDialog.open) loginDialog.showModal();
+  }
+
+  function requireChatAccess() {
+    if (hasVerifiedAccess && hasSetupChatAccess()) return true;
+    if (!hasSetupChatAccess()) showLoginRequired();
+    else if (!isCheckingAccess) void verifyChatAccess();
+    return false;
+  }
+
+  async function verifyChatAccess() {
+    if (isCheckingAccess) return;
+    if (!hasSetupChatAccess()) {
+      showLoginRequired();
+      return;
+    }
+    isCheckingAccess = true;
+    const result = await verifySetupChatAccess();
+    if (!active) return;
+    isCheckingAccess = false;
+    if (result.authorized) {
+      hasVerifiedAccess = true;
+      sendButton.disabled = isSending;
+      setNotice('');
+      const pendingPrompt = takeSetupChatPrompt();
+      if (pendingPrompt) {
+        startNewConversation();
+        void sendMessage(pendingPrompt);
+      }
+      return;
+    }
+    hasVerifiedAccess = false;
+    sendButton.disabled = true;
+    if (result.unavailable) setNotice('Không xác minh được đăng nhập. Kiểm tra kết nối rồi thử lại.');
+    else showLoginRequired();
+  }
+
+  function handleLoginDialogCancel(event) {
+    event.preventDefault();
   }
 
   function writeSessions() {
@@ -276,7 +353,7 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
       const details = document.createElement('span');
       details.className = 'grid min-w-0 gap-1';
       const category = document.createElement('span');
-      category.className = 'font-mono text-[10px] uppercase tracking-[0.06em] text-muted';
+      category.className = 'text-[10px] uppercase tracking-[0.06em] text-muted';
       category.textContent = selectedProduct.category || 'Sản phẩm';
       const name = document.createElement('span');
       name.className = 'truncate text-sm font-medium';
@@ -544,6 +621,7 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
   }
 
   async function sendMessage(text = input.value) {
+    if (!requireChatAccess()) return;
     const content = text.trim();
     if (isSending || (!content && !pendingImage)) return;
     if (content.length > messageLimit) {
@@ -569,9 +647,14 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
 
     try {
       await catalogPromise;
+      const authorization = getSetupChatAuthorization();
       const response = await fetch('/api/setup-chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          ...(authorization ? { Authorization: authorization } : {}),
+        },
         body: JSON.stringify({
           messages: selectRecentMessages(messages).map((message) => ({
             role: message.role,
@@ -584,7 +667,11 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
         signal: requestController.signal,
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || 'Chưa gửi được tin nhắn. Thử lại nhé.');
+      if (!response.ok) {
+        const error = new Error(data.error || 'Chưa gửi được tin nhắn. Thử lại nhé.');
+        error.status = response.status;
+        throw error;
+      }
 
       const answer = readAssistantText(data);
       if (!answer) throw new Error('AI chưa trả về nội dung. Mình thử gửi lại nhé.');
@@ -601,20 +688,28 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
       input.value = content;
       resizeInput();
       renderPreview();
-      setNotice(error.message || 'Mất kết nối với máy chủ tư vấn. Thử lại nhé.');
+      if (error.status === 401) {
+        try { logoutAccount(); } catch {}
+        hasVerifiedAccess = false;
+        setNotice('');
+        showLoginRequired();
+      } else {
+        setNotice(error.message || 'Mất kết nối với máy chủ tư vấn. Thử lại nhé.');
+      }
     } finally {
       if (!active) return;
       isSending = false;
-      sendButton.disabled = false;
+      sendButton.disabled = !hasVerifiedAccess || !hasSetupChatAccess();
       page.querySelectorAll('[data-chat-new]').forEach((button) => { button.disabled = false; });
       renderSessionLists();
       renderMessages({ animateLast: true });
-      input.focus();
+      if (!loginDialog.open) input.focus();
     }
   }
 
   async function selectImage(file) {
     if (!file) return;
+    if (!requireChatAccess()) return;
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
       setNotice('Chọn ảnh JPG, PNG hoặc WebP nhé.');
       return;
@@ -635,6 +730,14 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
   }
 
   function handleClick(event) {
+    const loginLink = event.target.closest('[data-chat-login]');
+    if (loginLink) {
+      event.preventDefault();
+      rememberReturnTarget({ hash: window.location.hash, productId: null });
+      loginDialog.close();
+      window.location.hash = '#/login';
+      return;
+    }
     const deleteButton = event.target.closest('[data-chat-session-delete]');
     if (deleteButton) {
       deleteSession(deleteButton.dataset.chatSessionDelete);
@@ -679,12 +782,14 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
   }
 
   function handleUploadClick() {
+    if (!requireChatAccess()) return;
     fileInput.click();
   }
 
   function handleDrop(event) {
     if (!event.dataTransfer?.files?.length) return;
     event.preventDefault();
+    if (!requireChatAccess()) return;
     void selectImage(event.dataTransfer.files[0]);
   }
 
@@ -700,11 +805,10 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
   form.addEventListener('drop', handleDrop);
   input.addEventListener('input', resizeInput);
   page.addEventListener('click', handleClick);
+  loginDialog.addEventListener('cancel', handleLoginDialogCancel);
 
-  if (pendingPrompt) {
-    startNewConversation();
-    void sendMessage(pendingPrompt);
-  }
+  if (hasAccess) void verifyChatAccess();
+  else showLoginRequired();
 
   return function cleanupSetupChat() {
     active = false;
@@ -717,5 +821,6 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
     form.removeEventListener('drop', handleDrop);
     input.removeEventListener('input', resizeInput);
     page.removeEventListener('click', handleClick);
+    loginDialog.removeEventListener('cancel', handleLoginDialogCancel);
   };
 }

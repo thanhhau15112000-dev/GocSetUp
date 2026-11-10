@@ -1,6 +1,24 @@
 @import "tailwindcss" source("../../../");
 
 @font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/manrope-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/manrope-vietnamese.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
   font-family: "Rethink Sans";
   font-style: normal;
   font-weight: 400 700;
@@ -18,24 +36,6 @@
   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0304, U+0308-0309, U+0323, U+0329, U+1E00-1EFF, U+20AB;
 }
 
-@font-face {
-  font-family: "Hedvig Letters Serif";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/assets/fonts/hedvig-letters-serif-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-21BB, U+2212, U+2215, U+F8FF, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Hedvig Letters Serif";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/assets/fonts/hedvig-letters-serif-vietnamese.woff2") format("woff2");
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0304, U+0308-0309, U+0323, U+0329, U+1E00-1EFF, U+20AB;
-}
-
 @theme {
   --color-paper: #f8f8f8;
   --color-surface: #ffffff;
@@ -49,9 +49,7 @@
   --color-deep: #0e0e0e;
   --color-sale: #b42318;
   --color-sale-text: #ffffff;
-  --font-sans: "Rethink Sans", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
-  --font-serif: "Hedvig Letters Serif", Georgia, "Times New Roman", serif;
-  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+  --font-sans: "Manrope", "Rethink Sans", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
 }
 
 /* Dark palette: follows the OS unless the user picked a theme with the nav toggle (data-theme). */
@@ -105,6 +103,7 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-weight: 400;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -478,14 +477,6 @@ details[open] [data-chat-mobile-history] {
   outline-offset: 2px;
 }
 
-/* On narrow screens, keep one advisor pane visible inside the shared card. */
-@media (max-width: 47.99rem) {
-  .advisor[data-view="form"] .advisor-results,
-  .advisor[data-view="results"] .advisor-form {
-    display: none;
-  }
-}
-
 .nav-link[data-active="true"] {
   color: var(--color-ink);
   font-weight: 600;
@@ -593,7 +584,7 @@ details[open] [data-chat-mobile-history] {
 }
 
 .range-heading output {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--color-ink);
@@ -812,7 +803,7 @@ details[open] [data-chat-mobile-history] {
   border-radius: 0.6rem;
   background: var(--color-surface);
   color: var(--color-ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 700;
   pointer-events: none;
@@ -839,7 +830,7 @@ details[open] [data-chat-mobile-history] {
   border-radius: 0.6rem;
   background: var(--color-surface);
   color: var(--color-ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 700;
   box-shadow: 0 6px 16px rgb(0 0 0 / 18%);
@@ -1054,6 +1045,62 @@ html[data-theme-switching="true"]::view-transition-new(root) {
   }
 }
 
+@media (max-height: 680px) {
+  #advisor {
+    padding-top: 3.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  #advisor .advisor-form > header {
+    padding-top: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  #advisor #advisor-form {
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  #advisor #advisor-form > div:first-child {
+    gap: 0.25rem;
+  }
+
+  #advisor .advisor-results header {
+    padding-top: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  #advisor .advisor-results [data-advisor-list] > li {
+    padding-block: 0.125rem;
+  }
+
+  #advisor .advisor-results [data-advisor-list] img {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  #advisor [data-advisor-totals] {
+    padding-block: 0.25rem;
+  }
+
+  #advisor [data-advisor-chat-form] {
+    gap: 0.25rem;
+    padding-block: 0.375rem;
+  }
+
+  #advisor [data-advisor-chat-form] > div:first-child {
+    gap: 0.125rem;
+  }
+
+  #advisor .advisor-chat-disclaimer {
+    display: none;
+  }
+
+  #advisor #advisor-chat-input {
+    min-height: 2.25rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1078,4 +1125,14 @@ html[data-theme-switching="true"]::view-transition-new(root) {
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* Seagate typography hierarchy: semibold titles with regular supporting copy. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
 }

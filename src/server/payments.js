@@ -1,9 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
-
-const databaseApiRoot = 'http://127.0.0.1:3001';
-const paymentOrdersPath = resolve(process.cwd(), 'src/server/data/payment-orders.json');
+import { getActiveUserSession } from './auth.js';
+import { getPaymentOrder as fetchPaymentOrder, getSupabase, listAccountPaymentOrders, listLegacyPurchaseHistory, listPaymentOrders, savePaymentOrder } from './supabase.js';
 const checkoutEndpoint = 'https://pay-sandbox.sepay.vn/v1/checkout/init';
 const signedFields = [
   'order_amount',
@@ -71,25 +68,65 @@ function runSerialized(operation) {
   return result;
 }
 
-async function readPaymentOrders() {
-  try {
-    const contents = await readFile(paymentOrdersPath, 'utf8');
-    const orders = JSON.parse(contents);
-    if (!orders || typeof orders !== 'object' || Array.isArray(orders)) {
-      throw new Error('Invalid payment order store');
-    }
-    return orders;
-  } catch (error) {
-    if (error.code === 'ENOENT') return {};
-    throw error;
-  }
+export async function readPaymentOrders() {
+  return Object.fromEntries((await listPaymentOrders()).map((order) => [order.invoice, order]));
 }
 
-async function writePaymentOrders(orders) {
-  await mkdir(dirname(paymentOrdersPath), { recursive: true });
-  const temporaryPath = paymentOrdersPath + '.' + process.pid + '.tmp';
-  await writeFile(temporaryPath, JSON.stringify(orders, null, 2), 'utf8');
-  await rename(temporaryPath, paymentOrdersPath);
+export async function listPurchaseOrders(email) {
+  const [orders, legacy] = await Promise.all([listAccountPaymentOrders(email), listLegacyPurchaseHistory(email)]);
+  const invoices = new Set(orders.map((order) => order.invoice));
+  return [...orders, ...legacy.filter((order) => !invoices.has(order.invoice))]
+    .sort((left, right) => String(right.paidAt || '').localeCompare(String(left.paidAt || '')));
+}
+
+async function getAccountOrders(request, response) {
+  const session = getActiveUserSession(request);
+  if (!session) { sendJson(response, 401, { error: 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.' }); return; }
+  const orders = await listPurchaseOrders(session.email);
+  sendJson(response, 200, { orders: orders.map((order) => ({ ...publicOrder(order), ...(order.legacy ? { legacy: true } : {}) })) });
+}
+
+async function importLegacyOrders(request, response) {
+  const session = getActiveUserSession(request);
+  if (!session) { sendJson(response, 401, { error: 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.' }); return; }
+  const body = await readJsonBody(request, 256 * 1024);
+  if (!body || typeof body !== 'object' || Array.isArray(body)
+    || !Array.isArray(body.orders) || body.orders.length > 50) throw new PaymentError(400, 'Lịch sử cũ không hợp lệ.');
+  const rows = [];
+  for (const order of body.orders) {
+    if (!order || !['paid', 'paid_stock_issue'].includes(order.status)
+      || typeof order.invoice !== 'string' || !/^[A-Z0-9-]{4,40}$/.test(order.invoice)
+      || !Number.isSafeInteger(order.amount) || order.amount <= 0 || !Array.isArray(order.items) || order.items.length > 100) continue;
+    const items = [];
+    for (const item of order.items) {
+      if (!item || typeof item.productId !== 'string' || typeof item.name !== 'string'
+        || !Number.isSafeInteger(item.quantity) || item.quantity < 1 || item.quantity > 100
+        || !Number.isSafeInteger(item.unitAmount) || item.unitAmount < 0) { items.length = 0; break; }
+      items.push({ productId: item.productId.slice(0, 120), name: item.name.slice(0, 200), quantity: item.quantity, unitAmount: item.unitAmount });
+    }
+    const total = items.reduce((sum, item) => sum + item.quantity * item.unitAmount, 0);
+    if (!items.length || !Number.isSafeInteger(total) || total !== order.amount) continue;
+    const dateValue = (value) => {
+      if (typeof value !== 'string' || !Number.isFinite(Date.parse(value))) return null;
+      return new Date(value).toISOString();
+    };
+    rows.push({
+      account_email: session.email,
+      invoice: order.invoice,
+      status: order.status,
+      created_at: dateValue(order.createdAt),
+      paid_at: dateValue(order.paidAt),
+      amount: order.amount,
+      currency: 'VND',
+      items,
+    });
+  }
+  if (rows.length) {
+    const { error } = await getSupabase().from('legacy_purchase_history')
+      .upsert(rows, { onConflict: 'account_email,invoice', ignoreDuplicates: true });
+    if (error) throw new PaymentError(503, 'Không thể chuyển lịch sử đơn hàng cũ lên Supabase.');
+  }
+  sendJson(response, 200, { imported: rows.length, rejected: body.orders.length - rows.length });
 }
 
 function requireCredentials() {
@@ -173,7 +210,7 @@ function validateCartItems(value, products) {
 
     const price = payablePrice(product);
     if (!price || price.currency !== 'VND' || !Number.isSafeInteger(price.amount) || price.amount <= 0) {
-      throw new PaymentError(422, 'SePay hiện chỉ thanh toán được sản phẩm có giá VND nguyên. Bỏ sản phẩm ngoại tệ hoặc chưa có giá rồi thử lại.');
+      throw new PaymentError(422, 'Giỏ hàng có sản phẩm chưa có giá. Bỏ sản phẩm đó rồi thử lại.');
     }
 
     const lineAmount = price.amount * quantity;
@@ -198,6 +235,8 @@ async function createCheckout(request, response, loadCatalogData) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     throw new PaymentError(400, 'Nội dung đặt hàng không hợp lệ.');
   }
+  const session = getActiveUserSession(request);
+  if (!session) throw new PaymentError(401, 'Đăng nhập trước khi thanh toán.');
 
   const { merchantId, secretKey } = requireCredentials();
   const baseUrl = requirePublicBaseUrl();
@@ -233,16 +272,15 @@ async function createCheckout(request, response, loadCatalogData) {
     };
     fields.signature = makeSignature(fields, secretKey);
 
-    const orders = await readPaymentOrders();
-    orders[invoice] = {
+    await savePaymentOrder({
       invoice,
+      accountEmail: session.email,
       status: 'pending',
       createdAt,
       amount,
       currency: 'VND',
       items,
-    };
-    await writePaymentOrders(orders);
+    });
 
     return { action: checkoutEndpoint, fields };
   });
@@ -273,8 +311,7 @@ async function getPaymentOrder(invoice, response) {
     return;
   }
 
-  const orders = await readPaymentOrders();
-  const order = orders[invoice];
+  const order = await fetchPaymentOrder(invoice);
   if (!order) {
     sendJson(response, 404, { error: 'Không tìm thấy đơn hàng.' });
     return;
@@ -287,26 +324,6 @@ function parseVndAmount(value) {
   if (typeof text !== 'string' || !/^\d+(?:\.0{1,2})?$/.test(text)) return null;
   const amount = Number(text);
   return Number.isSafeInteger(amount) && amount > 0 ? amount : null;
-}
-
-async function fetchProduct(productId, method = 'GET', patch = undefined) {
-  let result;
-  try {
-    result = await fetch(databaseApiRoot + '/products/' + encodeURIComponent(productId), {
-      method,
-      headers: {
-        Accept: 'application/json',
-        ...(patch ? { 'Content-Type': 'application/json' } : {}),
-      },
-      ...(patch ? { body: JSON.stringify(patch) } : {}),
-      signal: AbortSignal.timeout(10000),
-    });
-  } catch {
-    throw new PaymentError(503, 'Không kết nối được dịch vụ kho hàng. SePay có thể gửi lại IPN.');
-  }
-
-  if (!result.ok) throw new PaymentError(503, 'Không cập nhật được tồn kho. SePay có thể gửi lại IPN.');
-  return result.json();
 }
 
 function validIpn(payload) {
@@ -333,74 +350,27 @@ async function applyPaidIpn(payload, response) {
     return;
   }
 
-  await runSerialized(async () => {
-    const orders = await readPaymentOrders();
-    const order = orders[invoice];
-    if (!order) {
-      sendJson(response, 404, { error: 'Không tìm thấy đơn hàng.' });
-      return;
-    }
+  const order = await fetchPaymentOrder(invoice);
+  if (!order) { sendJson(response, 404, { error: 'Không tìm thấy đơn hàng.' }); return; }
+  const amount = parseVndAmount(payload.order.order_amount);
+  if (order.amount !== amount || order.amount !== parseVndAmount(payload.transaction.transaction_amount)) {
+    sendJson(response, 400, { error: 'Số tiền IPN không khớp với đơn hàng.' });
+    return;
+  }
 
-    const transactionId = payload.transaction.id;
-    const reusedTransaction = Object.values(orders).some((candidate) =>
-      candidate.invoice !== invoice && candidate.transactionId === transactionId);
-    if (reusedTransaction) {
-      sendJson(response, 409, { error: 'Giao dịch đã được gắn với đơn khác.' });
-      return;
-    }
-
-    const orderAmount = parseVndAmount(payload.order.order_amount);
-    const transactionAmount = parseVndAmount(payload.transaction.transaction_amount);
-    if (order.amount !== orderAmount || order.amount !== transactionAmount) {
-      sendJson(response, 400, { error: 'Số tiền IPN không khớp với đơn hàng.' });
-      return;
-    }
-    if (order.status === 'paid' || order.status === 'paid_stock_issue') {
-      sendJson(response, 200, { success: true, duplicate: true, status: order.status });
-      return;
-    }
-    if (order.status !== 'pending') {
-      sendJson(response, 409, { error: 'Trạng thái đơn hàng không hợp lệ.' });
-      return;
-    }
-
-    const products = [];
-    for (const item of order.items) {
-      const product = await fetchProduct(item.productId);
-      const processedInvoices = Array.isArray(product.processedPaymentInvoices)
-        ? product.processedPaymentInvoices
-        : [];
-      if (processedInvoices.includes(invoice)) continue;
-      if (!Number.isSafeInteger(product.stockQuantity) || product.stockQuantity < item.quantity) {
-        order.status = 'paid_stock_issue';
-        order.paidAt = new Date().toISOString();
-        order.transactionId = transactionId;
-        await writePaymentOrders(orders);
-        sendJson(response, 200, { success: true, status: order.status });
-        return;
-      }
-      products.push({ product, item, processedInvoices });
-    }
-
-    for (const { product, item, processedInvoices } of products) {
-      const updated = await fetchProduct(product.id, 'PATCH', {
-        stockQuantity: product.stockQuantity - item.quantity,
-        processedPaymentInvoices: [...processedInvoices, invoice],
-      });
-      const expectedStock = product.stockQuantity - item.quantity;
-      if (updated.stockQuantity !== expectedStock
-        || !Array.isArray(updated.processedPaymentInvoices)
-        || !updated.processedPaymentInvoices.includes(invoice)) {
-        throw new PaymentError(503, 'Tồn kho chưa được xác nhận. SePay có thể gửi lại IPN.');
-      }
-    }
-
-    order.status = 'paid';
-    order.paidAt = new Date().toISOString();
-    order.transactionId = transactionId;
-    await writePaymentOrders(orders);
-    sendJson(response, 200, { success: true, status: order.status });
+  const { data, error } = await getSupabase().rpc('apply_paid_order', {
+    p_invoice: invoice,
+    p_transaction_id: payload.transaction.id,
+    p_amount: amount,
+    p_paid_at: new Date().toISOString(),
   });
+  if (error) throw new PaymentError(503, 'Chưa cập nhật được thanh toán và tồn kho. SePay có thể gửi lại IPN.');
+  if (data?.reason === 'not_found') { sendJson(response, 404, { error: 'Không tìm thấy đơn hàng.' }); return; }
+  if (data?.reason === 'transaction_reused') { sendJson(response, 409, { error: 'Giao dịch đã được gắn với đơn khác.' }); return; }
+  if (data?.reason === 'already_paid') { sendJson(response, 409, { error: 'Đơn hàng đã được thanh toán bằng giao dịch khác.' }); return; }
+  if (data?.reason === 'amount_or_status') { sendJson(response, 409, { error: 'Số tiền hoặc trạng thái đơn hàng không hợp lệ.' }); return; }
+  if (!data?.ok || !['paid', 'paid_stock_issue'].includes(data.status)) throw new PaymentError(503, 'Không xác định được trạng thái thanh toán. SePay có thể gửi lại IPN.');
+  sendJson(response, 200, { success: true, duplicate: data.duplicate === true, status: data.status });
 }
 
 async function receiveIpn(request, response) {
@@ -425,9 +395,28 @@ async function receiveIpn(request, response) {
 
 export async function handlePaymentRequest(pathname, request, response, { loadCatalogData }) {
   const orderMatch = /^\/api\/payments\/([A-Z0-9]+)$/.exec(pathname);
-  if (pathname !== '/api/payments/checkout' && pathname !== '/api/sepay/ipn' && !orderMatch) return false;
+  if (pathname !== '/api/payments/checkout' && pathname !== '/api/sepay/ipn'
+    && pathname !== '/api/account/orders' && pathname !== '/api/account/orders/import-legacy' && !orderMatch) return false;
 
   try {
+    if (pathname === '/api/account/orders' || pathname === '/api/account/orders/import-legacy') {
+      if (pathname.endsWith('/import-legacy')) {
+        if (request.method !== 'POST') {
+          response.writeHead(405, { Allow: 'POST', 'Content-Type': 'application/json; charset=utf-8' });
+          response.end(JSON.stringify({ error: 'Method not allowed' }));
+          return true;
+        }
+        await importLegacyOrders(request, response);
+        return true;
+      }
+      if (request.method !== 'GET') {
+        response.writeHead(405, { Allow: 'GET', 'Content-Type': 'application/json; charset=utf-8' });
+        response.end(JSON.stringify({ error: 'Method not allowed' }));
+        return true;
+      }
+      await getAccountOrders(request, response);
+      return true;
+    }
     if (pathname === '/api/payments/checkout') {
       if (request.method !== 'POST') {
         response.writeHead(405, { Allow: 'POST', 'Content-Type': 'application/json; charset=utf-8' });

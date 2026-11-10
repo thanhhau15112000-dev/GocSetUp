@@ -4,7 +4,6 @@ import { getSession } from './auth-storage.js';
 import { clearReturnTarget, readReturnTarget, rememberReturnTarget } from './return-target.js';
 import { formatPrice, getPayablePrice } from '../utils/pricing.js';
 import { renderPriceBlock } from '../components/products.js';
-import { rememberPaymentOwner } from './orders.js';
 
 const storageKey = 'goc-setup-cart-v1';
 const maxQuantity = 99;
@@ -64,9 +63,9 @@ function safeReadCart(products) {
   }
 }
 
-// Totals are kept per currency because the catalog mixes VND and USD prices.
 function renderTotals(items, productsById) {
-  const totals = new Map();
+  let total = 0;
+  let priced = 0;
   let unpriced = 0;
   items.forEach((item) => {
     const price = getPayablePrice(productsById.get(item.productId) ?? {});
@@ -74,12 +73,13 @@ function renderTotals(items, productsById) {
       unpriced += 1;
       return;
     }
-    totals.set(price.currency, (totals.get(price.currency) ?? 0) + price.amount * item.quantity);
+    priced += 1;
+    total += price.amount * item.quantity;
   });
 
-  const lines = [...totals].map(([currency, amount]) => (
-    '<p class="flex items-baseline justify-between font-mono text-sm"><span class="text-[11px] uppercase text-muted">Tạm tính</span><span class="font-semibold tabular-nums">' + escapeHtml(formatPrice({ amount: Math.round(amount * 100) / 100, currency })) + '</span></p>'
-  ));
+  const lines = priced > 0
+    ? ['<p class="flex items-baseline justify-between text-sm"><span class="text-[11px] uppercase text-muted">Tạm tính</span><span class="font-semibold tabular-nums">' + escapeHtml(formatPrice({ amount: total, currency: 'VND' })) + '</span></p>']
+    : [];
   if (unpriced > 0) lines.push('<p class="text-[11px] text-muted">' + unpriced + ' sản phẩm chưa có giá.</p>');
   return lines.join('');
 }
@@ -242,8 +242,6 @@ export function initializeCart(products) {
         || !result.fields || typeof result.fields !== 'object') {
         throw new Error('Chưa tạo được đơn thanh toán. Thử lại nhé.');
       }
-      rememberPaymentOwner(result.fields.order_invoice_number, session.email);
-
       const form = document.createElement('form');
       form.method = 'POST';
       form.action = result.action;

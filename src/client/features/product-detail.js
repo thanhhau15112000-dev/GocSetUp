@@ -1,3 +1,12 @@
+// The rating line scrolls to the reviews tab below the first screen. A hash link would trigger the router.
+export function initializeReviewsJump() {
+  document.querySelectorAll('[data-reviews-jump]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.getElementById('product-reviews')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
 export function initializeProductDetailNav(currentProduct, products = []) {
   if (!currentProduct || !products.length) return () => {};
 
