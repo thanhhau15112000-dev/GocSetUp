@@ -1,4 +1,5 @@
 import { getAuthToken } from './auth-storage.js';
+import { setNavAvatar } from './nav-avatar.js';
 
 const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
 const maxBytes = 5 * 1024 * 1024;
@@ -93,6 +94,7 @@ export function initializeAvatar() {
     try {
       await send({ method: 'POST', headers: { Authorization: 'Bearer ' + getAuthToken(), 'Content-Type': file.type }, body: file }, 'Không thể lưu ảnh đại diện.');
       show(file);
+      setNavAvatar(file);
       say('Đã cập nhật ảnh đại diện.', 'success');
       showToast('Tải ảnh lên thành công.');
     } catch (error) {
@@ -109,6 +111,7 @@ export function initializeAvatar() {
     try {
       await send({ method: 'DELETE', headers: { Authorization: 'Bearer ' + getAuthToken() } }, 'Không thể gỡ ảnh đại diện.');
       hide();
+      setNavAvatar(null);
       say('Đã gỡ ảnh đại diện.', 'success');
     } catch (error) {
       if (error.name !== 'AbortError') say(error.message || 'Không thể gỡ ảnh đại diện.', 'error');

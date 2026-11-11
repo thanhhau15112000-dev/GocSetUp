@@ -25,8 +25,11 @@ import { initializeSetupChat } from '../features/setup-chat.js';
 import { initializeStudio } from '../features/studio.js';
 import { initializeReviewsJump } from '../features/product-detail.js';
 import { loadCatalog } from '../data/catalog.js';
+import { refreshNavAvatar } from '../features/nav-avatar.js';
 
 const app = document.querySelector('#app');
+// Every page swap replaces #app's children, which also re-renders the top bar, so the account avatar is synced here.
+new MutationObserver(() => refreshNavAvatar()).observe(app, { childList: true });
 
 let activePage = '';
 let cleanupNavigation = null;

@@ -36,7 +36,10 @@ function renderAccountButton(basePath) {
   const isAdmin = hasAdminSession();
 
   return (
-    '<button class="' + iconButton + ' bg-panel" type="button" popovertarget="account-menu" aria-label="Tài khoản của ' + escapeHtml(session.name) + '" title="' + escapeHtml(session.name) + '">' + userIcon + '</button>' +
+    '<button class="' + iconButton + ' overflow-hidden bg-panel" type="button" popovertarget="account-menu" data-account-button aria-label="Tài khoản của ' + escapeHtml(session.name) + '" title="' + escapeHtml(session.name) + '">' +
+    '<span class="grid place-items-center" data-account-icon>' + userIcon + '</span>' +
+    '<img class="h-full w-full rounded-full object-cover" data-account-avatar alt="" hidden />' +
+    '</button>' +
     '<div id="account-menu" popover class="account-menu">' +
     '<p class="truncate text-sm font-medium">' + escapeHtml(session.name) + '</p>' +
     '<p class="truncate text-xs text-muted">' + escapeHtml(session.email ?? '') + '</p>' +
