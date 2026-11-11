@@ -208,6 +208,7 @@ export function initializeSetupChat({ productSlug = '' } = {}) {
   const sendButton = page?.querySelector('[data-chat-send]');
   const feed = page?.querySelector('[data-chat-feed]');
   const empty = page?.querySelector('[data-chat-empty]');
+  const productContext = page?.querySelector('[data-chat-product-context]');
   const loginDialog = page?.querySelector('[data-chat-login-dialog]');
   if (!page || !form || !input || !fileInput || !uploadButton || !preview || !notice || !sendButton || !feed || !empty || !loginDialog) return;
   const hasAccess = hasSetupChatAccess();

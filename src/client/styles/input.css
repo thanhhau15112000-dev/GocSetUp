@@ -1020,7 +1020,8 @@ html[data-theme-switching="true"]::view-transition-new(root) {
 @media (max-height: 680px) {
   #advisor {
     padding-top: 3.5rem;
-    padding-bottom: 0.5rem;
+    /* Same bottom edge as the products panel (pb-12), so the chat ends where the pager does. */
+    padding-bottom: 3rem;
   }
 
   #advisor .advisor-form > header {
