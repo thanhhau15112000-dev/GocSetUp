@@ -1,4 +1,3 @@
-import { renderAnimatedGrid } from './animated-grid.js';
 
 const pill = 'inline-flex h-10 items-center justify-center rounded-full px-5 text-[11px] uppercase tracking-[0.08em] transition-transform active:scale-[0.97]';
 
@@ -35,7 +34,6 @@ function renderDots() {
 export function renderHero() {
   return (
     '<section id="overview" class="hpanel relative isolate h-dvh w-screen shrink-0 overflow-hidden px-4 pb-12 pt-16 sm:px-6" data-panel="overview" data-panel-label="Khám phá" aria-label="Góc Setup">' +
-    renderAnimatedGrid({ id: 'grid-hero', mask: 'radial-gradient(ellipse 650px 550px at 28% 50%,#000 20%,transparent 80%)' }) +
     '<div class="relative z-10 grid h-full grid-rows-[minmax(0,1fr)_auto] gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-1 lg:gap-8">' +
     '<div class="flex flex-col justify-end pb-2 lg:pb-6">' +
     '<p class="text-[11px] uppercase tracking-[0.12em] text-muted">Thiết bị cho góc làm việc</p>' +

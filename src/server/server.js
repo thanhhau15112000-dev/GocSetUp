@@ -7,6 +7,7 @@ import { handleAuthRequest, hasActiveUserSession } from './auth.js';
 import { applySales, todayInStoreTimezone } from './sales.js';
 import { getSupabase, listCatalogRecords } from './supabase.js';
 import { productImageBucket, storagePathFromRoute } from './product-images.js';
+import { publicReviews } from './reviews.js';
 
 const projectRoot = process.cwd();
 const publicRoot = resolve(projectRoot, 'public');
@@ -447,7 +448,7 @@ async function sendCatalog(request, response) {
   const catalog = await loadCatalogData();
   const publicCatalog = {
     ...catalog,
-    products: catalog.products.map(({ processedPaymentInvoices, ...product }) => product),
+    products: catalog.products.map(({ processedPaymentInvoices, ...product }) => ({ ...product, reviews: publicReviews(product.reviews) })),
   };
   const contents = Buffer.from(JSON.stringify(publicCatalog));
 

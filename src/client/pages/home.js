@@ -23,7 +23,6 @@ import { initializeAdminPage } from '../features/admin.js';
 import { initializeCart, initializeCartLoginPrompt } from '../features/cart.js';
 import { initializeSetupChat } from '../features/setup-chat.js';
 import { initializeStudio } from '../features/studio.js';
-import { initializeSpotlight } from '../features/spotlight.js';
 import { initializeReviewsJump } from '../features/product-detail.js';
 import { loadCatalog } from '../data/catalog.js';
 
@@ -399,6 +398,5 @@ async function renderCurrentPage() {
 }
 
 initializeThemeToggle();
-initializeSpotlight();
 window.addEventListener('hashchange', renderCurrentPage);
 renderCurrentPage();

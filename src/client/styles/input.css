@@ -493,37 +493,6 @@ details[open] [data-chat-mobile-history] {
   background: currentColor;
 }
 
-/* Spotlight Hover Reveal Grid & Twinkling Points */
-.spotlight-grid-lines {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: var(--spotlight-opacity, 0);
-  -webkit-mask-image: radial-gradient(280px circle at var(--spotlight-x, -9999px) var(--spotlight-y, -9999px), #000 0%, transparent 100%);
-  mask-image: radial-gradient(280px circle at var(--spotlight-x, -9999px) var(--spotlight-y, -9999px), #000 0%, transparent 100%);
-  transition: opacity 300ms ease;
-}
-
-@keyframes point-twinkle {
-  0%, 100% {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-  50% {
-    opacity: 0.75;
-    transform: scale(1.3);
-  }
-}
-
-.grid-point {
-  fill: currentColor;
-  color: var(--color-ink);
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: point-twinkle 4s ease-in-out infinite;
-}
-
 /* Studio 3D Styles */
 .view-button {
   height: 2rem;

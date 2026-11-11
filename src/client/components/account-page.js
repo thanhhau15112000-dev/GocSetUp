@@ -15,6 +15,25 @@ function formatVnd(value) {
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(value);
 }
 
+const dialogButton = 'inline-flex h-9 items-center rounded-md border border-line px-4 text-sm font-medium hover:bg-panel';
+const dialogPrimaryButton = 'inline-flex h-9 items-center rounded-md bg-accent px-4 text-sm font-medium text-accent-text disabled:opacity-50';
+
+// One dialog for writing or editing a review; features/account.js fills it from the clicked item.
+function renderReviewDialog() {
+  const stars = [1, 2, 3, 4, 5].map((value) =>
+    '<button type="button" class="text-2xl leading-none text-muted" data-review-star="' + value + '" aria-label="' + value + ' sao">★</button>').join('');
+  return '<dialog data-review-dialog class="alert-dialog" aria-labelledby="review-dialog-title">' +
+    '<form data-review-form class="grid w-[min(92vw,28rem)] gap-4 p-5">' +
+    '<div class="grid gap-1"><h2 id="review-dialog-title" class="text-lg font-semibold tracking-tight" data-review-title>Viết đánh giá</h2>' +
+    '<p class="text-sm text-muted" data-review-product></p></div>' +
+    '<div class="grid gap-2"><p class="text-sm font-medium">Số sao</p><div class="flex gap-1" role="group" aria-label="Số sao">' + stars + '</div></div>' +
+    '<label class="grid gap-2 text-sm">Nhận xét<textarea name="comment" rows="4" maxlength="1000" class="border border-line bg-transparent px-3 py-2"></textarea></label>' +
+    '<p data-review-feedback role="status" aria-live="polite" class="min-h-5 text-sm text-muted"></p>' +
+    '<div class="flex justify-end gap-2"><button type="button" class="' + dialogButton + '" data-review-cancel>Hủy</button>' +
+    '<button type="submit" class="' + dialogPrimaryButton + '" data-review-submit>Lưu đánh giá</button></div>' +
+    '</form></dialog>';
+}
+
 export function renderPurchaseHistory(orders = []) {
   if (orders.length === 0) {
     return '<div class="border-y border-line py-12 text-center"><p class="text-lg font-medium tracking-[-0.02em]">Chưa có đơn hàng nào</p>' +
@@ -26,10 +45,18 @@ export function renderPurchaseHistory(orders = []) {
     const statusText = order.legacy ? 'Lịch sử cũ · chưa xác minh'
       : order.status === 'paid_stock_issue' ? 'Đã thanh toán · đang xử lý' : 'Đã thanh toán';
     const statusClass = order.legacy || order.status === 'paid_stock_issue' ? 'text-sale' : 'text-ink';
-    const items = order.items.map((item) => (
-      '<li class="flex justify-between gap-4 py-2 text-sm"><span class="min-w-0 truncate">' + escapeHtml(item.name) + '</span>' +
-      '<span class="shrink-0 text-muted">×' + escapeHtml(item.quantity) + '</span></li>'
-    )).join('');
+    const reviewable = !order.legacy && (order.status === 'paid' || order.status === 'paid_stock_issue');
+    const items = order.items.map((item) => {
+      const reviewButton = reviewable && item.productId
+        ? '<button type="button" class="text-xs font-medium underline underline-offset-4 hover:text-muted" data-review-open' +
+          ' data-product-id="' + escapeHtml(item.productId) + '" data-product-name="' + escapeHtml(item.name) + '"' +
+          ' data-rating="' + (item.review ? escapeHtml(item.review.rating) : '0') + '"' +
+          ' data-comment="' + escapeHtml(item.review ? item.review.comment : '') + '">' +
+          (item.review ? 'Chỉnh sửa đánh giá' : 'Viết đánh giá') + '</button>'
+        : '';
+      return '<li class="flex items-center justify-between gap-4 py-2 text-sm"><span class="min-w-0 truncate">' + escapeHtml(item.name) + '</span>' +
+        '<span class="flex shrink-0 items-center gap-4"><span class="text-muted">×' + escapeHtml(item.quantity) + '</span>' + reviewButton + '</span></li>';
+    }).join('');
     const invoiceUrl = '/checkout?invoice=' + encodeURIComponent(order.invoice);
 
     return '<article class="grid gap-4 border-b border-line py-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-8">' +
@@ -62,6 +89,8 @@ export function renderAccountPage(session) {
     '<div class="min-w-0 flex-1 basis-40"><h1 id="account-title" class="text-3xl font-medium tracking-[-0.045em] sm:text-4xl">Lịch sử mua hàng</h1>' +
     '<p class="mt-2 break-words text-sm text-muted">' + escapeHtml(session.name) + ' · ' + escapeHtml(session.email) + '</p></div>' + avatarControls + '</div>' +
     '<div class="mt-7" data-purchase-history aria-live="polite"><p class="py-8 text-sm text-muted">Đang tải lịch sử mua hàng…</p></div>' +
+    renderReviewDialog() +
+    '<p data-review-toast role="status" aria-live="polite" hidden class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full bg-accent px-4 py-2 text-sm text-accent-text shadow-lg"></p>' +
     (hasAdminSession() ? '' : '<button type="button" data-delete-open class="mt-8 text-sm underline underline-offset-4">Xóa tài khoản</button>' +
     '<dialog data-delete-dialog class="alert-dialog"><form data-delete-form class="grid gap-4 p-6">' +
     '<h2 class="text-lg font-semibold">Xóa tài khoản?</h2><p class="text-sm text-muted">Nhập mật khẩu để xác nhận. Tài khoản sẽ bị xóa.</p>' +

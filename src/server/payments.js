@@ -1,6 +1,8 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { getActiveUserSession } from './auth.js';
-import { getPaymentOrder as fetchPaymentOrder, getSupabase, listAccountPaymentOrders, listLegacyPurchaseHistory, listPaymentOrders, savePaymentOrder } from './supabase.js';
+import { getAccount, getPaymentOrder as fetchPaymentOrder, getSupabase, listAccountPaymentOrders, listCatalogRecords, listLegacyPurchaseHistory, listPaymentOrders, savePaymentOrder } from './supabase.js';
+import { publicReview, reviewAccountKey, saveAccountReview } from './reviews.js';
+const reviewableStatuses = ['paid', 'paid_stock_issue'];
 const checkoutEndpoint = 'https://pay-sandbox.sepay.vn/v1/checkout/init';
 const signedFields = [
   'order_amount',
@@ -82,8 +84,45 @@ export async function listPurchaseOrders(email) {
 async function getAccountOrders(request, response) {
   const session = getActiveUserSession(request);
   if (!session) { sendJson(response, 401, { error: 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.' }); return; }
+  const [orders, products] = await Promise.all([listPurchaseOrders(session.email), listCatalogRecords('products')]);
+  const accountKey = reviewAccountKey(session.email);
+  const ownReviews = new Map(products.map((product) => [product.id, (product.reviews || []).find((review) => review.accountKey === accountKey)]));
+  sendJson(response, 200, {
+    orders: orders.map((order) => {
+      const view = publicOrder(order);
+      const reviewable = !order.legacy && reviewableStatuses.includes(order.status);
+      return {
+        ...view,
+        ...(order.legacy ? { legacy: true } : {}),
+        items: view.items.map((item) => ({
+          ...item,
+          review: reviewable && ownReviews.get(item.productId) ? publicReview(ownReviews.get(item.productId)) : null,
+        })),
+      };
+    }),
+  });
+}
+
+async function saveReviewRequest(productId, request, response) {
+  const session = getActiveUserSession(request);
+  if (!session) { sendJson(response, 401, { error: 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.' }); return; }
+  const body = await readJsonBody(request, 16 * 1024);
+  const rating = body?.rating;
+  const comment = typeof body?.comment === 'string' ? body.comment.trim() : '';
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) throw new PaymentError(400, 'Chọn số sao từ 1 đến 5.');
+  if (comment.length > 1000) throw new PaymentError(400, 'Nội dung đánh giá tối đa 1000 ký tự.');
+
+  // Only a verified paid order (not an unverified legacy import) entitles the account to review the product.
   const orders = await listPurchaseOrders(session.email);
-  sendJson(response, 200, { orders: orders.map((order) => ({ ...publicOrder(order), ...(order.legacy ? { legacy: true } : {}) })) });
+  const bought = orders.some((order) => !order.legacy && reviewableStatuses.includes(order.status)
+    && order.items.some((item) => item.productId === productId));
+  if (!bought) throw new PaymentError(403, 'Chỉ khách đã mua sản phẩm này mới được đánh giá.');
+
+  const account = await getAccount(session.email);
+  if (!account) throw new PaymentError(401, 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.');
+  const review = await saveAccountReview({ email: session.email, name: account.name, productId, rating, comment });
+  if (!review) throw new PaymentError(404, 'Không tìm thấy sản phẩm.');
+  sendJson(response, 200, { review });
 }
 
 async function importLegacyOrders(request, response) {
@@ -395,10 +434,20 @@ async function receiveIpn(request, response) {
 
 export async function handlePaymentRequest(pathname, request, response, { loadCatalogData }) {
   const orderMatch = /^\/api\/payments\/([A-Z0-9]+)$/.exec(pathname);
+  const reviewMatch = /^\/api\/account\/reviews\/([A-Za-z0-9-]{1,120})$/.exec(pathname);
   if (pathname !== '/api/payments/checkout' && pathname !== '/api/sepay/ipn'
-    && pathname !== '/api/account/orders' && pathname !== '/api/account/orders/import-legacy' && !orderMatch) return false;
+    && pathname !== '/api/account/orders' && pathname !== '/api/account/orders/import-legacy' && !orderMatch && !reviewMatch) return false;
 
   try {
+    if (reviewMatch) {
+      if (request.method !== 'PUT') {
+        response.writeHead(405, { Allow: 'PUT', 'Content-Type': 'application/json; charset=utf-8' });
+        response.end(JSON.stringify({ error: 'Method not allowed' }));
+        return true;
+      }
+      await saveReviewRequest(reviewMatch[1], request, response);
+      return true;
+    }
     if (pathname === '/api/account/orders' || pathname === '/api/account/orders/import-legacy') {
       if (pathname.endsWith('/import-legacy')) {
         if (request.method !== 'POST') {

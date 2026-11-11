@@ -1,10 +1,8 @@
 import { renderAppShell } from './app-shell.js';
-import { renderAnimatedGrid } from './animated-grid.js';
 
 export function renderStudioPage() {
   return renderAppShell(
     '<div class="relative isolate flex h-dvh flex-col overflow-hidden bg-paper text-ink">' +
-    renderAnimatedGrid({ id: 'grid-studio', mask: 'radial-gradient(ellipse 950px 750px at 50% 50%,#000 15%,transparent 85%)' }) +
     '<div class="relative z-10 mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col px-4 pb-4 pt-[4.25rem] sm:px-6 sm:pb-6">' +
     '<div class="grid min-h-0 flex-1 grid-rows-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-4 lg:grid-cols-[380px_minmax(0,1fr)] lg:grid-rows-1 lg:gap-8">' +
 

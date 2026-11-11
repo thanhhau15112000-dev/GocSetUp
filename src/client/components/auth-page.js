@@ -1,4 +1,3 @@
-import { renderAnimatedGrid } from './animated-grid.js';
 
 export function renderAuthPage(mode) {
   const isRegister = mode === 'register';
@@ -28,7 +27,6 @@ export function renderAuthPage(mode) {
     '</div>' +
     '</section>' +
     '<section class="auth-panel relative isolate flex h-dvh min-h-0 flex-col overflow-hidden px-5 py-2 sm:px-10 sm:py-3 lg:px-14 xl:px-24">' +
-    renderAnimatedGrid({ id: 'grid-auth', mask: 'radial-gradient(ellipse 600px 500px at 50% 50%,#000 20%,transparent 80%)' }) +
     '<a class="relative z-10 inline-flex w-fit shrink-0 items-center gap-2 text-xs font-semibold tracking-[0.08em] text-ink lg:hidden" href="#overview"><img src="/assets/app-logo.svg" alt="" width="28" height="28" class="h-7 w-7 rounded-md" /><span>GÓC SETUP</span></a>' +
     '<div class="relative z-10 my-auto w-full max-w-md self-center py-1 sm:py-2">' +
     '<a class="text-xs text-muted transition-colors hover:text-ink" href="#overview">← Về trang chủ</a>' +

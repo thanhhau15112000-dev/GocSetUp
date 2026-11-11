@@ -1,5 +1,4 @@
 import { getSession } from '../features/auth-storage.js';
-import { renderAnimatedGrid } from './animated-grid.js';
 
 const mono = 'text-[11px] uppercase tracking-[0.08em]';
 const link = 'w-fit transition-colors hover:text-ink';
@@ -12,7 +11,6 @@ export function renderFooter() {
 
   return (
     '<footer id="about" class="hpanel relative isolate flex h-dvh w-screen shrink-0 flex-col justify-between overflow-hidden px-4 pb-14 pt-20 sm:px-6" data-panel="about" data-panel-label="Về dự án">' +
-    renderAnimatedGrid({ id: 'grid-about', mask: 'radial-gradient(ellipse 750px 650px at 25% 65%,#000 25%,transparent 80%)' }) +
     '<div class="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[min(44%,56rem)] md:block" aria-hidden="true">' +
     '<img class="h-full w-full object-cover object-center" style="-webkit-mask-image:linear-gradient(to right,transparent,#000 40%);mask-image:linear-gradient(to right,transparent,#000 40%)" src="/assets/images/photos/style-rustic.jpg" alt="" loading="lazy" />' +
     '</div>' +

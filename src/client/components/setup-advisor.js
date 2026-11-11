@@ -1,6 +1,5 @@
 import { advisorPurposes, budgetRange, defaultBudget, defaultPurpose } from '../features/advisor.js';
 import { formatPrice } from '../utils/pricing.js';
-import { renderAnimatedGrid } from './animated-grid.js';
 
 const mono = 'text-[11px] uppercase tracking-[0.08em]';
 
@@ -37,8 +36,7 @@ function renderChatPrompt() {
 // Keep the setup controls, suggestions, and chat handoff in the horizontal panel's single viewport.
 export function renderSetupAdvisor() {
   return (
-    '<section id="advisor" class="advisor hpanel relative isolate overflow-hidden h-dvh w-screen shrink-0 px-4 pb-6 pt-14 sm:px-6" data-panel="advisor" data-panel-label="Tư vấn" aria-labelledby="advisor-title">' +
-    renderAnimatedGrid({ id: 'grid-advisor', mask: 'radial-gradient(ellipse 950px 750px at 50% 50%,#000 20%,transparent 85%)' }) +
+    '<section id="advisor" class="advisor hpanel relative isolate overflow-hidden h-dvh w-screen shrink-0 px-4 pb-14 pt-14 sm:px-6" data-panel="advisor" data-panel-label="Tư vấn" aria-labelledby="advisor-title">' +
     '<div class="relative z-10 mx-auto flex h-full max-w-6xl flex-col gap-3">' +
     '<section class="advisor-card flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-sm" aria-label="Tư vấn setup và gợi ý sản phẩm">' +
     '<div class="advisor-main-grid grid min-h-0 flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)]">' +

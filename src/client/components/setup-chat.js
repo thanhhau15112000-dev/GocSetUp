@@ -1,5 +1,4 @@
 import { renderAppShell } from './app-shell.js';
-import { renderAnimatedGrid } from './animated-grid.js';
 
 const suggestions = [
   'Mình muốn góc làm việc gọn hơn, nên bắt đầu từ đâu?',
@@ -16,7 +15,6 @@ function renderSuggestionButtons(className) {
 export function renderSetupChatPage() {
   return renderAppShell(
     '<div class="setup-chat-shell relative isolate flex h-dvh flex-col overflow-hidden bg-paper text-ink">' +
-    renderAnimatedGrid({ id: 'grid-chat', mask: 'radial-gradient(ellipse 900px 700px at 50% 50%,#000 15%,transparent 85%)' }) +
     '<div class="relative z-10 grid min-h-0 flex-1 pt-14 md:grid-cols-[18rem_minmax(0,1fr)] overflow-hidden">' +
     '<aside class="hidden h-full min-h-0 flex-col border-r border-line bg-surface px-4 py-4 md:flex overflow-hidden">' +
     '<div class="flex items-center justify-between pb-3 border-b border-line">' +

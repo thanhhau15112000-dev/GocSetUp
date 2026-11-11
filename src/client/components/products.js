@@ -1,7 +1,6 @@
 import { escapeHtml } from '../utils/html.js';
 import { formatStock, isLowStock } from '../utils/inventory.js';
 import { formatPrice, formatSaleEnd, getPayablePrice } from '../utils/pricing.js';
-import { renderAnimatedGrid } from './animated-grid.js';
 
 const mono = 'text-[11px] uppercase tracking-[0.08em]';
 
@@ -60,7 +59,6 @@ export function renderProductCard(product) {
 export function renderProducts() {
   return (
     '<section id="featured" class="product-page hpanel relative isolate overflow-hidden h-dvh w-screen shrink-0 px-4 pb-12 pt-16 sm:px-6" data-panel="featured" data-panel-label="Sản phẩm" aria-labelledby="featured-title">' +
-    renderAnimatedGrid({ id: 'grid-featured', mask: 'radial-gradient(ellipse 950px 750px at 50% 50%,#000 20%,transparent 85%)' }) +
     '<div class="relative z-10 mx-auto flex h-full max-w-7xl flex-col gap-3">' +
     '<header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">' +
     '<div><p class="' + mono + ' hidden text-muted sm:block">03 / Sản phẩm</p>' +
