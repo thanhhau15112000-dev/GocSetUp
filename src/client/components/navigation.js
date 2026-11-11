@@ -16,6 +16,7 @@ function visibleNavigationItems() {
 }
 
 const monoLabel = 'text-[11px] font-medium uppercase tracking-[0.08em]';
+const navLinkLabel = 'text-xs font-extrabold uppercase tracking-[0.08em]';
 
 function renderAccountLinks(className, basePath) {
   const session = getSession();
@@ -81,9 +82,9 @@ export function renderTopBar({ activeHref = '', basePath = '', withShopTools = t
   const links = visibleNavigationItems()
     .map((item) => {
       const isActive = activeHref ? (item.href === activeHref || item.id === activeHref) : false;
-      const activeClass = isActive ? ' text-ink font-semibold' : ' text-muted hover:text-ink';
+      const activeClass = isActive ? ' text-ink' : ' text-muted hover:text-ink';
       const currentAttr = isActive ? ' aria-current="page" data-active="true"' : '';
-      return '<a class="nav-link ' + monoLabel + activeClass + ' transition-colors" href="' + basePath + item.href + '" data-nav-link="' + item.id + '"' + currentAttr + '>' + item.label + '</a>';
+      return '<a class="nav-link ' + navLinkLabel + activeClass + ' transition-colors" href="' + basePath + item.href + '" data-nav-link="' + item.id + '"' + currentAttr + '>' + item.label + '</a>';
     })
     .join('');
   const menuButton = '<button id="menu-toggle" class="' + monoLabel + ' icon-btn grid h-8 w-8 place-items-center text-ink lg:hidden" type="button" aria-controls="site-sidebar" aria-expanded="false" aria-label="Mở điều hướng"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg></button>';
@@ -96,10 +97,10 @@ export function renderTopBar({ activeHref = '', basePath = '', withShopTools = t
     '</div>' +
     '<div class="flex items-center gap-2 sm:gap-3 ' + monoLabel + ' text-muted">' +
     (withShopTools ? renderSearchButton() : '') +
-    '<span class="hidden lg:inline-flex">' + renderAccountButton(basePath) + '</span>' +
+    '<span class="hidden lg:inline-flex">' + renderThemeToggle() + '</span>' +
     menuButton +
     (withShopTools ? renderCartButton() : '') +
-    '<span class="hidden lg:inline-flex">' + renderThemeToggle() + '</span>' +
+    '<span class="hidden lg:inline-flex">' + renderAccountButton(basePath) + '</span>' +
     '</div>' +
     '</header>'
   );

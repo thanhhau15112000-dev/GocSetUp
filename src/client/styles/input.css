@@ -482,7 +482,6 @@ details[open] [data-chat-mobile-history] {
 
 .nav-link[data-active="true"] {
   color: var(--color-ink);
-  font-weight: 600;
 }
 
 .nav-link[data-active="true"]::after {
