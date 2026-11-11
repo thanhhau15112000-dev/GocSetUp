@@ -1,3 +1,5 @@
+import { createScrollCar } from './scroll-car.js';
+
 const lineHeight = 16;
 const easing = 0.16;
 const snapDelay = 220;
@@ -29,6 +31,7 @@ export function initializeHorizontalScroll() {
 
   const panels = [...strip.querySelectorAll('[data-panel]')];
   const progressBar = document.querySelector('[data-scroll-progress]');
+  const car = createScrollCar(document.querySelector('[data-scroll-track]'));
   const navLinks = document.querySelectorAll('[data-nav-link]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let target = strip.scrollLeft;
@@ -61,6 +64,7 @@ export function initializeHorizontalScroll() {
   function updateIndicator() {
     const max = maxScroll();
     if (progressBar) progressBar.style.transform = 'scaleX(' + (max > 0 ? strip.scrollLeft / max : 0) + ')';
+    car.setProgress(max > 0 ? strip.scrollLeft / max : 0);
 
     const probe = strip.scrollLeft + strip.clientWidth * 0.4;
     const active = panels.filter((panel) => panel.offsetLeft <= probe).pop() ?? panels[0];
@@ -188,6 +192,7 @@ export function initializeHorizontalScroll() {
     // and treat it like a wheel gesture so the arrival magnet also works for touch and trackpad momentum.
     const delta = strip.scrollLeft - lastSeen;
     lastSeen = strip.scrollLeft;
+    car.addDelta(delta);
     if (!frame) {
       target = strip.scrollLeft;
       lastSet = strip.scrollLeft;
@@ -230,6 +235,7 @@ export function initializeHorizontalScroll() {
   updateIndicator();
 
   return function cleanupHorizontalScroll() {
+    car.destroy();
     clearTimeout(snapTimer);
     cancelAnimationFrame(frame);
     strip.removeEventListener('wheel', handleWheel);
