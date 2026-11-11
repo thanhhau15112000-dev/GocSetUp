@@ -1,6 +1,6 @@
 import { escapeHtml } from '../utils/html.js';
 import { formatStock } from '../utils/inventory.js';
-import { getSession } from './auth-storage.js';
+import { getAuthToken, getSession } from './auth-storage.js';
 import { clearReturnTarget, readReturnTarget, rememberReturnTarget } from './return-target.js';
 import { formatPrice, getPayablePrice } from '../utils/pricing.js';
 import { renderPriceBlock } from '../components/products.js';
@@ -233,7 +233,7 @@ export function initializeCart(products) {
     try {
       const response = await fetch('/api/payments/checkout', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: 'Bearer ' + getAuthToken() },
         body: JSON.stringify({ items: cart.map(({ productId, quantity }) => ({ productId, quantity })) }),
       });
       const result = await response.json().catch(() => ({}));
