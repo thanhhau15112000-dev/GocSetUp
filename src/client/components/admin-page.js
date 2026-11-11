@@ -8,7 +8,7 @@ const primaryButton = pillButton + ' bg-accent text-accent-text';
 const secondaryButton = pillButton + ' border border-line text-ink hover:bg-panel';
 const fieldInput = 'h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink outline-none transition-colors focus:border-ink';
 const fieldArea = 'min-h-24 w-full resize-y rounded-lg border border-line bg-surface px-3 py-2 text-sm leading-6 text-ink outline-none transition-colors focus:border-ink';
-const stepButton = 'grid h-7 w-7 place-items-center rounded-full border border-line text-sm text-ink transition-colors hover:bg-panel disabled:opacity-40';
+const stepButton = 'grid h-7 w-7 place-items-center rounded-full border border-line text-sm font-medium text-ink transition-colors hover:bg-panel disabled:opacity-40';
 
 export const adminViews = [
   { id: 'overview', label: 'Tổng quan' },
@@ -126,8 +126,8 @@ export function renderAdminPage(session) {
     '<button class="' + extra + '" type="button" data-admin-view="' + view.id + '">' +
     '<span>' + view.label + '</span><span class="text-[11px] tabular-nums opacity-70" data-admin-count="' + view.id + '"></span></button>'
   );
-  const sideNav = adminViews.map((view) => navItem(view, 'flex h-9 items-center justify-between rounded-lg px-3 text-left text-sm text-muted transition-colors hover:bg-panel hover:text-ink aria-[current=page]:bg-panel aria-[current=page]:font-medium aria-[current=page]:text-ink')).join('');
-  const topNav = adminViews.map((view) => navItem(view, 'inline-flex h-8 shrink-0 items-center gap-2 rounded-full border border-line px-3 text-sm text-muted aria-[current=page]:border-accent aria-[current=page]:bg-accent aria-[current=page]:text-accent-text')).join('');
+  const sideNav = adminViews.map((view) => navItem(view, 'flex h-9 items-center justify-between rounded-lg px-3 text-left text-sm font-medium text-muted transition-colors hover:bg-panel hover:text-ink aria-[current=page]:bg-panel aria-[current=page]:font-medium aria-[current=page]:text-ink')).join('');
+  const topNav = adminViews.map((view) => navItem(view, 'inline-flex h-8 shrink-0 items-center gap-2 rounded-full border border-line px-3 text-sm font-medium text-muted aria-[current=page]:border-accent aria-[current=page]:bg-accent aria-[current=page]:text-accent-text')).join('');
 
   return (
     '<div class="min-h-dvh bg-paper text-ink lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]" data-admin-page>' +
@@ -138,14 +138,14 @@ export function renderAdminPage(session) {
     '<div class="mt-auto grid gap-1 border-t border-line pt-4 text-sm">' +
     '<p class="truncate px-3 pb-2 text-xs text-muted">' + escapeHtml(session?.email || '') + '</p>' +
     '<a class="flex h-9 items-center rounded-lg px-3 text-muted transition-colors hover:bg-panel hover:text-ink" href="#overview">Xem cửa hàng</a>' +
-    '<a class="flex h-9 items-center rounded-lg px-3 text-muted transition-colors hover:bg-panel hover:text-ink" href="#/logout">Đăng xuất</a>' +
+    '<a class="flex h-9 items-center rounded-lg px-3 font-medium text-muted transition-colors hover:bg-panel hover:text-ink" href="#/logout">Đăng xuất</a>' +
     '</div></aside>' +
 
     '<div class="min-w-0">' +
     '<header class="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur lg:hidden">' +
     '<div class="flex h-14 items-center justify-between px-4">' +
     '<a class="' + mono + ' inline-flex items-center gap-2 font-semibold tracking-[0.14em]" href="#overview"><img src="/assets/app-logo.svg" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-md" /><span>Góc Setup</span></a>' +
-    '<span class="flex items-center gap-3"><a class="text-sm text-muted hover:text-ink" href="#/logout">Đăng xuất</a></span></div>' +
+    '<span class="flex items-center gap-3"><a class="text-sm font-medium text-muted hover:text-ink" href="#/logout">Đăng xuất</a></span></div>' +
     '<nav class="flex gap-2 overflow-x-auto px-4 pb-3" aria-label="Mục quản trị">' + topNav + '</nav></header>' +
 
     '<main class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">' +

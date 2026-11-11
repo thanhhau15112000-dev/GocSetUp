@@ -1,5 +1,5 @@
 
-const pill = 'inline-flex h-10 items-center justify-center rounded-full px-5 text-[11px] uppercase tracking-[0.08em] transition-transform active:scale-[0.97]';
+const pill = 'inline-flex h-10 items-center justify-center rounded-full px-5 text-[11px] font-medium uppercase tracking-[0.08em] transition-transform active:scale-[0.97]';
 
 // Setup styles shown by the hero carousel (features/carousel.js advances them).
 const heroSlides = [

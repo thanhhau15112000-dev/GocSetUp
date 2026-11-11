@@ -7,7 +7,7 @@ import { formatSaleEnd } from '../utils/pricing.js';
 import { renderReviewsPanel, renderStars } from './product-reviews.js';
 import { formatAverage, formatSold, summarizeReviews } from '../utils/reviews.js';
 
-const mono = 'text-[11px] uppercase tracking-[0.08em]';
+const mono = 'text-[11px] font-medium uppercase tracking-[0.08em]';
 
 function renderRatingLine(product) {
   const summary = summarizeReviews(product);

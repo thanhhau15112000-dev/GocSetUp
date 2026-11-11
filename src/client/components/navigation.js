@@ -15,7 +15,7 @@ function visibleNavigationItems() {
   return hasAdminSession() ? [...navigationItems, adminItem] : navigationItems;
 }
 
-const monoLabel = 'text-[11px] uppercase tracking-[0.08em]';
+const monoLabel = 'text-[11px] font-medium uppercase tracking-[0.08em]';
 
 function renderAccountLinks(className, basePath) {
   const session = getSession();
