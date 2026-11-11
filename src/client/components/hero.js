@@ -43,7 +43,7 @@ export function renderHero() {
     '<p class="mt-4 max-w-sm text-sm leading-6 text-muted">Đồ setup cho một góc làm việc gọn gàng, thoải mái và đúng nhu cầu.</p>' +
     '<div class="mt-5 flex flex-wrap gap-3">' +
     '<a class="' + pill + ' bg-accent text-accent-text" data-magnetic href="#featured">Xem sản phẩm</a>' +
-    '<a class="' + pill + ' border border-line bg-surface text-ink hover:bg-panel" data-magnetic href="#/setup-ai">Hỏi chuyên gia AI</a>' +
+    '<a class="' + pill + ' border border-line bg-surface text-ink hover:bg-panel" data-magnetic data-ai-open href="#/setup-ai">Hỏi chuyên gia AI</a>' +
     '</div>' +
     '</div>' +
     '<figure class="relative order-first min-h-0 overflow-hidden rounded-2xl bg-deep lg:order-none" data-carousel aria-roledescription="carousel" aria-label="Các phong cách góc setup">' +

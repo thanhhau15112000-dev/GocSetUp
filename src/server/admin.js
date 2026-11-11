@@ -3,6 +3,7 @@ import * as XLSX from 'xlsx';
 import { readPaymentOrders } from './payments.js';
 import { hasActiveAdminSession } from './auth.js';
 import { deleteCatalogRecord, getCatalogRecord, getSupabase, listCatalogRecords, saveCatalogRecord } from './supabase.js';
+import { productImageUrl } from './product-images.js';
 
 const listCollections = new Set(['categories', 'products', 'sales']);
 // Payment idempotency state and sales/review counters: written only by the IPN handler or the review flow,
@@ -152,8 +153,7 @@ async function uploadProductImage(request, response) {
     upsert: false,
   });
   if (error) throw new AdminError(503, 'Không tải được ảnh lên Supabase Storage.');
-  const { data } = getSupabase().storage.from('product-images').getPublicUrl(path);
-  sendJson(response, 201, { path, url: data.publicUrl });
+  sendJson(response, 201, { path, url: productImageUrl(path) });
 }
 
 const workbookMimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';

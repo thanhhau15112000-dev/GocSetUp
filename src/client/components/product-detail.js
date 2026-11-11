@@ -95,7 +95,7 @@ export function renderProductDetail(product, products = []) {
   return renderAppShell(
     '<main class="relative isolate min-h-dvh bg-paper">' +
     renderAnimatedGrid({ id: 'grid-detail', mask: 'radial-gradient(ellipse 950px 750px at 50% 50%,#000 15%,transparent 85%)' }) +
-    '<div class="relative z-10 mx-auto flex h-dvh w-full max-w-7xl flex-col px-4 pb-4 pt-[4.25rem] sm:px-6 sm:pb-6">' +
+    '<div class="relative z-10 mx-auto flex h-[88dvh] min-h-[28rem] w-full max-w-7xl flex-col px-4 pb-4 pt-[4.25rem] sm:px-6 sm:pb-6">' +
     '<section class="product-detail-layout product-detail-stage grid min-h-0 flex-1 grid-rows-[minmax(0,0.8fr)_minmax(0,1fr)] gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-1 lg:gap-10" aria-labelledby="product-title">' +
     '<figure class="relative min-h-0 overflow-hidden rounded-2xl border border-line bg-white">' +
     '<img class="h-full w-full object-contain p-4 sm:p-8" src="' + image + '" alt="' + name + '" fetchpriority="high" />' +

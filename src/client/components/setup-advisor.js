@@ -85,7 +85,8 @@ export function renderSetupAdvisor() {
     '<div class="grid gap-4 p-5">' +
     '<div class="grid gap-1.5"><h2 id="advisor-login-title" class="text-lg font-semibold tracking-tight">Cần đăng nhập</h2>' +
     '<p id="advisor-login-description" class="text-sm text-muted">Đăng nhập để tiếp tục câu hỏi với chuyên gia AI.</p></div>' +
-    '<div class="flex justify-end"><a class="inline-flex h-9 items-center rounded-md bg-accent px-4 text-sm font-medium text-accent-text" href="#/login" data-advisor-login>Đăng nhập</a></div>' +
+    '<div class="flex justify-end gap-2"><button class="inline-flex h-9 items-center rounded-md border border-line px-4 text-sm font-medium hover:bg-panel" type="button" data-advisor-login-dismiss>Để sau</button>' +
+    '<a class="inline-flex h-9 items-center rounded-md bg-accent px-4 text-sm font-medium text-accent-text" href="#/login" data-advisor-login>Đăng nhập</a></div>' +
     '</div></dialog>' +
     '</section>'
   );

@@ -49,6 +49,7 @@
   --color-deep: #0e0e0e;
   --color-sale: #b42318;
   --color-sale-text: #ffffff;
+  --color-success: #1a7f37;
   --font-sans: "Manrope", "Rethink Sans", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
 }
 
@@ -67,6 +68,7 @@
     --color-deep: #141414;
     --color-sale: #f97066;
     --color-sale-text: #0a0a0a;
+    --color-success: #4ade80;
     color-scheme: dark;
   }
 }
@@ -84,6 +86,7 @@
   --color-deep: #141414;
   --color-sale: #f97066;
   --color-sale-text: #0a0a0a;
+  --color-success: #4ade80;
   color-scheme: dark;
 }
 

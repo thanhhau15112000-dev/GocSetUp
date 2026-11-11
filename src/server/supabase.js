@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { toProxyImageUrl } from './product-images.js';
 
 let client;
 
@@ -33,6 +34,7 @@ function rowToCatalogRecord(collection, row) {
   return {
     ...row.record,
     id: row.id,
+    image: toProxyImageUrl(row.record.image, process.env.SUPABASE_URL?.trim()),
     stockQuantity: row.stock_quantity,
     processedPaymentInvoices: row.processed_payment_invoices || [],
   };

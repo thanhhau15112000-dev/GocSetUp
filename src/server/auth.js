@@ -1,10 +1,10 @@
 import { randomBytes, randomInt, scryptSync, timingSafeEqual, createHash } from 'node:crypto';
 import { createAccount, getSupabase, getAccount, saveAccount, removeAccount } from './supabase.js';
+import { issueSessionToken, readSessionToken } from './session-token.js';
 
 const avatarMaxBytes = 5 * 1024 * 1024;
 const codeLifetimeMs = 60_000;
 const challenges = new Map();
-const sessions = new Map();
 const lastSent = new Map();
 const loginFailures = new Map();
 let queue = Promise.resolve();
@@ -38,26 +38,18 @@ async function readAvatarBody(request) {
 }
 function derive(password, salt) { return scryptSync(password, salt, 64).toString('hex'); }
 function makeSession(account) {
-  const token = randomBytes(32).toString('hex');
   const role = account.role === 'admin' ? 'admin' : 'user';
-  sessions.set(token, { email: account.email, role, expires: Date.now() + 86400000 });
+  const token = issueSessionToken({ email: account.email, role });
+  if (!token) throw fail(503, 'Chưa cấu hình SESSION_SECRET trong .env. Thêm một chuỗi ngẫu nhiên tối thiểu 32 ký tự rồi khởi động lại máy chủ.');
   return { token, account: { name: account.name, email: account.email, role } };
 }
 function activeSessionForRequest(request) {
-  const token = /^Bearer ([a-f0-9]{64})$/.exec(request.headers.authorization || '')?.[1];
-  const session = token ? sessions.get(token) : null;
-  if (!session || session.expires <= Date.now()) {
-    if (token) sessions.delete(token);
-    return null;
-  }
-  return session;
+  const token = /^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.exec(request.headers.authorization || '')?.[1];
+  return readSessionToken(token);
 }
 export function hasActiveUserSession(request) { return Boolean(activeSessionForRequest(request)); }
 export function hasActiveAdminSession(request) { return activeSessionForRequest(request)?.role === 'admin'; }
 export function getActiveUserSession(request) { return activeSessionForRequest(request); }
-function revoke(email) {
-  for (const [token, session] of sessions) if (session.email === email) sessions.delete(token);
-}
 function validateEmail(email) {
   const demoEmail = normalize(process.env.RESEND_DEMO_EMAIL);
   if (!demoEmail) throw fail(503, 'Server chưa cấu hình RESEND_DEMO_EMAIL trong .env.');
@@ -155,7 +147,7 @@ async function action(path, request, data) {
     const account = await getAccount(email);
     if (!account) throw fail(400, 'Email chưa được đăng ký.');
     account.salt = randomBytes(16).toString('hex'); account.passwordHash = derive(data.password, account.salt);
-    await saveAccount(account); challenges.delete(id); revoke(email); return { message: 'Đã đổi mật khẩu. Hãy đăng nhập lại.' };
+    await saveAccount(account); challenges.delete(id); return { message: 'Đã đổi mật khẩu. Hãy đăng nhập lại.' };
   }
   if (path === '/api/auth/login') {
     validateEmail(email); validatePassword(data.password);
@@ -171,16 +163,16 @@ async function action(path, request, data) {
     loginFailures.delete(email); return makeSession(account);
   }
   if (path === '/api/auth/logout' || path === '/api/auth/delete') {
-    const token = /^Bearer ([a-f0-9]{64})$/.exec(request.headers.authorization || '')?.[1];
-    const session = sessions.get(token);
-    if (!session || session.expires <= Date.now()) { sessions.delete(token); throw fail(401, 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.'); }
+    const session = activeSessionForRequest(request);
+    if (!session) throw fail(401, 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.');
     if (path.endsWith('/delete')) {
       validatePassword(data.password); const account = await getAccount(session.email);
       if (!account || !timingSafeEqual(Buffer.from(derive(data.password, account.salt), 'hex'), Buffer.from(account.passwordHash, 'hex'))) throw fail(401, 'Mật khẩu chưa chính xác.');
-      await removeAccount(session.email); revoke(session.email);
+      await removeAccount(session.email);
       challenges.delete('register:' + session.email); challenges.delete('reset:' + session.email);
       await removeAvatar(account.avatarId).catch(() => {});
-    } else sessions.delete(token);
+    }
+    // Tokens are stateless: logout only tells the client to drop its token; the server cannot revoke it before expiry.
     return { ok: true };
   }
   throw fail(404, 'Không tìm thấy yêu cầu.');

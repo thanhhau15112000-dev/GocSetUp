@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { access, readFile } from 'node:fs/promises';
 import { basename, extname, relative, resolve, sep } from 'node:path';
 import { getSupabase } from '../src/server/supabase.js';
+import { productImageUrl } from '../src/server/product-images.js';
 
 const root = process.cwd();
 const supabase = getSupabase();
@@ -58,7 +59,7 @@ async function migrateCatalog() {
         upsert: true,
       });
       assertRows('product image upload', uploadError);
-      record.image = supabase.storage.from('product-images').getPublicUrl(storagePath).data.publicUrl;
+      record.image = productImageUrl(storagePath);
     }
 
     const processedInvoices = Array.isArray(record.processedPaymentInvoices) ? record.processedPaymentInvoices : [];

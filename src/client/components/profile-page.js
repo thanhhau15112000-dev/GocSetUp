@@ -12,7 +12,8 @@ export function renderProfilePage(session) {
       '<button type="button" data-avatar-remove hidden class="' + buttonClass + '">Gỡ ảnh</button></div>' +
       '<input data-avatar-input type="file" accept="image/jpeg,image/png,image/webp" hidden />' +
       '<p class="text-xs text-muted">JPG, PNG hoặc WebP, tối đa 5 MB.</p>' +
-      '<p data-avatar-feedback role="status" aria-live="polite" class="text-sm text-muted"></p>'
+      '<p data-avatar-feedback role="status" aria-live="polite" class="text-sm text-muted"></p>' +
+      '<p data-avatar-toast role="status" aria-live="polite" hidden class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full bg-accent px-4 py-2 text-sm text-accent-text shadow-lg"></p>'
     : '<p class="text-sm text-muted">Đăng nhập lại để đổi ảnh đại diện.</p>';
   return renderAppShell(
     '<main class="min-h-dvh bg-paper px-4 pb-20 pt-20 text-ink sm:px-6 sm:pt-24">' +

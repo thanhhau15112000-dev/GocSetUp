@@ -5,7 +5,8 @@ import { handlePaymentRequest } from './payments.js';
 import { handleAdminRequest, isAuthorizedAdminRequest } from './admin.js';
 import { handleAuthRequest, hasActiveUserSession } from './auth.js';
 import { applySales, todayInStoreTimezone } from './sales.js';
-import { listCatalogRecords } from './supabase.js';
+import { getSupabase, listCatalogRecords } from './supabase.js';
+import { productImageBucket, storagePathFromRoute } from './product-images.js';
 
 const projectRoot = process.cwd();
 const publicRoot = resolve(projectRoot, 'public');
@@ -465,6 +466,29 @@ async function sendCatalog(request, response) {
   response.end(contents);
 }
 
+const productImageTypes = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+
+async function sendProductImage(storagePath, response) {
+  let data = null;
+  try {
+    ({ data } = await getSupabase().storage.from(productImageBucket).download(storagePath));
+  } catch {
+    data = null;
+  }
+  if (!data) {
+    sendNotFound(response);
+    return;
+  }
+  const body = Buffer.from(await data.arrayBuffer());
+  response.writeHead(200, {
+    'Cache-Control': 'public, max-age=3600',
+    'Content-Length': body.byteLength,
+    'Content-Type': productImageTypes[storagePath.slice(storagePath.lastIndexOf('.') + 1).toLowerCase()],
+    'X-Content-Type-Options': 'nosniff',
+  });
+  response.end(body);
+}
+
 const server = createServer(async (request, response) => {
   let pathname;
   try {
@@ -506,6 +530,12 @@ const server = createServer(async (request, response) => {
       response.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
       response.end(JSON.stringify({ error: 'Unable to load catalog' }));
     }
+    return;
+  }
+
+  const storagePath = storagePathFromRoute(pathname);
+  if (storagePath !== null) {
+    await sendProductImage(storagePath, response);
     return;
   }
 

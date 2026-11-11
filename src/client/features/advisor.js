@@ -3,6 +3,7 @@ import { formatPrice, getPayablePrice } from '../utils/pricing.js';
 import { renderSaleBadge } from '../components/products.js';
 import { queueSetupChatPrompt, verifySetupChatAccess } from './setup-chat.js';
 import { rememberReturnTarget } from './return-target.js';
+import { getSession } from './auth-storage.js';
 
 export const advisorPurposes = [
   { id: 'gaming', label: 'Gaming', categories: ['cat-gaming-mousepad', 'cat-headphones', 'cat-keyboard', 'cat-mouse', 'cat-monitor-arm', 'cat-headphone-stand', 'cat-desk-mat'] },
@@ -184,14 +185,27 @@ export function initializeAdvisor(products) {
   }
 
   function handleLoginClick(event) {
+    if (event.target.closest('[data-advisor-login-dismiss]')) {
+      loginDialog.close();
+      return;
+    }
     const link = event.target.closest('[data-advisor-login]');
     if (!link) return;
     if (pendingLoginPrompt) queueSetupChatPrompt(pendingLoginPrompt);
     rememberReturnTarget({ hash: '#/setup-ai', productId: null });
   }
 
+  // Hero "Hỏi chuyên gia AI" sits outside the advisor section; anonymous visitors get the login dialog instead of the chat.
+  function handleAiOpenClick(event) {
+    if (!event.target.closest('[data-ai-open]') || getSession()) return;
+    event.preventDefault();
+    pendingLoginPrompt = '';
+    showLoginRequired();
+  }
+
   form.addEventListener('input', render);
   section.addEventListener('click', handleLoginClick);
+  document.addEventListener('click', handleAiOpenClick);
   chatForm?.addEventListener('submit', handleChatSubmit);
   chatInput?.addEventListener('input', handleChatInput);
   chatInput?.addEventListener('keydown', handleChatKeydown);
@@ -201,6 +215,7 @@ export function initializeAdvisor(products) {
   return function cleanupAdvisor() {
     form.removeEventListener('input', render);
     section.removeEventListener('click', handleLoginClick);
+    document.removeEventListener('click', handleAiOpenClick);
     chatForm?.removeEventListener('submit', handleChatSubmit);
     chatInput?.removeEventListener('input', handleChatInput);
     chatInput?.removeEventListener('keydown', handleChatKeydown);
