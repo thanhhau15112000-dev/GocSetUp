@@ -19,13 +19,16 @@ function renderRatingLine(product) {
     '<span class="' + mono + ' tabular-nums">' + escapeHtml(formatSold(summary.sold)) + '</span></div>';
 }
 
-// Tab row at the bottom of the detail page; the first screen (product stage) stays exactly one viewport tall.
-function renderReviewsSection(product) {
+// The tab row closes the first screen; the panel sits below it, so the first view shows only the product and the tabs.
+function renderReviewTabs(product) {
   const summary = summarizeReviews(product);
-  return '<section id="product-reviews" class="relative z-10 mx-auto w-full max-w-7xl scroll-mt-20 px-4 pb-20 sm:px-6" aria-labelledby="product-reviews-tab">' +
-    '<div role="tablist" aria-label="Thông tin sản phẩm" class="flex gap-6 border-b border-line">' +
-    '<button type="button" role="tab" id="product-reviews-tab" aria-selected="true" aria-controls="product-reviews-panel" class="' + mono + ' -mb-px border-b-2 border-ink pb-3 text-ink">Đánh giá (' + summary.count + ')</button>' +
-    '</div>' +
+  return '<div id="product-reviews" role="tablist" aria-label="Thông tin sản phẩm" class="flex shrink-0 scroll-mt-20 gap-6 border-b border-line">' +
+    '<button type="button" role="tab" id="product-reviews-tab" data-reviews-jump aria-selected="true" aria-controls="product-reviews-panel" class="' + mono + ' -mb-px border-b-2 border-ink pb-3 text-ink">Đánh giá (' + summary.count + ')</button>' +
+    '</div>';
+}
+
+function renderReviewsPanelSection(product) {
+  return '<section class="relative z-10 mx-auto min-h-dvh w-full max-w-7xl px-4 pb-20 sm:px-6">' +
     '<div role="tabpanel" id="product-reviews-panel" aria-labelledby="product-reviews-tab">' + renderReviewsPanel(product) + '</div>' +
     '</section>';
 }
@@ -93,8 +96,8 @@ export function renderProductDetail(product, products = []) {
 
   return renderAppShell(
     '<main class="relative isolate min-h-dvh bg-paper">' +
-    '<div class="relative z-10 mx-auto flex h-[88dvh] min-h-[28rem] w-full max-w-7xl flex-col px-4 pb-4 pt-[4.25rem] sm:px-6 sm:pb-6">' +
-    '<section class="product-detail-layout product-detail-stage grid min-h-0 flex-1 grid-rows-[minmax(0,0.8fr)_minmax(0,1fr)] gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-1 lg:gap-10" aria-labelledby="product-title">' +
+    '<div class="relative z-10 mx-auto flex h-dvh min-h-[28rem] w-full max-w-7xl flex-col px-4 pb-3 pt-[4.25rem] sm:px-6">' +
+    '<section class="product-detail-layout product-detail-stage grid min-h-0 flex-1 grid-rows-[minmax(0,0.8fr)_minmax(0,1fr)] gap-4 pb-4 lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-1 lg:gap-10 sm:pb-6" aria-labelledby="product-title">' +
     '<figure class="relative min-h-0 overflow-hidden rounded-2xl border border-line bg-white">' +
     '<img class="h-full w-full object-contain p-4 sm:p-8" src="' + image + '" alt="' + name + '" fetchpriority="high" />' +
     renderSaleStrip(product) +
@@ -123,8 +126,9 @@ export function renderProductDetail(product, products = []) {
     '</div>' +
     '</div>' +
     '</section>' +
+    renderReviewTabs(product) +
     '</div>' +
-    renderReviewsSection(product) +
+    renderReviewsPanelSection(product) +
     '</main>',
   );
 }
