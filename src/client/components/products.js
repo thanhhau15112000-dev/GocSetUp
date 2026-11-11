@@ -5,12 +5,12 @@ import { renderAnimatedGrid } from './animated-grid.js';
 
 const mono = 'text-[11px] uppercase tracking-[0.08em]';
 
-// Show whether the sale is a new arrival and its discount percentage.
+// One pill: the campaign label ("Mới về" for new-arrival sales, "Sale" otherwise) and the discount.
 export function renderSaleBadge(sale) {
   if (!sale) return '';
-  const tag = 'whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em]';
-  const kind = sale.type && sale.type !== 'new-arrival' ? 'Sale' : 'New';
-  return '<span class="inline-flex gap-1"><span class="' + tag + ' bg-accent text-accent-text">' + kind + '</span><span class="' + tag + ' bg-sale text-sale-text">-' + escapeHtml(sale.percent) + '%</span></span>';
+  const label = sale.type && sale.type !== 'new-arrival' ? 'Sale' : 'Mới về';
+  return '<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-sale px-2.5 py-1 text-[10px] font-semibold uppercase leading-none tracking-[0.06em] text-sale-text">' +
+    '<span>' + label + '</span><span class="tabular-nums">-' + escapeHtml(sale.percent) + '%</span></span>';
 }
 
 export function renderPriceBlock(product, sizeClass = 'text-sm', { compact = false } = {}) {

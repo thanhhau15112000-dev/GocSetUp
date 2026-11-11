@@ -43,14 +43,14 @@ function renderNotFound() {
   );
 }
 
-// Strip across the top of the product image, only while a sale applies; features/countdown.js ticks the time.
+// Sale tag over the top-left corner of the product image, only while a sale applies; features/countdown.js ticks the time.
 function renderSaleStrip(product) {
   if (!product.sale) return '';
   const countdown = product.sale.endsOn && product.sale.endsAt
-    ? '<p class="' + mono + ' truncate text-right text-sale"><span data-countdown-label>Hết sau</span> <time class="font-semibold tabular-nums" data-countdown-end="' + escapeHtml(product.sale.endsAt) + '" datetime="' + escapeHtml(product.sale.endsAt) + '" title="Đến hết ngày ' + escapeHtml(formatSaleEnd(product.sale.endsOn)) + '">…</time></p>'
+    ? '<span class="' + mono + ' rounded-full border border-line bg-surface/90 px-2.5 py-1 text-ink"><span data-countdown-label>Hết sau</span> <time class="font-semibold tabular-nums" data-countdown-end="' + escapeHtml(product.sale.endsAt) + '" datetime="' + escapeHtml(product.sale.endsAt) + '" title="Đến hết ngày ' + escapeHtml(formatSaleEnd(product.sale.endsOn)) + '">…</time></span>'
     : '';
   return (
-    '<div class="absolute inset-x-0 top-0 flex items-center justify-between gap-3 border-b border-sale/30 bg-sale/10 px-3 py-2 sm:px-4" role="status">' +
+    '<div class="absolute left-3 top-3 flex flex-wrap items-center gap-2 sm:left-4 sm:top-4" role="status">' +
     renderSaleBadge(product.sale) +
     countdown +
     '</div>'
