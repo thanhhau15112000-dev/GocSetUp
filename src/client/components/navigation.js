@@ -92,7 +92,7 @@ export function renderTopBar({ activeHref = '', basePath = '', withShopTools = t
   return (
     '<header class="fixed inset-x-0 top-0 z-20 flex h-14 items-center justify-between gap-4 bg-paper/85 px-4 backdrop-blur sm:px-6">' +
     '<div class="flex items-center gap-10">' +
-    '<a href="/#overview" data-brand class="' + monoLabel + ' inline-flex items-center gap-2 whitespace-nowrap font-semibold tracking-[0.14em] text-ink"><img src="/assets/app-logo.svg" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-md" /><span>Góc Setup</span></a>' +
+    '<a href="/#overview" data-brand class="' + monoLabel + ' inline-flex items-center gap-2 whitespace-nowrap font-semibold tracking-[0.14em] text-ink"><span class="brand-mark h-7 w-7 shrink-0" aria-hidden="true"></span><span>Góc Setup</span></a>' +
     '<nav class="hidden items-center gap-7 lg:flex" aria-label="Điều hướng chính">' + links + '</nav>' +
     '</div>' +
     '<div class="flex items-center gap-2 sm:gap-3 ' + monoLabel + ' text-muted">' +
@@ -121,7 +121,7 @@ export function renderSidebar({ basePath = '' } = {}) {
     '<div id="sidebar-backdrop" class="sidebar-backdrop fixed inset-0 z-30 bg-black/40 backdrop-blur-[2px] lg:hidden" hidden></div>' +
     '<aside id="site-sidebar" class="site-sidebar fixed inset-y-0 left-0 z-40 flex w-[19rem] max-w-[88vw] flex-col rounded-r-2xl border-r border-line bg-surface px-6 py-6 lg:hidden" data-open="false" aria-label="Điều hướng chính" aria-hidden="true">' +
     '<header class="flex shrink-0 items-center justify-between gap-3">' +
-    '<p class="' + monoLabel + ' inline-flex items-center gap-2 font-semibold tracking-[0.14em] text-ink"><img src="/assets/app-logo.svg" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-md" /><span>Góc Setup</span></p>' +
+    '<p class="' + monoLabel + ' inline-flex items-center gap-2 font-semibold tracking-[0.14em] text-ink"><span class="brand-mark h-7 w-7 shrink-0" aria-hidden="true"></span><span>Góc Setup</span></p>' +
     '<button class="icon-btn grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-ink hover:bg-panel" type="button" data-sidebar-close aria-label="Đóng điều hướng"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg></button>' +
     '</header>' +
     '<nav class="mt-10 flex flex-col" aria-label="Mục lục trang">' + links + '</nav>' +

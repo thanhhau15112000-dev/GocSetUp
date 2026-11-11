@@ -132,7 +132,7 @@ export function renderAdminPage(session) {
   return (
     '<div class="min-h-dvh bg-paper text-ink lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]" data-admin-page>' +
     '<aside class="sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface px-4 py-5 lg:flex" aria-label="Quản trị">' +
-    '<a class="' + mono + ' inline-flex items-center gap-2 px-3 font-semibold tracking-[0.14em]" href="#overview"><img src="/assets/app-logo.svg" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-md" /><span>Góc Setup</span></a>' +
+    '<a class="' + mono + ' inline-flex items-center gap-2 px-3 font-semibold tracking-[0.14em]" href="#overview"><span class="brand-mark h-7 w-7 shrink-0" aria-hidden="true"></span><span>Góc Setup</span></a>' +
     '<p class="mt-1 px-3 text-xs text-muted">Quản trị</p>' +
     '<nav class="mt-8 grid gap-1" aria-label="Mục quản trị">' + sideNav + '</nav>' +
     '<div class="mt-auto grid gap-1 border-t border-line pt-4 text-sm">' +
@@ -144,7 +144,7 @@ export function renderAdminPage(session) {
     '<div class="min-w-0">' +
     '<header class="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur lg:hidden">' +
     '<div class="flex h-14 items-center justify-between px-4">' +
-    '<a class="' + mono + ' inline-flex items-center gap-2 font-semibold tracking-[0.14em]" href="#overview"><img src="/assets/app-logo.svg" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-md" /><span>Góc Setup</span></a>' +
+    '<a class="' + mono + ' inline-flex items-center gap-2 font-semibold tracking-[0.14em]" href="#overview"><span class="brand-mark h-7 w-7 shrink-0" aria-hidden="true"></span><span>Góc Setup</span></a>' +
     '<span class="flex items-center gap-3"><a class="text-sm font-medium text-muted hover:text-ink" href="#/logout">Đăng xuất</a></span></div>' +
     '<nav class="flex gap-2 overflow-x-auto px-4 pb-3" aria-label="Mục quản trị">' + topNav + '</nav></header>' +
 

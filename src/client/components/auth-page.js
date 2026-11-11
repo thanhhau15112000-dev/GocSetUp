@@ -20,14 +20,14 @@ export function renderAuthPage(mode) {
     '<section class="relative hidden h-dvh overflow-hidden bg-deep text-hero-text lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">' +
     '<img class="absolute inset-0 h-full w-full object-cover opacity-55" src="/assets/images/setup-hero.png" alt="" />' +
     '<div class="absolute inset-0 bg-deep/50"></div>' +
-    '<a class="relative z-10 inline-flex w-fit items-center gap-2 text-sm font-semibold tracking-[0.08em]" href="#overview"><img src="/assets/app-logo.svg" alt="" width="32" height="32" class="h-8 w-8 rounded-md" /><span>GÓC SETUP</span></a>' +
+    '<a class="relative z-10 inline-flex w-fit items-center gap-2 text-sm font-semibold tracking-[0.08em]" href="#overview"><span class="brand-mark h-8 w-8" aria-hidden="true"></span><span>GÓC SETUP</span></a>' +
     '<div class="relative z-10 max-w-lg pb-6">' +
     '<p class="text-[10px] font-medium uppercase tracking-[0.2em] text-hero-text/70">Thiết bị cho góc làm việc</p>' +
     '<p class="mt-5 text-4xl font-medium leading-tight tracking-[-0.035em] xl:text-5xl">Một góc làm việc phù hợp với nhu cầu.</p>' +
     '</div>' +
     '</section>' +
     '<section class="auth-panel relative isolate flex h-dvh min-h-0 flex-col overflow-hidden px-5 py-2 sm:px-10 sm:py-3 lg:px-14 xl:px-24">' +
-    '<a class="relative z-10 inline-flex w-fit shrink-0 items-center gap-2 text-xs font-semibold tracking-[0.08em] text-ink lg:hidden" href="#overview"><img src="/assets/app-logo.svg" alt="" width="28" height="28" class="h-7 w-7 rounded-md" /><span>GÓC SETUP</span></a>' +
+    '<a class="relative z-10 inline-flex w-fit shrink-0 items-center gap-2 text-xs font-semibold tracking-[0.08em] text-ink lg:hidden" href="#overview"><span class="brand-mark h-7 w-7" aria-hidden="true"></span><span>GÓC SETUP</span></a>' +
     '<div class="relative z-10 my-auto w-full max-w-md self-center py-1 sm:py-2">' +
     '<a class="text-xs text-muted transition-colors hover:text-ink" href="#overview">← Về trang chủ</a>' +
     '<h1 class="mt-4 text-2xl font-medium tracking-[-0.035em] sm:mt-5 sm:text-3xl md:text-4xl">' + heading + '</h1>' +

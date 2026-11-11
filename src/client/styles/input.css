@@ -480,6 +480,14 @@ details[open] [data-chat-mobile-history] {
   outline-offset: 2px;
 }
 
+/* Brand mark: a transparent PNG used as a CSS mask, so it takes the current ink colour in light and dark themes. */
+.brand-mark {
+  display: inline-block;
+  background-color: var(--color-ink);
+  -webkit-mask: url("/assets/brand-logo.png") center / contain no-repeat;
+  mask: url("/assets/brand-logo.png") center / contain no-repeat;
+}
+
 .nav-link[data-active="true"] {
   color: var(--color-ink);
 }
