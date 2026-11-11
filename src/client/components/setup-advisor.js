@@ -18,14 +18,13 @@ function renderPurposeTabs() {
 function renderChatPrompt() {
   return (
     '<form class="grid shrink-0 gap-1.5 border-t border-line px-4 py-2 sm:px-5" data-advisor-chat-form>' +
-    '<div class="mx-auto grid w-full max-w-3xl gap-1">' +
+    '<div class="grid w-full gap-1">' +
     '<p class="text-[11px] text-sale" data-advisor-chat-notice role="status" aria-live="polite"></p>' +
-    '<div class="rounded-lg border border-line bg-paper shadow-sm transition-colors focus-within:border-ink/40">' +
+    '<div class="flex items-end gap-2 rounded-lg border border-line bg-paper py-1.5 pl-3 pr-1.5 shadow-sm transition-colors focus-within:border-ink/40">' +
     '<label class="sr-only" for="advisor-chat-input">Tin nhắn mở phiên chat mới với chuyên gia AI</label>' +
-    '<textarea class="block max-h-16 min-h-10 w-full resize-none bg-transparent px-3 pt-2 text-sm leading-5 outline-none placeholder:text-muted/80" id="advisor-chat-input" name="message" rows="1" maxlength="4000" placeholder="Mô tả góc setup hoặc điều bạn muốn thay đổi…"></textarea>' +
-    '<div class="flex min-h-8 items-center justify-between gap-3 px-2 pb-1">' +
+    '<textarea class="block max-h-16 min-h-10 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-sm leading-5 outline-none placeholder:text-muted/80" id="advisor-chat-input" name="message" rows="1" maxlength="4000" placeholder="Mô tả góc setup hoặc điều bạn muốn thay đổi…"></textarea>' +
     '<button class="inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-lg bg-accent px-2.5 text-sm font-semibold text-accent-text transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40" type="submit" aria-label="Mở phiên chat mới với chuyên gia AI">↑</button>' +
-    '</div></div>' +
+    '</div>' +
     '<p class="advisor-chat-disclaimer text-center text-[9px] leading-3 text-muted">AI có thể nhầm. Kiểm tra thông tin sản phẩm trước khi mua.</p>' +
     '</div>' +
     '</form>'

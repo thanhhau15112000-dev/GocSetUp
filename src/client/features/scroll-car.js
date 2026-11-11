@@ -1,11 +1,22 @@
-// A small car that rides the storefront's scroll progress line. It turns around when the strip scrolls back,
-// and leaves a continuous trail of smoke whose density follows how fast the strip scrolls.
+// A small car that rides the storefront's scroll progress line. It turns around when the strip scrolls back.
+// Behind it runs one continuous smoke ribbon: the car emits a point every frame, the points drift backwards and
+// rise while they fade, so the trail never breaks into pieces. Its thickness and drift follow the scroll speed.
 const carWidth = 48;
-const maxSpeed = 80;
+const smokeHeight = 28;
+const smokeLife = 1.3; // seconds a point stays visible
 const turnThreshold = 0.5;
+const maxSpeed = 80;
 
 export function createScrollCar(track) {
   if (!track) return { setProgress() {}, addDelta() {}, destroy() {} };
+
+  const smoke = document.createElement('canvas');
+  smoke.className = 'pointer-events-none absolute bottom-0 left-0';
+  smoke.style.width = '100%';
+  smoke.style.height = smokeHeight + 'px';
+  smoke.setAttribute('aria-hidden', 'true');
+  track.append(smoke);
+  const ctx = smoke.getContext('2d');
 
   const car = document.createElement('span');
   car.className = 'pointer-events-none absolute bottom-0 left-0 block w-12';
@@ -22,13 +33,16 @@ export function createScrollCar(track) {
   let facing = 1;
   let speed = 0; // smoothed scroll speed in px per frame
   let pending = 0; // scroll distance received since the last frame
-  let budget = 0; // fractional smoke puffs owed; emitted one by one so the trail never bunches up
+  let trail = []; // emitted smoke points: { x, y, t } in track pixels and seconds
+  let canvasWidth = 0;
   let frame = 0;
-  let last = 0;
+
+  function room() {
+    return Math.max(0, track.clientWidth - carWidth);
+  }
 
   function place() {
-    const room = Math.max(0, track.clientWidth - carWidth);
-    car.style.transform = 'translateX(' + progress * room + 'px)';
+    car.style.transform = 'translateX(' + progress * room() + 'px)';
   }
 
   // The artwork faces right. Scrolling back spins it around so the car drives in the direction it is moving.
@@ -38,46 +52,70 @@ export function createScrollCar(track) {
     image.style.transform = 'perspective(320px) rotateY(' + (direction < 0 ? 180 : 0) + 'deg)';
   }
 
-  // Smoke is drawn as thin curling streaks that trail out of the exhaust and fade, not round puffs.
-  // It comes from the rear of the car: the left side while facing right, the right side while facing left.
-  function emit() {
-    const width = 16 + Math.min(34, speed * 0.6) + Math.random() * 6;
-    const height = 8 + Math.random() * 4;
-    const carLeft = progress * Math.max(0, track.clientWidth - carWidth);
-    const rearX = facing > 0 ? 2 : carWidth - 2;
-    const left = facing > 0 ? carLeft + rearX - width : carLeft + rearX;
-    const mid = height / 2;
-    const bend = (Math.random() - 0.5) * height * 1.2;
-    const path = 'M0 ' + mid + ' C ' + width * 0.3 + ' ' + (mid + bend) + ', ' + width * 0.6 + ' ' + (mid - bend) + ', ' + width + ' ' + (mid + bend * 0.4);
-    const opacity = 0.25 + Math.min(0.45, speed / 70);
-    const drift = 10 + speed * 0.4 + Math.random() * 8;
-    const rise = 4 + Math.random() * 8;
-
-    const wisp = document.createElement('span');
-    wisp.className = 'pointer-events-none absolute';
-    wisp.style.cssText = 'left:' + left + 'px;bottom:3px;width:' + width + 'px;height:' + height + 'px;color:var(--color-ink);filter:blur(0.6px);';
-    wisp.innerHTML = '<svg width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '" overflow="visible"><path d="' + path + '" fill="none" stroke="currentColor" stroke-width="' + (1.4 + Math.random() * 1.2).toFixed(2) + '" stroke-linecap="round"/></svg>';
-    track.append(wisp);
-    const animation = wisp.animate([
-      { transform: 'translate(0, 0) scaleX(0.6)', opacity },
-      { transform: 'translate(' + -facing * drift + 'px, ' + -rise + 'px) scaleX(1.25)', opacity: 0 },
-    ], { duration: 900 + Math.random() * 400, easing: 'ease-out' });
-    animation.onfinish = () => wisp.remove();
+  function sizeCanvas() {
+    const width = track.clientWidth;
+    if (width === canvasWidth) return;
+    canvasWidth = width;
+    const dpr = window.devicePixelRatio || 1;
+    smoke.width = Math.round(width * dpr);
+    smoke.height = Math.round(smokeHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    trail = [];
   }
 
-  // Runs every frame: speed follows the scroll input smoothly and decays once it stops, and smoke is emitted
-  // at a rate tied to speed, so the trail stays continuous instead of arriving in bursts.
+  // Each point moves backwards and up with its age, plus a slow sway. Older points are fainter and wider.
+  function draw(time) {
+    ctx.clearRect(0, 0, canvasWidth, smokeHeight);
+    if (trail.length < 2) return;
+
+    const ink = getComputedStyle(document.documentElement).getPropertyValue('--color-ink').trim() || '#0e0e0e';
+    const drift = 10 + speed * 3;
+    const rise = 7;
+    const sway = 1 + speed * 0.2;
+    const projectPoint = (point) => {
+      const age = time - point.t;
+      return {
+        x: point.x - facing * drift * age + Math.sin(point.t * 8 + point.x * 0.04) * sway,
+        y: point.y - rise * age + Math.sin(point.t * 6 + 1.3) * sway * 0.5,
+        life: Math.max(0, 1 - age / smokeLife),
+      };
+    };
+
+    ctx.strokeStyle = ink;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    const strength = 0.2 + Math.min(0.45, speed / 60);
+    let previous = projectPoint(trail[0]);
+    for (let i = 1; i < trail.length; i++) {
+      const current = projectPoint(trail[i]);
+      const life = current.life;
+      if (life > 0) {
+        ctx.globalAlpha = Math.pow(life, 1.5) * strength;
+        ctx.lineWidth = 1.2 + (1 - life) * (2 + speed * 0.1);
+        ctx.beginPath();
+        ctx.moveTo(previous.x, previous.y);
+        ctx.lineTo(current.x, current.y);
+        ctx.stroke();
+      }
+      previous = current;
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // Runs every frame: speed follows the scroll input smoothly and decays once it stops, and the car leaves one
+  // new smoke point per frame at its exhaust, so the ribbon is always continuous.
   function loop(now) {
-    const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60;
-    last = now;
+    const time = now / 1000;
     speed += (pending - speed) * 0.25;
     speed = Math.min(maxSpeed, speed * 0.985);
     pending = 0;
-    budget += (2.5 + speed * 0.45) * dt;
-    while (budget >= 1) {
-      budget -= 1;
-      emit();
-    }
+
+    sizeCanvas();
+    const carLeft = progress * room();
+    trail.push({ x: carLeft + (facing > 0 ? 6 : carWidth - 6), y: smokeHeight - 6, t: time });
+    while (trail.length && time - trail[0].t > smokeLife) trail.shift();
+    draw(time);
+
     frame = requestAnimationFrame(loop);
   }
   if (animate) frame = requestAnimationFrame(loop);
@@ -95,6 +133,7 @@ export function createScrollCar(track) {
     destroy() {
       cancelAnimationFrame(frame);
       car.remove();
+      smoke.remove();
     },
   };
 }
