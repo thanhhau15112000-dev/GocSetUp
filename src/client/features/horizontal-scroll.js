@@ -28,7 +28,6 @@ export function initializeHorizontalScroll() {
   if (!strip) return;
 
   const panels = [...strip.querySelectorAll('[data-panel]')];
-  const nameLabel = document.querySelector('[data-panel-name]');
   const progressBar = document.querySelector('[data-scroll-progress]');
   const navLinks = document.querySelectorAll('[data-nav-link]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -66,7 +65,6 @@ export function initializeHorizontalScroll() {
     const probe = strip.scrollLeft + strip.clientWidth * 0.4;
     const active = panels.filter((panel) => panel.offsetLeft <= probe).pop() ?? panels[0];
     activeIndex = Math.max(0, panels.indexOf(active));
-    if (nameLabel && active) nameLabel.textContent = active.dataset.panelLabel;
     // One-way flag: a panel's content animates in the first time it is mostly on screen.
     panels.forEach((panel) => {
       const rect = panel.getBoundingClientRect();

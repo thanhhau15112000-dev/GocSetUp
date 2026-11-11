@@ -184,7 +184,8 @@ export function initializeAdminPage() {
   }
 
   function renderNav() {
-    productFilterBar.hidden = state.view !== 'products' || !state.data;
+    // Hide with `invisible`, not `hidden`: the box keeps its height so switching views does not shift the table.
+    productFilterBar.classList.toggle('invisible', state.view !== 'products' || !state.data);
     const clearFiltersControl = productFilterBar.querySelector('[data-admin-filter-reset-wrapper]');
     if (clearFiltersControl) clearFiltersControl.hidden = !(state.query.trim() || hasProductFilters());
     for (const button of page.querySelectorAll('[data-admin-view]')) {
@@ -459,7 +460,9 @@ export function initializeAdminPage() {
     destroyReportCharts();
     const view = currentView();
     title.textContent = view.label;
-    tools.hidden = view.id === 'overview' || view.id === 'reports';
+    const toolsHidden = view.id === 'overview' || view.id === 'reports';
+    tools.classList.toggle('invisible', toolsHidden);
+    tools.inert = toolsHidden;
     renderNav();
     if (!state.data) return;
 
@@ -493,7 +496,9 @@ export function initializeAdminPage() {
   async function start() {
     const view = currentView();
     title.textContent = view.label;
-    tools.hidden = view.id === 'overview' || view.id === 'reports';
+    const toolsHidden = view.id === 'overview' || view.id === 'reports';
+    tools.classList.toggle('invisible', toolsHidden);
+    tools.inert = toolsHidden;
     renderNav();
     content.innerHTML = renderSkeleton();
     try {
@@ -508,7 +513,12 @@ export function initializeAdminPage() {
     state.query = '';
     search.value = '';
     window.history.replaceState(null, '', window.location.pathname + window.location.search + '#/admin' + (viewId === 'overview' ? '' : '?view=' + viewId));
-    renderContent();
+    // Cross-fade the content on view switches instead of replacing it in a single frame.
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const transition = document.startViewTransition(renderContent);
+      transition.ready.catch(() => {});
+      transition.updateCallbackDone.catch(() => {});
+    } else renderContent();
   }
 
   // Every write reloads all collections so counts, tables and the storefront cache stay in sync.

@@ -24,7 +24,6 @@ function renderChatPrompt() {
     '<label class="sr-only" for="advisor-chat-input">Tin nhắn mở phiên chat mới với chuyên gia AI</label>' +
     '<textarea class="block max-h-16 min-h-10 w-full resize-none bg-transparent px-3 pt-2 text-sm leading-5 outline-none placeholder:text-muted/80" id="advisor-chat-input" name="message" rows="1" maxlength="4000" placeholder="Mô tả góc setup hoặc điều bạn muốn thay đổi…"></textarea>' +
     '<div class="flex min-h-8 items-center justify-between gap-3 px-2 pb-1">' +
-    '<span class="px-2 text-[10px] text-muted">Enter để gửi · Shift + Enter để xuống dòng</span>' +
     '<button class="inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-lg bg-accent px-2.5 text-sm font-semibold text-accent-text transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40" type="submit" aria-label="Mở phiên chat mới với chuyên gia AI">↑</button>' +
     '</div></div>' +
     '<p class="advisor-chat-disclaimer text-center text-[9px] leading-3 text-muted">AI có thể nhầm. Kiểm tra thông tin sản phẩm trước khi mua.</p>' +
@@ -43,12 +42,11 @@ export function renderSetupAdvisor() {
 
     '<div class="advisor-form flex flex-col">' +
     '<header class="flex flex-col gap-1 px-4 pb-2 pt-3 sm:px-5">' +
-    '<p class="' + mono + ' text-muted">04 / Tư vấn</p>' +
     '<h2 id="advisor-title" class="text-xl font-semibold leading-none tracking-tight sm:text-2xl">Sắp xếp góc làm việc</h2>' +
     '</header>' +
     '<form class="grid gap-3 px-4 pb-3 sm:px-5" id="advisor-form" onsubmit="return false">' +
-    '<div class="grid gap-1.5"><span class="text-xs font-medium" id="purpose-label">Nhu cầu chính</span>' +
-    '<div class="flex rounded-lg bg-panel p-1" role="radiogroup" aria-labelledby="purpose-label">' + renderPurposeTabs() + '</div></div>' +
+    '<div class="grid gap-1.5">' +
+    '<div class="flex rounded-lg bg-panel p-1" role="radiogroup" aria-label="Nhu cầu chính">' + renderPurposeTabs() + '</div></div>' +
     '<div class="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,14rem)] sm:items-center sm:gap-4">' +
     '<div class="grid min-w-0 gap-2"><div class="flex items-center justify-between"><label class="text-xs font-medium" for="advisor-budget">Ngân sách (VND)</label>' +
     '<output class="text-xs font-semibold tabular-nums" id="advisor-budget-value" for="advisor-budget">' + formatPrice({ amount: defaultBudget, currency: 'VND' }) + '</output></div>' +

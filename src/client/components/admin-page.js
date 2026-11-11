@@ -1,7 +1,6 @@
 import { escapeHtml } from '../utils/html.js';
 import { isLowStock } from '../utils/inventory.js';
 import { formatPrice } from '../utils/pricing.js';
-import { renderThemeToggle } from './navigation.js';
 
 const mono = 'text-[11px] uppercase tracking-[0.08em]';
 const pillButton = 'inline-flex h-9 shrink-0 items-center justify-center rounded-full px-4 text-sm font-medium transition-transform active:scale-[0.98] disabled:cursor-wait disabled:opacity-60';
@@ -75,7 +74,7 @@ function label(key) {
   return fieldLabels[key] || key;
 }
 
-function renderInput(field, value, { categories, readOnly }) {
+function renderInput(field, value, { categories, readOnly, collection }) {
   const id = 'admin-field-' + field.path.replace('.', '-');
   const common = ' id="' + id + '" name="' + escapeHtml(field.path) + '" data-kind="' + field.kind + '"' + (readOnly ? ' readonly' : '');
   const text = value === null || value === undefined ? '' : String(value);
@@ -100,7 +99,7 @@ function renderInput(field, value, { categories, readOnly }) {
     const type = field.kind === 'number' ? 'number" step="any' : field.kind === 'date' ? 'date' : 'text';
     control = '<input class="' + fieldInput + (readOnly ? ' bg-panel text-muted' : '') + '" type="' + type + '"' + common + ' value="' + escapeHtml(text) + '"' + (field.key === 'id' ? ' required' : '') + ' />';
   }
-  if (field.key === 'image' && context.collection === 'products') {
+  if (field.key === 'image' && collection === 'products') {
     control += '<div class="mt-2 flex flex-wrap items-center gap-2"><input class="min-w-0 flex-1 text-xs" data-admin-image-file type="file" accept="image/jpeg,image/png,image/webp" />' +
       '<button class="' + secondaryButton + '" type="button" data-admin-image-upload>Tải ảnh lên</button></div>';
     control += '<img class="mt-1 h-28 w-28 rounded-lg border border-line bg-white object-contain p-1' + (text ? '' : ' hidden') + '" src="' + escapeHtml(text) + '" alt="" data-admin-image-preview />';
@@ -146,17 +145,16 @@ export function renderAdminPage(session) {
     '<header class="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur lg:hidden">' +
     '<div class="flex h-14 items-center justify-between px-4">' +
     '<a class="' + mono + ' inline-flex items-center gap-2 font-semibold tracking-[0.14em]" href="#overview"><img src="/assets/app-logo.svg" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-md" /><span>Góc Setup</span></a>' +
-    '<span class="flex items-center gap-3"><a class="text-sm text-muted hover:text-ink" href="#/logout">Đăng xuất</a>' + renderThemeToggle() + '</span></div>' +
+    '<span class="flex items-center gap-3"><a class="text-sm text-muted hover:text-ink" href="#/logout">Đăng xuất</a></span></div>' +
     '<nav class="flex gap-2 overflow-x-auto px-4 pb-3" aria-label="Mục quản trị">' + topNav + '</nav></header>' +
 
     '<main class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">' +
     '<div class="grid gap-3">' +
-    '<span class="flex items-center gap-3"><h1 class="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl" data-admin-title>Tổng quan</h1>' +
-    '<span class="hidden lg:inline-flex">' + renderThemeToggle() + '</span></span>' +
-    '<div class="flex w-full flex-wrap items-center gap-2" data-admin-tools hidden>' +
-    '<div class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto" data-admin-product-filters hidden>' +
+    '<h1 class="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl" data-admin-title>Tổng quan</h1>' +
+    '<div class="flex w-full flex-wrap items-center gap-2" data-admin-tools>' +
+    '<div class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto" data-admin-product-filters>' +
     '<label class="sr-only" for="admin-product-category">Danh mục sản phẩm</label>' +
-    '<select id="admin-product-category" class="' + fieldInput + ' col-span-2 h-9 sm:col-span-1 sm:w-44" data-admin-product-filter="category"><option value="">Tất cả danh mục</option></select>' +
+    '<select id="admin-product-category" class="' + fieldInput + ' col-span-2 h-9 sm:col-span-1 sm:w-auto [field-sizing:content]" data-admin-product-filter="category"><option value="">Tất cả danh mục</option></select>' +
     '<label class="sr-only" for="admin-product-stock">Trạng thái tồn kho</label>' +
     '<select id="admin-product-stock" class="' + fieldInput + ' h-9 sm:w-36" data-admin-product-filter="stock">' +
     '<option value="all">Mọi mức tồn kho</option><option value="in-stock">Còn hàng</option><option value="low-stock">Sắp hết</option><option value="out-of-stock">Hết hàng</option></select>' +

@@ -61,7 +61,7 @@ export function renderProducts() {
     '<section id="featured" class="product-page hpanel relative isolate overflow-hidden h-dvh w-screen shrink-0 px-4 pb-12 pt-16 sm:px-6" data-panel="featured" data-panel-label="Sản phẩm" aria-labelledby="featured-title">' +
     '<div class="relative z-10 mx-auto flex h-full max-w-7xl flex-col gap-3">' +
     '<header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">' +
-    '<div><p class="' + mono + ' hidden text-muted sm:block">03 / Sản phẩm</p>' +
+    '<div>' +
     '<h2 id="featured-title" class="text-2xl font-medium uppercase leading-none sm:mt-1 tracking-[-0.04em] sm:text-4xl">Sản phẩm</h2></div>' +
     '<div class="flex flex-wrap items-center gap-3">' +
     '<label class="flex items-center gap-2 text-sm"><span class="text-muted">Chỉ hàng giảm giá</span><input class="ui-switch" type="checkbox" role="switch" data-product-sale /></label>' +
@@ -73,7 +73,7 @@ export function renderProducts() {
     '</header>' +
     '<div class="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Lọc theo danh mục" data-product-filters></div>' +
     '<ul class="grid min-h-0 flex-1 grid-cols-2 grid-rows-[repeat(2,minmax(0,1fr))] gap-3 lg:grid-cols-4" data-product-grid></ul>' +
-    '<footer class="flex h-8 items-center justify-between gap-3"><p class="' + mono + ' text-muted" data-product-count></p>' +
+    '<footer class="flex h-8 items-center justify-end gap-3">' +
     '<nav class="flex items-center gap-2" aria-label="Phân trang sản phẩm" data-product-pager></nav></footer>' +
     '</div>' +
     '</section>'

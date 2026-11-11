@@ -93,11 +93,10 @@ export function initializeProductList(products) {
   const section = document.querySelector('#featured');
   const filters = section?.querySelector('[data-product-filters]');
   const grid = section?.querySelector('[data-product-grid]');
-  const count = section?.querySelector('[data-product-count]');
   const pager = section?.querySelector('[data-product-pager]');
   const sortSelect = section?.querySelector('[data-product-sort]');
   const saleSwitch = section?.querySelector('[data-product-sale]');
-  if (!section || !filters || !grid || !count || !pager || !sortSelect || !saleSwitch) return;
+  if (!section || !filters || !grid || !pager || !sortSelect || !saleSwitch) return;
 
   const wideLayout = window.matchMedia('(min-width: 64rem)');
   const options = categoryOptions(products);
@@ -128,7 +127,6 @@ export function initializeProductList(products) {
       : '<li class="col-span-full row-span-2 grid place-items-center rounded-xl border border-dashed border-line text-center text-sm text-muted"><div class="grid gap-3 p-6"><p>Không có sản phẩm phù hợp bộ lọc.</p>' +
         '<button class="mx-auto inline-flex h-8 items-center rounded-md border border-line px-3 text-xs font-medium hover:bg-panel" type="button" data-product-reset>Xóa bộ lọc</button></div></li>';
 
-    count.textContent = result.total + ' sản phẩm';
     pager.innerHTML = result.pageCount > 1
       ? '<div class="inline-flex items-center gap-1 p-1">' +
         pageButton(pageIcons.first, 'first', 'Trang đầu', result.page === 1) +

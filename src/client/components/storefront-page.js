@@ -8,7 +8,6 @@ import { renderFooter } from './footer.js';
 function renderScrollIndicator() {
   return (
     '<div class="pointer-events-none fixed inset-x-0 bottom-0 z-10 flex h-12 items-center gap-4 px-4 text-[10px] uppercase tracking-[0.1em] text-muted sm:px-6" aria-hidden="true">' +
-    '<span class="w-24 shrink-0 truncate text-ink" data-panel-name>Khám phá</span>' +
     '<span class="h-px flex-1 bg-line"><span class="block h-px origin-left bg-ink" data-scroll-progress style="transform:scaleX(0)"></span></span>' +
     '</div>'
   );

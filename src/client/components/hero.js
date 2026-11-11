@@ -36,9 +36,7 @@ export function renderHero() {
     '<section id="overview" class="hpanel relative isolate h-dvh w-screen shrink-0 overflow-hidden px-4 pb-12 pt-16 sm:px-6" data-panel="overview" data-panel-label="Khám phá" aria-label="Góc Setup">' +
     '<div class="relative z-10 grid h-full grid-rows-[minmax(0,1fr)_auto] gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-1 lg:gap-8">' +
     '<div class="flex flex-col justify-end pb-2 lg:pb-6">' +
-    '<p class="text-[11px] uppercase tracking-[0.12em] text-muted">Thiết bị cho góc làm việc</p>' +
     '<h1 class="mt-3 text-5xl font-medium uppercase leading-[0.95] tracking-[-0.045em] sm:text-7xl xl:text-8xl" aria-label="Góc Setup"><span aria-hidden="true">' + renderLetters('Góc') + '<br />' + renderLetters('Setup') + '</span></h1>' +
-    '<p class="mt-4 max-w-sm text-sm leading-6 text-muted">Đồ setup cho một góc làm việc gọn gàng, thoải mái và đúng nhu cầu.</p>' +
     '<div class="mt-5 flex flex-wrap gap-3">' +
     '<a class="' + pill + ' bg-accent text-accent-text" data-magnetic href="#featured">Xem sản phẩm</a>' +
     '<a class="' + pill + ' border border-line bg-surface text-ink hover:bg-panel" data-magnetic data-ai-open href="#/setup-ai">Hỏi chuyên gia AI</a>' +
