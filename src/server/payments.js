@@ -6,6 +6,9 @@ import { quoteCoupon, resolveCoupon } from './sales.js';
 import { publicReview, reviewAccountKey, saveAccountReview } from './reviews.js';
 const reviewableStatuses = ['paid', 'paid_stock_issue'];
 const checkoutEndpoint = 'https://pay-sandbox.sepay.vn/v1/checkout/init';
+const demoProductImageIds = new Map([
+  ['demo-mechanical-keyboard', 'prod-silentkey-ts01'],
+]);
 const signedFields = [
   'order_amount',
   'merchant',
@@ -125,7 +128,7 @@ async function getAccountOrders(request, response) {
         } : {}),
         items: view.items.map((item) => ({
           ...item,
-          image: productsById.get(item.productId)?.image || '',
+          image: productImageForOrderItem(item, productsById),
           review: reviewable && ownReviews.get(item.productId) ? publicReview(ownReviews.get(item.productId)) : null,
         })),
       };
@@ -567,6 +570,12 @@ function publicOrder(order) {
   };
 }
 
+function productImageForOrderItem(item, productsById) {
+  const product = productsById.get(item.productId)
+    || productsById.get(demoProductImageIds.get(item.productId));
+  return product?.image || '';
+}
+
 async function getPaymentOrder(invoice, response) {
   if (!/^GS[A-F0-9]{24}$/.test(invoice)) {
     sendJson(response, 400, { error: 'Mã đơn không hợp lệ.' });
@@ -578,7 +587,23 @@ async function getPaymentOrder(invoice, response) {
     sendJson(response, 404, { error: 'Không tìm thấy đơn hàng.' });
     return;
   }
-  sendJson(response, 200, publicOrder(order));
+
+  let productsById = new Map();
+  try {
+    const products = await listCatalogRecords('products');
+    productsById = new Map(products.map((product) => [product.id, product]));
+  } catch {
+    // The receipt remains available if catalog images cannot be read temporarily.
+  }
+
+  const view = publicOrder(order);
+  sendJson(response, 200, {
+    ...view,
+    items: view.items.map((item) => ({
+      ...item,
+      image: productImageForOrderItem(item, productsById),
+    })),
+  });
 }
 
 function parseVndAmount(value) {

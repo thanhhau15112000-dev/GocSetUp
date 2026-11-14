@@ -111,7 +111,21 @@ function renderInvoice(order) {
     const row = document.createElement('tr');
     const name = document.createElement('th');
     name.scope = 'row';
-    name.textContent = item.name;
+    const product = document.createElement('span');
+    product.className = 'invoice-product';
+    if (typeof item.image === 'string' && item.image) {
+      const image = document.createElement('img');
+      image.className = 'invoice-product-image';
+      image.src = item.image;
+      image.alt = item.name;
+      image.loading = 'eager';
+      image.addEventListener('error', () => image.remove(), { once: true });
+      product.append(image);
+    }
+    const productName = document.createElement('span');
+    productName.textContent = item.name;
+    product.append(productName);
+    name.append(product);
     const quantity = document.createElement('td');
     quantity.textContent = String(item.quantity);
     const unitAmount = document.createElement('td');
