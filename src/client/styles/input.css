@@ -94,6 +94,11 @@
   color-scheme: light;
 }
 
+[data-shipping-address-fields] select option {
+  color: #171717;
+  background-color: #ffffff;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -857,6 +862,95 @@ html[data-theme-switching="true"]::view-transition-new(root) {
   box-shadow: 0 12px 32px rgb(0 0 0 / 18%);
 }
 
+.alert-dialog.review-dialog {
+  width: min(32rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+}
+
+.alert-dialog.checkout-confirm-dialog {
+  width: min(56rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  max-height: min(90dvh, 60rem);
+  overflow: auto;
+  border-radius: 1rem;
+}
+
+.checkout-confirm-body {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.checkout-confirm-heading,
+.checkout-confirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.checkout-confirm-heading {
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.checkout-confirm-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.checkout-confirm-main {
+  display: grid;
+  min-width: 0;
+  gap: 0.75rem;
+}
+
+.checkout-confirm-summary {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: var(--color-panel);
+}
+
+.checkout-confirm-items {
+  max-height: 14rem;
+  margin: 0.65rem 0 0.75rem;
+  overflow: auto;
+}
+
+.checkout-confirm-actions {
+  justify-content: flex-end;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.checkout-confirm-dialog [data-checkout-coupon-form] input {
+  min-height: 2.5rem;
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 680px) {
+  .checkout-confirm-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .checkout-confirm-items {
+    max-height: 10rem;
+  }
+
+  .checkout-confirm-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .checkout-confirm-actions > button {
+    width: 100%;
+  }
+}
+
 .alert-dialog {
   position: fixed;
   inset: 50% auto auto 50%;
@@ -1115,4 +1209,23 @@ h4,
 h5,
 h6 {
   font-weight: 600;
+}
+
+dialog:not([open]) {
+  display: none !important;
+}
+
+.alert-dialog:not([open]) {
+  display: none !important;
+}
+
+#advisor-chat-input {
+  cursor: text !important;
+  pointer-events: auto !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+
+[hidden] {
+  display: none !important;
 }

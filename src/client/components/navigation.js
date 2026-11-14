@@ -8,11 +8,13 @@ const navigationItems = [
   { id: 'setup-ai', index: '04', label: 'Chuyên gia AI', href: '#/setup-ai' },
   { id: 'studio', index: '05', label: 'Studio', href: '#/studio' },
 ];
-const adminItem = { id: 'admin', index: '06', label: 'Quản trị', href: '#/admin' };
+const ordersItem = { id: 'orders', index: '06', label: 'Đơn hàng', href: '#/account' };
+const adminItem = { id: 'admin', index: '07', label: 'Quản trị', href: '#/admin' };
 
 // The admin tab only shows for a signed-in admin; the server still checks every admin request.
 function visibleNavigationItems() {
-  return hasAdminSession() ? [...navigationItems, adminItem] : navigationItems;
+  const items = getSession() ? [...navigationItems, ordersItem] : navigationItems;
+  return hasAdminSession() ? [...items, adminItem] : items;
 }
 
 const monoLabel = 'text-[11px] font-medium uppercase tracking-[0.08em]';
@@ -21,7 +23,7 @@ const navLinkLabel = 'text-xs font-extrabold uppercase tracking-[0.08em]';
 function renderAccountLinks(className, basePath) {
   const session = getSession();
   return session
-    ? '<span class="hidden max-w-32 truncate text-ink sm:inline">' + escapeHtml(session.name) + '</span><a class="' + className + '" href="' + basePath + '#/profile">Hồ sơ</a><a class="' + className + '" href="' + basePath + '#/account">Đơn hàng của tôi</a><a class="' + className + '" href="' + basePath + '#/logout">Đăng xuất</a>'
+    ? '<span class="hidden max-w-32 truncate text-ink sm:inline">' + escapeHtml(session.name) + '</span><a class="' + className + '" href="' + basePath + '#/profile">Hồ sơ</a><a class="' + className + '" href="' + basePath + '#/account">Đơn hàng</a><a class="' + className + '" href="' + basePath + '#/logout">Đăng xuất</a>'
     : '<a class="' + className + '" href="' + basePath + '#/login">Đăng nhập</a>';
 }
 
@@ -45,8 +47,8 @@ function renderAccountButton(basePath) {
     '<p class="truncate text-sm font-medium">' + escapeHtml(session.name) + '</p>' +
     '<p class="truncate text-xs text-muted">' + escapeHtml(session.email ?? '') + '</p>' +
     '<a class="mt-3 inline-flex h-8 w-full items-center justify-center rounded-md border border-line text-xs font-medium hover:bg-panel" href="' + basePath + '#/profile">Hồ sơ</a>' +
-    '<a class="mt-2 inline-flex h-8 w-full items-center justify-center rounded-md border border-line text-xs font-medium hover:bg-panel" href="' + basePath + '#/account">Lịch sử mua hàng</a>' +
-    (isAdmin ? '<a class="mt-2 inline-flex h-8 w-full items-center justify-center rounded-md border border-line text-xs font-medium hover:bg-panel" href="' + basePath + '#/admin">Quản trị</a>' : '<a class="mt-2 inline-flex h-8 w-full items-center justify-center rounded-md border border-line text-xs font-medium hover:bg-panel" href="' + basePath + '#/account?delete=1">Xóa tài khoản</a>') +
+    '<a class="mt-2 inline-flex h-8 w-full items-center justify-center rounded-md border border-line text-xs font-medium hover:bg-panel" href="' + basePath + '#/account">Đơn hàng</a>' +
+    (isAdmin ? '<a class="mt-2 inline-flex h-8 w-full items-center justify-center rounded-md border border-line text-xs font-medium hover:bg-panel" href="' + basePath + '#/admin">Quản trị</a>' : '') +
     '<a class="mt-2 inline-flex h-8 w-full items-center justify-center rounded-md border border-line text-xs font-medium hover:bg-panel" href="' + basePath + '#/logout">Đăng xuất</a>' +
     '</div>'
   );
@@ -91,9 +93,9 @@ export function renderTopBar({ activeHref = '', basePath = '', withShopTools = t
 
   return (
     '<header class="fixed inset-x-0 top-0 z-20 flex h-14 items-center justify-between gap-4 bg-paper/85 px-4 backdrop-blur sm:px-6">' +
-    '<div class="flex items-center gap-10">' +
+    '<div class="flex items-center gap-6 xl:gap-10">' +
     '<a href="/#overview" data-brand class="' + monoLabel + ' inline-flex items-center gap-2 whitespace-nowrap font-semibold tracking-[0.14em] text-ink"><span class="brand-mark h-7 w-7 shrink-0" aria-hidden="true"></span><span>Góc Setup</span></a>' +
-    '<nav class="hidden items-center gap-7 lg:flex" aria-label="Điều hướng chính">' + links + '</nav>' +
+    '<nav class="hidden items-center gap-4 lg:flex xl:gap-7" aria-label="Điều hướng chính">' + links + '</nav>' +
     '</div>' +
     '<div class="flex items-center gap-2 sm:gap-3 ' + monoLabel + ' text-muted">' +
     (withShopTools ? renderSearchButton() : '') +

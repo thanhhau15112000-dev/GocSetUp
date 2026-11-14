@@ -4,9 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --env-file-if-exists=.env --watch src/server/server.js",
-    "start": "node --env-file-if-exists=.env src/server/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/server/local.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "start": "node --env-file-if-exists=.env src/server/local.js",
+    "build:worker": "npm run build && node scripts/build-worker-assets.js",
+    "deploy:worker": "npm run build:worker && npx wrangler deploy",
     "migrate:supabase": "node --env-file-if-exists=.env scripts/migrate-to-supabase.js",
+    "seed:demo-orders": "node --env-file-if-exists=.env scripts/seed-demo-orders.js",
     "css:watch": "npx @tailwindcss/cli -i ./src/client/styles/input.css -o ./public/assets/css/app.css --watch",
     "build": "npx @tailwindcss/cli -i ./src/client/styles/input.css -o ./public/assets/css/app.css --minify"
   },

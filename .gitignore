@@ -1,4 +1,5 @@
 node_modules/
+.cloudflare-assets/
 npm-debug.log*
 .DS_Store
 .env

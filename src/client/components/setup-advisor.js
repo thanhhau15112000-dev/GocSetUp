@@ -17,13 +17,13 @@ function renderPurposeTabs() {
 // Starts a fresh conversation in the full AI chat with the current advisor choices as context.
 function renderChatPrompt() {
   return (
-    '<form class="grid shrink-0 gap-1.5 border-t border-line px-4 py-2 sm:px-5" data-advisor-chat-form>' +
+    '<form class="relative z-20 shrink-0 grid gap-1.5 border-t border-line px-4 py-2 sm:px-5" data-advisor-chat-form>' +
     '<div class="grid w-full gap-1">' +
     '<p class="text-[11px] text-sale" data-advisor-chat-notice role="status" aria-live="polite"></p>' +
-    '<div class="flex items-end gap-2 rounded-lg border border-line bg-paper py-1.5 pl-3 pr-1.5 shadow-sm transition-colors focus-within:border-ink/40">' +
+    '<div class="flex items-end gap-2 rounded-lg border border-line bg-paper py-1.5 pl-3 pr-1.5 shadow-sm transition-colors focus-within:border-ink/40 cursor-text" data-advisor-chat-container>' +
     '<label class="sr-only" for="advisor-chat-input">Tin nhắn mở phiên chat mới với chuyên gia AI</label>' +
-    '<textarea class="block max-h-16 min-h-10 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-sm leading-5 outline-none placeholder:text-muted/80" id="advisor-chat-input" name="message" rows="1" maxlength="4000" placeholder="Mô tả góc setup hoặc điều bạn muốn thay đổi…"></textarea>' +
-    '<button class="inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-lg bg-accent px-2.5 text-sm font-semibold text-accent-text transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40" type="submit" aria-label="Mở phiên chat mới với chuyên gia AI">↑</button>' +
+    '<textarea class="block max-h-16 min-h-10 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-sm leading-5 text-ink outline-none placeholder:text-muted/80 cursor-text" id="advisor-chat-input" name="message" rows="1" maxlength="4000" placeholder="Mô tả góc setup hoặc điều bạn muốn thay đổi…"></textarea>' +
+    '<button class="inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-lg bg-accent px-2.5 text-sm font-semibold text-accent-text transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer" type="submit" aria-label="Mở phiên chat mới với chuyên gia AI">↑</button>' +
     '</div>' +
     '<p class="advisor-chat-disclaimer text-center text-[9px] leading-3 text-muted">AI có thể nhầm. Kiểm tra thông tin sản phẩm trước khi mua.</p>' +
     '</div>' +
@@ -37,9 +37,9 @@ export function renderSetupAdvisor() {
     '<section id="advisor" class="advisor hpanel relative isolate overflow-hidden h-dvh w-screen shrink-0 px-4 pb-12 pt-14 sm:px-6" data-panel="advisor" data-panel-label="Tư vấn" aria-labelledby="advisor-title">' +
     '<div class="relative z-10 mx-auto flex h-full max-w-6xl flex-col gap-3">' +
     '<section class="advisor-card flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-sm" aria-label="Tư vấn setup và gợi ý sản phẩm">' +
-    '<div class="advisor-main-grid grid min-h-0 flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)]">' +
+    '<div class="advisor-main-grid flex flex-col min-h-0 flex-1">' +
 
-    '<div class="advisor-form flex flex-col">' +
+    '<div class="advisor-form flex shrink-0 flex-col">' +
     '<header class="flex flex-col gap-1 px-4 pb-2 pt-3 sm:px-5">' +
     '<h2 id="advisor-title" class="text-xl font-semibold leading-none tracking-tight sm:text-2xl">Sắp xếp góc làm việc</h2>' +
     '</header>' +

@@ -206,6 +206,8 @@ export function initializeAdvisor(products) {
   form.addEventListener('input', render);
   section.addEventListener('click', handleLoginClick);
   document.addEventListener('click', handleAiOpenClick);
+  const chatContainer = chatForm?.querySelector('[data-advisor-chat-container]');
+  chatContainer?.addEventListener('click', () => chatInput?.focus());
   chatForm?.addEventListener('submit', handleChatSubmit);
   chatInput?.addEventListener('input', handleChatInput);
   chatInput?.addEventListener('keydown', handleChatKeydown);

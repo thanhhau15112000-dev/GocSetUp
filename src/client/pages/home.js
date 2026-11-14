@@ -18,7 +18,6 @@ import { initializeAuthForm } from '../features/authentication.js';
 import { getSession, hasAdminSession, logoutAccount } from '../features/auth-storage.js';
 import { initializeAccountPage } from '../features/account.js';
 import { renderProfilePage } from '../components/profile-page.js';
-import { initializeAvatar } from '../features/avatar.js';
 import { initializeAdminPage } from '../features/admin.js';
 import { initializeCart, initializeCartLoginPrompt } from '../features/cart.js';
 import { initializeSetupChat } from '../features/setup-chat.js';
@@ -254,7 +253,7 @@ async function renderCurrentPage() {
         cleanupNavigation = initializeMobileNavigation();
         cleanupCart = initializeCart(catalog.products);
         cleanupSearch = initializeSearch(catalog.products);
-        cleanupAccount = initializeAvatar();
+        cleanupAccount = initializeAccountPage();
       });
     } catch {
       if (currentRender !== renderVersion) return;
@@ -262,7 +261,7 @@ async function renderCurrentPage() {
         app.innerHTML = renderProfilePage(session);
         cleanupNavigation = initializeMobileNavigation();
         cleanupCart = initializeCartLoginPrompt();
-        cleanupAccount = initializeAvatar();
+        cleanupAccount = initializeAccountPage();
       });
     }
     activePage = pageKey;

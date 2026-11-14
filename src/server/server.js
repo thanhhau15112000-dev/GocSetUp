@@ -4,6 +4,7 @@ import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { handlePaymentRequest } from './payments.js';
 import { handleAdminRequest, isAuthorizedAdminRequest } from './admin.js';
 import { handleAuthRequest, hasActiveUserSession } from './auth.js';
+import { handleGhnWebhook } from './ghn.js';
 import { applySales, todayInStoreTimezone } from './sales.js';
 import { getSupabase, listCatalogRecords } from './supabase.js';
 import { productImageBucket, storagePathFromRoute } from './product-images.js';
@@ -468,6 +469,43 @@ async function sendCatalog(request, response) {
 }
 
 const productImageTypes = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+const avatarBucket = 'avatars';
+const avatarRoute = '/media/avatars/';
+const avatarStoragePathPattern = /^[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*\.(?:jpg|jpeg|png|webp)$/i;
+
+function avatarStoragePathFromRoute(pathname) {
+  if (!pathname.startsWith(avatarRoute)) return null;
+  let storagePath;
+  try {
+    storagePath = decodeURIComponent(pathname.slice(avatarRoute.length));
+  } catch {
+    return null;
+  }
+  if (storagePath.includes('..') || !avatarStoragePathPattern.test(storagePath)) return null;
+  return storagePath;
+}
+
+async function sendAvatarImage(storagePath, response) {
+  let data = null;
+  try {
+    ({ data } = await getSupabase().storage.from(avatarBucket).download(storagePath));
+  } catch {
+    data = null;
+  }
+  if (!data) {
+    sendNotFound(response);
+    return;
+  }
+  const body = Buffer.from(await data.arrayBuffer());
+  const ext = storagePath.slice(storagePath.lastIndexOf('.') + 1).toLowerCase();
+  response.writeHead(200, {
+    'Cache-Control': 'public, max-age=3600',
+    'Content-Length': body.byteLength,
+    'Content-Type': productImageTypes[ext] || 'image/jpeg',
+    'X-Content-Type-Options': 'nosniff',
+  });
+  response.end(body);
+}
 
 async function sendProductImage(storagePath, response) {
   let data = null;
@@ -490,7 +528,7 @@ async function sendProductImage(storagePath, response) {
   response.end(body);
 }
 
-const server = createServer(async (request, response) => {
+export const appServer = createServer(async (request, response) => {
   let pathname;
   try {
     pathname = new URL(request.url, 'http://127.0.0.1').pathname;
@@ -500,6 +538,7 @@ const server = createServer(async (request, response) => {
   }
 
   if (await handleAuthRequest(pathname, request, response)) return;
+  if (await handleGhnWebhook(pathname, request, response)) return;
   if (await handlePaymentRequest(pathname, request, response, { loadCatalogData })) return;
   if (await handleAdminRequest(pathname, request, response)) return;
 
@@ -540,6 +579,12 @@ const server = createServer(async (request, response) => {
     return;
   }
 
+  const avatarStoragePath = avatarStoragePathFromRoute(pathname);
+  if (avatarStoragePath !== null) {
+    await sendAvatarImage(avatarStoragePath, response);
+    return;
+  }
+
   if (pathname === '/studio' || pathname === '/studio/' || pathname === '/demo-setup' || pathname === '/demo-setup/') {
     response.writeHead(302, { Location: '/#/studio' });
     response.end();
@@ -576,9 +621,4 @@ const server = createServer(async (request, response) => {
     response.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
     response.end('Unable to serve this file');
   }
-});
-
-const port = Number(process.env.PORT || 3000);
-server.listen(port, '127.0.0.1', () => {
-  console.log('Góc Setup is available at http://127.0.0.1:' + port);
 });

@@ -28,7 +28,7 @@ export function renderCartWidget() {
     '</div>' +
     '</dialog>' +
     renderLoginPrompt() +
-    '<dialog id="checkout-dialog" class="alert-dialog" aria-labelledby="checkout-title"><div class="grid gap-4 p-5" data-checkout-body></div></dialog>' +
+    '<dialog id="checkout-dialog" class="alert-dialog checkout-confirm-dialog" aria-labelledby="checkout-title"><div class="checkout-confirm-body" data-checkout-body></div></dialog>' +
     '<div class="cart-toast" data-cart-toast role="status" aria-live="polite" hidden>' +
     '<span data-toast-text></span>' +
     '<button class="font-semibold underline underline-offset-4" type="button" data-cart-open data-toast-action hidden>Xem giỏ</button>' +

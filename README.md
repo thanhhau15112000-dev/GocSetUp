@@ -51,4 +51,13 @@ Font Manrope được dùng cho toàn bộ giao diện; font được nhúng c�
 
 Đơn thanh toán Sandbox được lưu trong Supabase. Server chỉ chuyển đơn sang `paid` và trừ kho sau IPN hợp lệ khớp mã đơn, trạng thái giao dịch, tiền tệ và số tiền; callback lặp không trừ kho lần nữa. Nếu tiền đã được xác nhận nhưng tồn kho không đủ, đơn mang trạng thái `paid_stock_issue` để xử lý thủ công. Giao dịch Sandbox là giả lập, không chuyển tiền thật.
 
+## GHN
+
+1. Đặt `GHN_TOKEN`, `GHN_SHOP_ID` và `GHN_WEBHOOK_SECRET` ngẫu nhiên dài tối thiểu 32 ký tự trong `.env`. Để kiểm tra staging, giữ `GHN_API_BASE_URL=https://dev-online-gateway.ghn.vn/shiip/public-api`; chỉ đổi sang gateway production khi đã có thông tin GHN production.
+2. Áp dụng migration bằng `npm exec --yes --package=supabase@3.1.0 -- supabase db push`. Tài khoản lưu một địa chỉ nhận hàng mặc định; checkout yêu cầu địa chỉ hợp lệ trước khi tạo đơn.
+3. Trong cấu hình callback GHN, đặt URL là `<SEPAY_PUBLIC_BASE_URL>/api/ghn/webhook`, chọn event `create` và `switch_status`, rồi gửi header `x-ghn-webhook-secret` bằng cùng giá trị `GHN_WEBHOOK_SECRET`.
+4. Admin tạo vận đơn sau khi đơn đã thanh toán và tồn kho hợp lệ. GHN cập nhật trạng thái giao hàng riêng với trạng thái thanh toán. Phí GHN được thanh toán bởi cửa hàng và chưa cộng vào tổng tiền checkout; cần hoàn tất cấu hình shop với GHN trước khi tạo vận đơn.
+
+Trong báo cáo quản trị, trợ lý AI trả lời bằng tiếng Việt về trạng thái đơn, doanh thu và sản phẩm bán chạy. Câu hỏi cùng số liệu tổng hợp, mã hóa đơn và tên/số lượng sản phẩm được gửi tới Groq; email và địa chỉ khách hàng không được đưa vào ngữ cảnh AI.
+
 # GocSetUp

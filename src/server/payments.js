@@ -1,6 +1,8 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { getActiveUserSession } from './auth.js';
-import { getAccount, getPaymentOrder as fetchPaymentOrder, getSupabase, listAccountPaymentOrders, listCatalogRecords, listLegacyPurchaseHistory, listPaymentOrders, savePaymentOrder } from './supabase.js';
+import { createAccountReturnRequest, getAccount, getDefaultDeliveryAddress, getPaymentOrder as fetchPaymentOrder, getSupabase, listAccountPaymentOrders, listAccountReturnRequests, listCatalogRecords, listGhnTrackingEvents, listLegacyPurchaseHistory, listPaymentOrders, saveDefaultDeliveryAddress, savePaymentOrder } from './supabase.js';
+import { estimateGhnParcel, getGhnProvinces, getGhnWards, normalizeGhnId, previewGhnShipment, GhnError } from './ghn.js';
+import { quoteCoupon, resolveCoupon } from './sales.js';
 import { publicReview, reviewAccountKey, saveAccountReview } from './reviews.js';
 const reviewableStatuses = ['paid', 'paid_stock_issue'];
 const checkoutEndpoint = 'https://pay-sandbox.sepay.vn/v1/checkout/init';
@@ -85,22 +87,76 @@ async function getAccountOrders(request, response) {
   const session = getActiveUserSession(request);
   if (!session) { sendJson(response, 401, { error: 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.' }); return; }
   const [orders, products] = await Promise.all([listPurchaseOrders(session.email), listCatalogRecords('products')]);
+  let returnRequests = [];
+  let returnRequestsEnabled = true;
+  try {
+    returnRequests = await listAccountReturnRequests(session.email);
+  } catch {
+    // Existing order history remains available until the return-request migration is applied.
+    returnRequestsEnabled = false;
+  }
+  const returnRequestsByInvoice = new Map(returnRequests.map((returnRequest) => [returnRequest.invoice, returnRequest]));
+  const productsById = new Map(products.map((product) => [product.id, product]));
+  let trackingEvents = new Map();
+  try {
+    trackingEvents = await listGhnTrackingEvents(orders.filter((order) => order.ghnOrderCode).map((order) => order.invoice));
+  } catch {
+    // Preserve order history if tracking storage is temporarily unavailable.
+  }
   const accountKey = reviewAccountKey(session.email);
   const ownReviews = new Map(products.map((product) => [product.id, (product.reviews || []).find((review) => review.accountKey === accountKey)]));
   sendJson(response, 200, {
+    returnRequestsEnabled,
     orders: orders.map((order) => {
       const view = publicOrder(order);
-      const reviewable = !order.legacy && reviewableStatuses.includes(order.status);
+      const reviewable = !order.legacy && !order.isDemo && reviewableStatuses.includes(order.status);
       return {
         ...view,
         ...(order.legacy ? { legacy: true } : {}),
+        isDemo: Boolean(order.isDemo),
+        returnRequestsEnabled,
+        returnRequest: returnRequestsByInvoice.get(order.invoice) || null,
+        ...(!order.legacy ? {
+          shippingAddressSnapshot: order.shippingAddressSnapshot || null,
+          ghnStatus: order.ghnStatus || null,
+          ghnOrderCode: order.ghnOrderCode || null,
+          ghnExpectedDeliveryAt: order.ghnExpectedDeliveryAt || null,
+          trackingEvents: trackingEvents.get(order.invoice) || [],
+        } : {}),
         items: view.items.map((item) => ({
           ...item,
+          image: productsById.get(item.productId)?.image || '',
           review: reviewable && ownReviews.get(item.productId) ? publicReview(ownReviews.get(item.productId)) : null,
         })),
       };
     }),
   });
+}
+
+async function submitReturnRequest(invoice, request, response) {
+  const session = getActiveUserSession(request);
+  if (!session) { sendJson(response, 401, { error: 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.' }); return; }
+  const body = await readJsonBody(request, 16 * 1024);
+  const reason = typeof body?.reason === 'string' ? body.reason : '';
+  const details = typeof body?.details === 'string' ? body.details.trim() : '';
+  if (!['damaged', 'wrong_item', 'not_as_described', 'other'].includes(reason)) throw new PaymentError(400, 'Chọn lý do trả hàng hợp lệ.');
+  if (details.length > 1000) throw new PaymentError(400, 'Thông tin thêm tối đa 1000 ký tự.');
+
+  const order = (await listPurchaseOrders(session.email)).find((item) => item.invoice === invoice);
+  if (!order || order.legacy || order.isDemo) throw new PaymentError(404, 'Không tìm thấy đơn hàng hợp lệ.');
+  if (!reviewableStatuses.includes(order.status) || order.ghnStatus !== 'delivered') {
+    throw new PaymentError(409, 'Chỉ có thể yêu cầu trả hàng sau khi đơn đã được giao.');
+  }
+  const existing = await listAccountReturnRequests(session.email);
+  if (existing.some((item) => item.invoice === invoice)) throw new PaymentError(409, 'Đơn này đã có yêu cầu trả hàng.');
+
+  try {
+    const returnRequest = await createAccountReturnRequest({ email: session.email, invoice, reason, details });
+    sendJson(response, 201, { returnRequest });
+  } catch (error) {
+    if (error?.code === '23505') throw new PaymentError(409, 'Đơn này đã có yêu cầu trả hàng.');
+    throw error;
+  }
 }
 
 async function saveReviewRequest(productId, request, response) {
@@ -114,7 +170,7 @@ async function saveReviewRequest(productId, request, response) {
 
   // Only a verified paid order (not an unverified legacy import) entitles the account to review the product.
   const orders = await listPurchaseOrders(session.email);
-  const bought = orders.some((order) => !order.legacy && reviewableStatuses.includes(order.status)
+  const bought = orders.some((order) => !order.legacy && !order.isDemo && reviewableStatuses.includes(order.status)
     && order.items.some((item) => item.productId === productId));
   if (!bought) throw new PaymentError(403, 'Chỉ khách đã mua sản phẩm này mới được đánh giá.');
 
@@ -166,6 +222,68 @@ async function importLegacyOrders(request, response) {
     if (error) throw new PaymentError(503, 'Không thể chuyển lịch sử đơn hàng cũ lên Supabase.');
   }
   sendJson(response, 200, { imported: rows.length, rejected: body.orders.length - rows.length });
+}
+
+function requireUserSession(request) {
+  const session = getActiveUserSession(request);
+  if (!session) throw new PaymentError(401, 'Đăng nhập trước khi quản lý địa chỉ nhận hàng.');
+  return session;
+}
+
+function normalizeDeliveryAddress(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) throw new PaymentError(400, 'Địa chỉ nhận hàng không hợp lệ.');
+  const recipientName = typeof body.recipientName === 'string' ? body.recipientName.trim() : '';
+  const recipientPhone = typeof body.recipientPhone === 'string' ? body.recipientPhone.replace(/[\s()+-]/g, '') : '';
+  const addressLine = typeof body.addressLine === 'string' ? body.addressLine.trim() : '';
+  const provinceId = normalizeGhnId(body.provinceId);
+  const wardId = normalizeGhnId(body.wardId);
+  if (recipientName.length < 2 || recipientName.length > 120) throw new PaymentError(400, 'Tên người nhận cần từ 2 đến 120 ký tự.');
+  if (!/^\d{9,15}$/.test(recipientPhone)) throw new PaymentError(400, 'Số điện thoại người nhận cần có từ 9 đến 15 chữ số.');
+  if (addressLine.length < 5 || addressLine.length > 300) throw new PaymentError(400, 'Địa chỉ cụ thể cần từ 5 đến 300 ký tự.');
+  if (!provinceId || !wardId) throw new PaymentError(400, 'Hãy chọn tỉnh/thành và phường/xã nhận hàng.');
+  return { recipientName, recipientPhone, addressLine, provinceId, wardId };
+}
+
+async function resolveDeliveryAddress(body) {
+  const input = normalizeDeliveryAddress(body);
+  const [provinces, wards] = await Promise.all([getGhnProvinces(), getGhnWards(input.provinceId)]);
+  const province = provinces.find((row) => row.id === input.provinceId);
+  const ward = wards.find((row) => row.id === input.wardId);
+  if (!province || !ward) throw new PaymentError(400, 'Tỉnh/thành hoặc phường/xã không còn hợp lệ. Hãy chọn lại địa chỉ.');
+  return { ...input, provinceName: province.name, wardName: ward.name };
+}
+
+async function sendGhnProvinces(request, response) {
+  requireUserSession(request);
+  const provinces = await getGhnProvinces();
+  sendJson(response, 200, { provinces });
+}
+
+async function sendGhnWards(request, response) {
+  requireUserSession(request);
+  const url = new URL(request.url, 'http://127.0.0.1');
+  const provinceId = normalizeGhnId(url.searchParams.get('provinceId'));
+  if (!provinceId) throw new PaymentError(400, 'Mã tỉnh/thành không hợp lệ.');
+  const wards = await getGhnWards(provinceId);
+  sendJson(response, 200, { wards });
+}
+
+async function handleDefaultAddress(request, response) {
+  const session = requireUserSession(request);
+  if (request.method === 'GET') {
+    const address = await getDefaultDeliveryAddress(session.email);
+    sendJson(response, 200, { address });
+    return;
+  }
+  if (request.method !== 'PUT') {
+    response.writeHead(405, { Allow: 'GET, PUT', 'Content-Type': 'application/json; charset=utf-8' });
+    response.end(JSON.stringify({ error: 'Method not allowed' }));
+    return;
+  }
+
+  const address = await resolveDeliveryAddress(await readJsonBody(request, 16 * 1024));
+  await saveDefaultDeliveryAddress(session.email, address);
+  sendJson(response, 200, { address });
 }
 
 function requireCredentials() {
@@ -269,6 +387,71 @@ function validateCartItems(value, products) {
   return { items, amount };
 }
 
+// One place decides whether a typed code applies to this cart; the preview and the checkout both use it.
+async function couponForCart(code, items, subtotal, products) {
+  const resolved = resolveCoupon(await listCatalogRecords('sales'), code);
+  if (resolved.error) throw new PaymentError(400, resolved.error);
+  const hasSaleItem = items.some((item) => products.find((product) => product.id === item.productId)?.sale);
+  const quote = quoteCoupon(resolved.coupon, subtotal, hasSaleItem);
+  if (quote.error) throw new PaymentError(400, quote.error);
+  return { code: resolved.coupon.couponCode, discount: quote.discount };
+}
+
+async function previewCoupon(request, response, loadCatalogData) {
+  const body = await readJsonBody(request);
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    throw new PaymentError(400, 'Nội dung không hợp lệ.');
+  }
+  const session = getActiveUserSession(request);
+  if (!session) throw new PaymentError(401, 'Đăng nhập trước khi dùng mã giảm giá.');
+
+  let catalog;
+  try {
+    catalog = await loadCatalogData();
+  } catch {
+    throw new PaymentError(503, 'Không đọc được danh mục và tồn kho. Kiểm tra dịch vụ dữ liệu rồi thử lại.');
+  }
+  const { items, amount } = validateCartItems(body.items, catalog.products);
+  const applied = await couponForCart(body.code, items, amount, catalog.products);
+  sendJson(response, 200, { code: applied.code, subtotal: amount, discount: applied.discount, total: amount - applied.discount });
+}
+
+async function previewCheckoutQuote(request, response, loadCatalogData) {
+  const body = await readJsonBody(request);
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    throw new PaymentError(400, 'Nội dung không hợp lệ.');
+  }
+  const session = getActiveUserSession(request);
+  if (!session) throw new PaymentError(401, 'Đăng nhập trước khi xem phí giao hàng.');
+
+  let catalog;
+  try {
+    catalog = await loadCatalogData();
+  } catch {
+    throw new PaymentError(503, 'Không đọc được danh mục và tồn kho. Kiểm tra dịch vụ dữ liệu rồi thử lại.');
+  }
+  const { items, amount: subtotal } = validateCartItems(body.items, catalog.products);
+  const address = await resolveDeliveryAddress(body.address);
+  let code = null;
+  let discount = 0;
+  if (body.couponCode !== undefined && body.couponCode !== null && body.couponCode !== '') {
+    if (typeof body.couponCode !== 'string') throw new PaymentError(400, 'Mã giảm giá không hợp lệ.');
+    const applied = await couponForCart(body.couponCode, items, subtotal, catalog.products);
+    code = applied.code;
+    discount = applied.discount;
+  }
+  const parcel = estimateGhnParcel(items);
+  const shipping = await previewGhnShipment({ items, amount: subtotal - discount }, address, parcel);
+  sendJson(response, 200, {
+    ...(code ? { code } : {}),
+    subtotal,
+    shippingFee: shipping.shippingFee,
+    expectedDeliveryAt: shipping.expectedDeliveryAt,
+    discount,
+    total: subtotal - discount,
+  });
+}
+
 async function createCheckout(request, response, loadCatalogData) {
   const body = await readJsonBody(request);
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
@@ -276,6 +459,14 @@ async function createCheckout(request, response, loadCatalogData) {
   }
   const session = getActiveUserSession(request);
   if (!session) throw new PaymentError(401, 'Đăng nhập trước khi thanh toán.');
+
+  let shippingAddress;
+  try {
+    shippingAddress = await getDefaultDeliveryAddress(session.email);
+  } catch {
+    throw new PaymentError(503, 'Không đọc được địa chỉ nhận hàng. Kiểm tra dịch vụ dữ liệu rồi thử lại.');
+  }
+  if (!shippingAddress) throw new PaymentError(409, 'Hãy lưu địa chỉ nhận hàng mặc định trước khi thanh toán.');
 
   const { merchantId, secretKey } = requireCredentials();
   const baseUrl = requirePublicBaseUrl();
@@ -291,7 +482,31 @@ async function createCheckout(request, response, loadCatalogData) {
       throw new PaymentError(503, 'Không đọc được danh mục và tồn kho. Kiểm tra dịch vụ dữ liệu rồi thử lại.');
     }
 
-    const { items, amount } = validateCartItems(body.items, catalog.products);
+    const { items, amount: subtotal } = validateCartItems(body.items, catalog.products);
+    let amount = subtotal;
+    let discount = 0;
+    if (body.couponCode !== undefined && body.couponCode !== null && body.couponCode !== '') {
+      if (typeof body.couponCode !== 'string') throw new PaymentError(400, 'Mã giảm giá không hợp lệ.');
+      const applied = await couponForCart(body.couponCode, items, subtotal, catalog.products);
+      discount = applied.discount;
+      amount = subtotal - discount;
+    }
+    let parcel = null;
+    try {
+      parcel = estimateGhnParcel(items);
+      const shipping = await previewGhnShipment({ items, amount }, shippingAddress, parcel);
+      parcel = {
+        ...parcel,
+        feeQuote: {
+          amount: shipping.shippingFee,
+          expectedDeliveryAt: shipping.expectedDeliveryAt,
+          quotedAt: new Date().toISOString(),
+        },
+      };
+    } catch (error) {
+      if (!(error instanceof GhnError)) throw error;
+      // Shipping is paid by the store, so a temporary GHN quote failure must not block payment.
+    }
     const invoice = 'GS' + randomBytes(12).toString('hex').toUpperCase();
     const createdAt = new Date().toISOString();
     const successUrl = baseUrl + '/checkout?invoice=' + invoice + '&result=success';
@@ -319,9 +534,16 @@ async function createCheckout(request, response, loadCatalogData) {
       amount,
       currency: 'VND',
       items,
+      shippingAddressSnapshot: shippingAddress,
+      ghnParcel: parcel,
     });
 
-    return { action: checkoutEndpoint, fields };
+    return {
+      action: checkoutEndpoint,
+      fields,
+      shippingFee: parcel?.feeQuote?.amount ?? null,
+      expectedDeliveryAt: parcel?.feeQuote?.expectedDeliveryAt ?? null,
+    };
   });
 
   sendJson(response, 201, checkout);
@@ -335,6 +557,7 @@ function publicOrder(order) {
     paidAt: order.paidAt ?? null,
     amount: order.amount,
     currency: order.currency,
+    shippingFeeQuote: Number.isSafeInteger(order.ghnParcel?.feeQuote?.amount) ? order.ghnParcel.feeQuote.amount : null,
     items: order.items.map(({ productId, name, quantity, unitAmount }) => ({
       productId,
       name,
@@ -435,10 +658,27 @@ async function receiveIpn(request, response) {
 export async function handlePaymentRequest(pathname, request, response, { loadCatalogData }) {
   const orderMatch = /^\/api\/payments\/([A-Z0-9]+)$/.exec(pathname);
   const reviewMatch = /^\/api\/account\/reviews\/([A-Za-z0-9-]{1,120})$/.exec(pathname);
-  if (pathname !== '/api/payments/checkout' && pathname !== '/api/sepay/ipn'
-    && pathname !== '/api/account/orders' && pathname !== '/api/account/orders/import-legacy' && !orderMatch && !reviewMatch) return false;
+  const returnRequestMatch = /^\/api\/account\/orders\/([A-Z0-9-]{4,40})\/return-request$/.exec(pathname);
+  if (pathname !== '/api/payments/checkout' && pathname !== '/api/payments/coupon' && pathname !== '/api/payments/quote' && pathname !== '/api/sepay/ipn'
+    && pathname !== '/api/account/orders' && pathname !== '/api/account/orders/import-legacy'
+    && pathname !== '/api/account/address' && pathname !== '/api/ghn/provinces' && pathname !== '/api/ghn/wards'
+    && !orderMatch && !reviewMatch && !returnRequestMatch) return false;
 
   try {
+    if (pathname === '/api/ghn/provinces' || pathname === '/api/ghn/wards') {
+      if (request.method !== 'GET') {
+        response.writeHead(405, { Allow: 'GET', 'Content-Type': 'application/json; charset=utf-8' });
+        response.end(JSON.stringify({ error: 'Method not allowed' }));
+        return true;
+      }
+      if (pathname.endsWith('/provinces')) await sendGhnProvinces(request, response);
+      else await sendGhnWards(request, response);
+      return true;
+    }
+    if (pathname === '/api/account/address') {
+      await handleDefaultAddress(request, response);
+      return true;
+    }
     if (reviewMatch) {
       if (request.method !== 'PUT') {
         response.writeHead(405, { Allow: 'PUT', 'Content-Type': 'application/json; charset=utf-8' });
@@ -446,6 +686,15 @@ export async function handlePaymentRequest(pathname, request, response, { loadCa
         return true;
       }
       await saveReviewRequest(reviewMatch[1], request, response);
+      return true;
+    }
+    if (returnRequestMatch) {
+      if (request.method !== 'POST') {
+        response.writeHead(405, { Allow: 'POST', 'Content-Type': 'application/json; charset=utf-8' });
+        response.end(JSON.stringify({ error: 'Method not allowed' }));
+        return true;
+      }
+      await submitReturnRequest(returnRequestMatch[1], request, response);
       return true;
     }
     if (pathname === '/api/account/orders' || pathname === '/api/account/orders/import-legacy') {
@@ -464,6 +713,24 @@ export async function handlePaymentRequest(pathname, request, response, { loadCa
         return true;
       }
       await getAccountOrders(request, response);
+      return true;
+    }
+    if (pathname === '/api/payments/coupon') {
+      if (request.method !== 'POST') {
+        response.writeHead(405, { Allow: 'POST', 'Content-Type': 'application/json; charset=utf-8' });
+        response.end(JSON.stringify({ error: 'Method not allowed' }));
+        return true;
+      }
+      await previewCoupon(request, response, loadCatalogData);
+      return true;
+    }
+    if (pathname === '/api/payments/quote') {
+      if (request.method !== 'POST') {
+        response.writeHead(405, { Allow: 'POST', 'Content-Type': 'application/json; charset=utf-8' });
+        response.end(JSON.stringify({ error: 'Method not allowed' }));
+        return true;
+      }
+      await previewCheckoutQuote(request, response, loadCatalogData);
       return true;
     }
     if (pathname === '/api/payments/checkout') {
@@ -494,8 +761,8 @@ export async function handlePaymentRequest(pathname, request, response, { loadCa
     await getPaymentOrder(orderMatch[1], response);
     return true;
   } catch (error) {
-    const status = error instanceof PaymentError ? error.status : 503;
-    const message = error instanceof PaymentError ? error.message : 'Không xử lý được thanh toán. Kiểm tra dịch vụ rồi thử lại.';
+    const status = error instanceof PaymentError || error instanceof GhnError ? error.status : 503;
+    const message = error instanceof PaymentError || error instanceof GhnError ? error.message : 'Không xử lý được yêu cầu. Kiểm tra dịch vụ rồi thử lại.';
     if (!response.headersSent) sendJson(response, status, { error: message });
     else response.destroy();
     return true;
